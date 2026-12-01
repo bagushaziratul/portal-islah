@@ -50,8 +50,8 @@ import {
 // PATH MODUL PDF LOKAL TERTANAM DI FOLDER /public APLIKASI (TANPA GOOGLE DRIVE)
 // ============================================================================
 const EMBEDDED_PDF_PATHS = {
-  1: '/modul-al-ishlah-juz-1.pdf',
-  2: '/modul-al-ishlah-juz-2.pdf'
+  1: '/modul/modul-juz-1.pdf',
+  2: '/modul/modul-juz-2.pdf'
 };
 
 // ============================================================================
@@ -3975,7 +3975,7 @@ export default function App() {
                   <p className="text-xs text-[#134E3A]">
                     Sumber file tertanam:{' '}
                     <code className="bg-[#E6F4EC] text-[#053525] px-1.5 py-0.5 rounded font-bold">
-                      public/modul-al-ishlah-juz-{activeJuz}.pdf
+                     /modul-juz-{activeJuz}.pdf
                     </code>{' '}
                     • Gulir ke{' '}
                     <strong className="text-[#053525] bg-[#D1FAE5] px-1.5 py-0.5 rounded">
