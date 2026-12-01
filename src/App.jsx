@@ -27,7 +27,6 @@ import {
   ShieldCheck,
   School,
   AlertCircle,
-  ExternalLink,
   Trash2,
   Settings,
   Download,
@@ -39,263 +38,1328 @@ import {
   UserX,
   Lock,
   KeyRound,
-  Eye
+  Eye,
+  Calendar,
+  FolderOpen,
+  Layers
 } from 'lucide-react';
 
 // ============================================================================
-// TAUTAN MODUL PDF ASLI METODE AL-ISHLAH JUZ 1 (GOOGLE DRIVE)
-// Format wajib: https://drive.google.com/file/d/ID_FILE_ANDA/preview
-// Admin dapat mengganti tautan ini langsung dari tab Modul PDF Asli di aplikasi
+// PATH MODUL PDF LOKAL TERTANAM DI FOLDER /public APLIKASI (TANPA GOOGLE DRIVE)
 // ============================================================================
-const DEFAULT_PDF_JUZ_1_PREVIEW =
-  '/modul/modul-juz-1.pdf';
+const EMBEDDED_PDF_PATHS = {
+  1: '/modul-al-ishlah-juz-1.pdf',
+  2: '/modul-al-ishlah-juz-2.pdf'
+};
 
 // ============================================================================
-// DATABASE KURIKULUM METODE AL-ISHLAH JUZ 1 (KELAS 1–2 SD • HALAMAN 1–40)
+// DATABASE KURIKULUM METODE AL-ISHLAH JUZ 1 (HALAMAN 1–40 • 20 UNIT)
+// Standar Program Unggulan: 180 Pertemuan Juz 1 (2 JP × 35 Menit = 70 Menit/Hari)
 // ============================================================================
 const KURIKULUM_ISHLAH_JUZ_1 = [
-  // -------------------- BAGIAN 1: KELAS 1 SD (HAL. 1–20) --------------------
+  // -------------------- TAHAP 1: HURUF HIJAIYAH BERHARAKAT (HAL. 1–12) --------------------
+  {
+    id: 101,
+    juz: 1,
+    tahap: 'Tahap 1 • Huruf Hijaiyah Berharakat',
+    pertemuanMulai: 1,
+    pertemuanSelesai: 9,
+    jumlahPertemuan: 9,
+    halaman: 'Hal. 1–2',
+    judul: 'Huruf Hijaiyah Fathah Dasar (اَ – ذَ)',
+    milestone: false,
+    motto: 'BUKA MULUT DENGAN JELAS DAN SUARA LANTANG SAAT MELAFALKAN HARAKAT FATHAH',
+    tujuan:
+      'Peserta didik mampu mengenali bentuk serta melafalkan huruf اَ sampai ذَ berharakat Fathah secara tepat dan tidak memanjangkan bunyi pendek.',
+    ringkasan:
+      'Pengenalan huruf dasar اَ بَ تَ ثَ جَ حَ خَ دَ ذَ berharakat Fathah dengan penekanan pada perbedaan jumlah dan letak titik (ب - ت - ث dan ج - ح - خ) serta bacaan pendek 1 ketukan.',
+    contohBacaan: 'اَ بَ تَ ثَ • جَ حَ خَ • دَ ذَ • بَ تَ ثَ جَ • دَ ذَ حَ خَ',
+    panduanMuallim:
+      'Gunakan ketukan 1 jari tegas agar peserta tidak menyeret suara menjadi panjang dan terbiasa membedakan titik satu, dua, dan tiga.'
+  },
+  {
+    id: 102,
+    juz: 1,
+    tahap: 'Tahap 1 • Huruf Hijaiyah Berharakat',
+    pertemuanMulai: 10,
+    pertemuanSelesai: 18,
+    jumlahPertemuan: 9,
+    halaman: 'Hal. 3–4',
+    judul: 'Lanjutan Huruf Hijaiyah Fathah (رَ – غَ)',
+    milestone: false,
+    motto: 'BEDAKAN HURUF TIPIS DAN TEBAL SERTA JAGA KETELITIAN TITIK HURUF',
+    tujuan:
+      'Peserta didik mampu melafalkan huruf رَ sampai غَ berharakat Fathah serta membedakan pasangan huruf mirip bentuk (ر-ز، س-ش، ص-ض، ط-ظ، ع-غ).',
+    ringkasan:
+      'Latihan pelafalan rangkaian huruf رَ زَ سَ شَ صَ ضَ طَ ظَ عَ غَ dengan suara lantang dan fokus pada ketebalan huruf Ithbaq (ص ض ط ظ).',
+    contohBacaan: 'رَ زَ سَ شَ • صَ ضَ طَ ظَ • عَ غَ • سَ صَ شَ ضَ • طَ ظَ عَ غَ',
+    panduanMuallim:
+      'Latih pengucapan huruf غَ dan عَ dari tenggorokan secara bersih agar tidak tertukar dengan bunyi "ng" atau "a" biasa.'
+  },
+  {
+    id: 103,
+    juz: 1,
+    tahap: 'Tahap 1 • Huruf Hijaiyah Berharakat',
+    pertemuanMulai: 19,
+    pertemuanSelesai: 27,
+    jumlahPertemuan: 9,
+    halaman: 'Hal. 5–6',
+    judul: 'Penyempurnaan Huruf Fathah (فَ – يَ) & Evaluasi Huruf Terpisah',
+    milestone: true,
+    motto: 'KUASAI SELURUH 29 HURUF HIJAIYAH FATHAH DENGAN CEPAT, TEPAT, DAN LANTANG',
+    tujuan:
+      'Peserta didik mampu melafalkan huruf فَ sampai يَ serta membaca acak seluruh 29 huruf Hijaiyah berharakat Fathah secara lancar.',
+    ringkasan:
+      'Penuntasan huruf فَ قَ كَ لَ مَ نَ وَ هـَ ءَ يَ diikuti latihan acak 29 huruf Hijaiyah Fathah sebagai evaluasi penguasaan huruf tunggal.',
+    contohBacaan: 'فَ قَ كَ لَ • مَ نَ وَ هـَ • ءَ يَ • قَ كَ فَ وَ • هـَ ءَ يَ',
+    panduanMuallim:
+      'Uji peserta secara acak dari bawah ke atas dan kanan ke kiri untuk memastikan peserta benar-benar hafal bentuk huruf, bukan urutan hafalan.'
+  },
+  {
+    id: 104,
+    juz: 1,
+    tahap: 'Tahap 1 • Huruf Hijaiyah Berharakat',
+    pertemuanMulai: 28,
+    pertemuanSelesai: 36,
+    jumlahPertemuan: 9,
+    halaman: 'Hal. 7–8',
+    judul: 'Harakat Kasrah (اِ – يِ) & Kombinasi Fathah–Kasrah',
+    milestone: false,
+    motto: 'TURUNKAN RAHANG BAWAH DENGAN JELAS SAAT MELAFALKAN HARAKAT KASRAH (I)',
+    tujuan:
+      'Peserta didik mampu melafalkan seluruh huruf berharakat Kasrah (بِ تِ ثِ) dan mengombinasikannya dengan harakat Fathah secara lancar.',
+    ringkasan:
+      'Pengenalan tanda vokal bawah Kasrah (ـِ) yang berbunyi "i" jernih (tidak miring ke "e"), dilanjutkan latihan rangkaian kata 2–3 huruf Fathah dan Kasrah.',
+    contohBacaan: 'اِ بِ تِ ثِ • جِ حِ خِ • عَلِمَ • سَمِعَ • شَهِدَ • حَمِدَ',
+    panduanMuallim:
+      'Pastikan bunyi Kasrah pada huruf tebal seperti صِ، طِ، قِ tetap terjaga ketebalannya tanpa berubah menjadi bunyi "e".'
+  },
+  {
+    id: 105,
+    juz: 1,
+    tahap: 'Tahap 1 • Huruf Hijaiyah Berharakat',
+    pertemuanMulai: 37,
+    pertemuanSelesai: 45,
+    jumlahPertemuan: 9,
+    halaman: 'Hal. 9–10',
+    judul: 'Harakat Dhommah (اُ – يُ) & Kombinasi Tiga Harakat Dasar',
+    milestone: false,
+    motto: 'MONYONGKAN KEDUA BIBIR SEMPURNA SAAT MELAFALKAN HARAKAT DHOMMAH (U)',
+    tujuan:
+      'Peserta didik mampu melafalkan huruf berharakat Dhommah (بُ تُ ثُ) dengan bunyi "u" jernih serta membaca rangkaian Fathah–Kasrah–Dhommah.',
+    ringkasan:
+      'Pengenalan tanda Dhommah (ـُ) berbunyi "u" (tidak miring ke "o"), disertai latihan kata 3 huruf berharakat lengkap Fathah, Kasrah, dan Dhommah.',
+    contohBacaan: 'اُ بُ تُ ثُ • كُتِبَ • خُلِقَ • رُزِقَ • حُسِنَ • جُمِعَ',
+    panduanMuallim:
+      'Perhatikan gerak bibir peserta: bibir harus maju membulat saat Dhommah dan kembali rileks saat Fathah atau Kasrah.'
+  },
+  {
+    id: 106,
+    juz: 1,
+    tahap: 'Tahap 1 • Huruf Hijaiyah Berharakat',
+    pertemuanMulai: 46,
+    pertemuanSelesai: 54,
+    jumlahPertemuan: 9,
+    halaman: 'Hal. 11–12',
+    judul: 'Huruf Sambung (Awal, Tengah, Akhir) & Evaluasi Tahap 1',
+    milestone: true,
+    motto: 'KENALI PERUBAHAN BENTUK HURUF SAAT DISAMBUNG DI AWAL, TENGAH, DAN AKHIR',
+    tujuan:
+      'Peserta didik mampu membaca kata-kata bersambung 3–4 huruf berharakat dasar serta lulus Evaluasi Ketuntasan Tahap 1 Juz 1.',
+    ringkasan:
+      'Latihan membaca perubahan bentuk huruf sambung serta 6 huruf yang tidak bisa disambung ke kiri (ا د ذ ر ز و), ditutup uji kelancaran Tahap 1.',
+    contohBacaan: 'كَتَبَ • جَعَلَ • نَصَرَ • فَتَحَ • يَعْلَمُ • يَكْتُبُ',
+    panduanMuallim:
+      'Lakukan simakan individual Hal. 11–12 untuk memastikan peserta tidak mengeja per huruf, melainkan langsung membaca sambung.'
+  },
+
+  // -------------------- TAHAP 2: HALAMAN TAHQIQ MAKHRAJ & HURUF KHUSUS (HAL. 13–22) --------------------
+  {
+    id: 107,
+    juz: 1,
+    tahap: 'Tahap 2 • Halaman Tahqiq Makhraj',
+    pertemuanMulai: 55,
+    pertemuanSelesai: 63,
+    jumlahPertemuan: 9,
+    halaman: 'Hal. 13–14',
+    judul: 'Halaman Tahqiq 1 — Pembedaan Makhraj (ز-ج، س-ش، ث-ذ-ظ)',
+    milestone: false,
+    motto: 'LATIH KETELITIAN UJUNG LIDAH AGAR SETIAP HURUF KELUAR DARI MAKHRAJ ASLINYA',
+    tujuan:
+      'Peserta didik mampu membedakan secara tegas bunyi huruf yang berdekatan makhrajnya: ز dengan ج, س dengan ش, serta ث، ذ، ظ.',
+    ringkasan:
+      'Latihan khusus Halaman Tahqiq untuk meluruskan kekeliruan umum pelafalan huruf ujung lidah dan desis dalam rangkaian kata berharakat.',
+    contohBacaan: 'زَرَعَ - جَعَلَ • سَأَلَ - شَكَرَ • ثَبَتَ - ذَكَرَ - ظَهَرَ',
+    panduanMuallim:
+      'Arahkan ujung lidah peserta sedikit menyentuh ujung gigi seri atas saat melafalkan huruf ث، ذ، dan ظ.'
+  },
+  {
+    id: 108,
+    juz: 1,
+    tahap: 'Tahap 2 • Halaman Tahqiq Makhraj',
+    pertemuanMulai: 64,
+    pertemuanSelesai: 72,
+    jumlahPertemuan: 9,
+    halaman: 'Hal. 15–16',
+    judul: 'Halaman Tahqiq 2 — Huruf Tenggorokan & Pangkal Lidah (ع-أ، خ-غ-ق، ح-ه)',
+    milestone: false,
+    motto: 'JERNIHKAN SUARA TENGGOROKAN PADA HURUF AIN, HA, KHA, GHAIN, DAN QAF',
+    tujuan:
+      'Peserta didik mampu membedakan pelafalan ع dengan أ, ح dengan هـ, serta خ، غ، dan ق secara jernih dan tidak tertukar.',
+    ringkasan:
+      'Latihan pasangan kata berdekatan makhraj tenggorokan (Halq) dan pangkal lidah (Qaf–Kaf) agar tidak mengubah makna ayat Al-Qur\'an.',
+    contohBacaan: 'أَلَمَ - عَلِمَ • حَمِدَ - هَدَى • خَلَقَ - غَفَرَ - قَدَرَ',
+    panduanMuallim:
+      'Latih pengulangan berpasangan (minimal 3 kali per baris) dengan suara lantang agar otot tenggorokan peserta terlatih.'
+  },
+  {
+    id: 109,
+    juz: 1,
+    tahap: 'Tahap 2 • Halaman Tahqiq Makhraj',
+    pertemuanMulai: 73,
+    pertemuanSelesai: 81,
+    jumlahPertemuan: 9,
+    halaman: 'Hal. 17–18',
+    judul: 'Halaman Tahqiq 3 — Huruf Tebal Ithbaq (ص-ض-ط-ظ) vs. Tipis',
+    milestone: false,
+    motto: 'TEBALKAN PANGKAL LIDAH SAAT MELAFALKAN SHAD, DHAD, THA, DAN ZHA',
+    tujuan:
+      'Peserta didik mampu membedakan pelafalan huruf tebal (ص ض ط ظ) dengan pasangannya yang tipis (س د ت ذ).',
+    ringkasan:
+      'Perbandingan langsung kata-kata yang mengandung huruf Isti\'la/Ithbaq melawan huruf Istifal dalam rangkaian bacaan berharakat.',
+    contohBacaan: 'سَبَرَ - صَبَرَ • دَرَبَ - ضَرَبَ • تَلَبَ - طَلَبَ • ذَلَمَ - ظَلَمَ',
+    panduanMuallim:
+      'Ingatkan peserta untuk tidak memonyongkan bibir saat menebalkan huruf ص، ض، ط، ظ; ketebalan berasal dari pangkal lidah yang terangkat.'
+  },
+  {
+    id: 110,
+    juz: 1,
+    tahap: 'Tahap 2 • Halaman Tahqiq Makhraj',
+    pertemuanMulai: 82,
+    pertemuanSelesai: 90,
+    jumlahPertemuan: 9,
+    halaman: 'Hal. 19–20',
+    judul: 'Ta Marbuthah (ة) & Ha Dhamir (هـ) dalam Rangkaian Kata',
+    milestone: false,
+    motto: 'BEDAKAN BUNYI TA MARBUTHAH BERHARAKAT DENGAN HA DHAMIR DI AKHIR KATA',
+    tujuan:
+      'Peserta didik mampu mengenali dan melafalkan Ta Marbuthah (ـة / ة) serta Ha Dhamir (ـه / ه) dalam berbagai posisi harakat.',
+    ringkasan:
+      'Pengenalan bentuk Ta Marbuthah bertitik dua di atas yang berbunyi "ta/ti/tu" saat berharakat, serta perbedaannya dengan Ha Dhamir tanpa titik.',
+    contohBacaan: 'رَحْمَةُ • نِعْمَةُ • جَنَّةُ • لَهُ • بِهِ • كِتَابُهُ • رَسُولُهُ',
+    panduanMuallim:
+      'Tunjukkan bahwa Ta Marbuthah selalu berada di akhir kata benda dan memiliki dua titik di atasnya.'
+  },
+  {
+    id: 111,
+    juz: 1,
+    tahap: 'Tahap 2 • Halaman Tahqiq Makhraj',
+    pertemuanMulai: 91,
+    pertemuanSelesai: 99,
+    jumlahPertemuan: 9,
+    halaman: 'Hal. 21–22',
+    judul: 'Evaluasi Tahqiq Makhraj & Tes Kelulusan Dasar Juz 1',
+    milestone: true,
+    motto: 'PASTIKAN MAKHRAJ SUDAH BERSIH DAN LANCAR SEBELUM MEMASUKI TANDA TANWIN & SUKUN',
+    tujuan:
+      'Peserta didik mampu membaca rangkaian kalimat berharakat campuran dengan makhraj fasih serta lulus Evaluasi Tahap 2 Juz 1.',
+    ringkasan:
+      'Uji komprehensif seluruh huruf berharakat dasar dan Halaman Tahqiq (Hal. 1–22) sebagai syarat kenaikan ke Tahap 3.',
+    contohBacaan: 'خَلَقَ الْاِنْسَانَ • وَعَلَّمَهُ الْبَيَانَ • فَبِاَيِّ اٰلَاۤءِ رَبِّكُمَا',
+    panduanMuallim:
+      'Catat peserta yang masih tertukar huruf pada kartu kontrol untuk diberikan pendampingan khusus sebelum lanjut ke Hal. 23.'
+  },
+
+  // -------------------- TAHAP 3: TANWIN, SUKUN, TASYDID & AL-TA'RIF (HAL. 23–30) --------------------
+  {
+    id: 112,
+    juz: 1,
+    tahap: 'Tahap 3 • Tanwin, Sukun & Tasydid',
+    pertemuanMulai: 100,
+    pertemuanSelesai: 108,
+    jumlahPertemuan: 9,
+    halaman: 'Hal. 23–24',
+    judul: 'Harakat Tanwin (ـً ـٍ ـٌ) — Fathatain, Kasratain, Dhommatain',
+    milestone: false,
+    motto: 'BUNYIKAN AKHIRAN "N" JELAS DAN PENDEK PADA SETIAP TANDA TANWIN',
+    tujuan:
+      'Peserta didik mampu mengenali dan melafalkan harakat Fathatain (ـً), Kasratain (ـٍ), dan Dhommatain (ـٌ) secara tepat dan tidak memanjangkannya.',
+    ringkasan:
+      'Pengenalan tiga tanda tanwin di akhir kata benda beserta latihan kata-kata Al-Qur\'an berakhiran tanwin.',
+    contohBacaan: 'بَابًا - بَابٍ - بَابٌ • كِتَابًا - كِتَابٍ - كِتَابٌ • عَلِيمًا حَكِيمًا',
+    panduanMuallim:
+      'Koreksi kebiasaan memanjangkan bunyi sebelum tanwin (misalnya "kitaaabaaan"); pastikan tetap pendek 1 ketukan.'
+  },
+  {
+    id: 113,
+    juz: 1,
+    tahap: 'Tahap 3 • Tanwin, Sukun & Tasydid',
+    pertemuanMulai: 109,
+    pertemuanSelesai: 117,
+    jumlahPertemuan: 9,
+    halaman: 'Hal. 25–26',
+    judul: 'Tanda Sukun (ـْ) & Huruf Lin (وْ / يْ)',
+    milestone: false,
+    motto: 'MATIKAN HURUF BERSUKUN DENGAN TEPAT TANPA MEMANTULKAN HURUF NON-QOLQOLAH',
+    tujuan:
+      'Peserta didik mampu membaca huruf mati bertanda Sukun (ـْ) serta melafalkan Huruf Lin (وْ dan يْ didahului Fathah) secara lembut.',
+    ringkasan:
+      'Latihan konsonan mati pada huruf مْ، نْ، لْ، رْ، سْ، حْ، عْ serta pelafalan lembut pada huruf Lin (خَوْفٌ، بَيْتٌ، يَوْمٌ، قُرَيْشٍ).',
+    contohBacaan: 'اَلْحَمْدُ • يَعْلَمُونَ • اَنْعَمْتَ • خَوْفٌ • بَيْتٌ • يَوْمَئِذٍ',
+    panduanMuallim:
+      'Jaga agar huruf sukun selain Qolqolah (seperti لْ، مْ، نْ، سْ) tidak memantul atau menimbulkan suara vokal tambahan.'
+  },
+  {
+    id: 114,
+    juz: 1,
+    tahap: 'Tahap 3 • Tanwin, Sukun & Tasydid',
+    pertemuanMulai: 118,
+    pertemuanSelesai: 126,
+    jumlahPertemuan: 9,
+    halaman: 'Hal. 27–28',
+    judul: 'Tanda Tasydid (ـّ), Ghunnah Dasar & Pantulan Qalqalah',
+    milestone: false,
+    motto: 'TEKAN HURUF BERTASYDID DENGAN MANTAP DAN PANTULKAN HURUF QOLQOLAH (ق ط ب ج د)',
+    tujuan:
+      'Peserta didik mampu melafalkan penekanan huruf bertasydid (ـّ), mendengungkan نّ/مّ, serta memantulkan 5 huruf Qolqolah saat sukun.',
+    ringkasan:
+      'Pengenalan tanda kepala huruf Sin kecil (Tasydid) sebagai tanda huruf ganda, dengung Ghunnah awal, serta 5 huruf Qolqolah (قُطْبُ جَدٍّ).',
+    contohBacaan: 'رَبَّنَا • إِيَّاكَ • إِنَّ • ثُمَّ • يَقْطَعُونَ • يَدْخُلُونَ • اَبْصَارُهُمْ',
+    panduanMuallim:
+      'Latih penekanan tasydid secara tegas tanpa memanjangkan harakat huruf sebelumnya.'
+  },
+  {
+    id: 115,
+    juz: 1,
+    tahap: 'Tahap 3 • Tanwin, Sukun & Tasydid',
+    pertemuanMulai: 127,
+    pertemuanSelesai: 135,
+    jumlahPertemuan: 9,
+    halaman: 'Hal. 29–30',
+    judul: 'Perbandingan Al-Qamariyah & Al-Syamsiyah (Evaluasi Tahap 3)',
+    milestone: true,
+    motto: 'BACA JELAS LAM SUKUN PADA AL-QAMARIYAH DAN LEBURKAN PADA AL-SYAMSIYAH',
+    tujuan:
+      'Peserta didik mampu membedakan bacaan Al-Qamariyah (اَلْقَمَرُ) dan Al-Syamsiyah (اَلشَّمْسُ) serta lulus Evaluasi Tahap 3 Juz 1.',
+    ringkasan:
+      'Perbandingan langsung kata berawalan ال yang dibaca jelas huruf Lam-nya (14 huruf Qamariyah) dan yang langsung masuk ke huruf bertasydid (14 huruf Syamsiyah).',
+    contohBacaan: 'اَلْحَمْدُ - اَلرَّحْمٰنِ • اَلْقَمَرُ - اَلشَّمْسُ • اَلْيَوْمُ - اَلدِّينِ',
+    panduanMuallim:
+      'Lakukan tes bacaan campuran Al-Qamariyah dan Al-Syamsiyah sebelum peserta masuk ke Tahap 4 (Hukum Mad).'
+  },
+
+  // -------------------- TAHAP 4: MAD THABI'I, LAFZUL JALALAH & BACAAN SHOLAT (HAL. 31–40) --------------------
+  {
+    id: 116,
+    juz: 1,
+    tahap: 'Tahap 4 • Mad Thabi\'i & Bacaan Sholat',
+    pertemuanMulai: 136,
+    pertemuanSelesai: 144,
+    jumlahPertemuan: 9,
+    halaman: 'Hal. 31–32',
+    judul: 'Mad Thabi\'i (ا ، وْ ، يْ — 2 Harakat) & Harakat Tegak',
+    milestone: false,
+    motto: 'AYUNKAN BACAAN MAD THABI\'I PAS 2 HAROKAT — JANGAN KURANG DAN JANGAN LEBIH',
+    tujuan:
+      'Peserta didik mampu melafalkan Mad Thabi\'i (Alif setelah Fathah, Wau sukun setelah Dhommah, Ya sukun setelah Kasrah) serta Fathah/Kasrah/Dhommah tegak sepanjang 2 harokat.',
+    ringkasan:
+      'Pengenalan hukum panjang dasar 2 harokat dalam Al-Qur\'an beserta tanda harakat berdiri/terbalik pada mushaf standar.',
+    contohBacaan: 'قَالَ - يَقُولُ - قِيلَ • نُوحِيهَا • مٰلِكِ • اٰمَنَ • رَسُولِهِ',
+    panduanMuallim:
+      'Gunakan ayunan 2 ketukan jari secara konsisten agar peserta bisa membedakan huruf pendek (1 ketukan) dan mad (2 ketukan).'
+  },
+  {
+    id: 117,
+    juz: 1,
+    tahap: 'Tahap 4 • Mad Thabi\'i & Bacaan Sholat',
+    pertemuanMulai: 145,
+    pertemuanSelesai: 153,
+    jumlahPertemuan: 9,
+    halaman: 'Hal. 33–34',
+    judul: 'Mad Badal & Pembedaan Hamzah Sukun (أْ) vs. \'Ain Sukun (عْ)',
+    milestone: false,
+    motto: 'SENTAK HALUS HAMZAH SUKUN DAN ALIRKAN SUARA TENGGOROKAN PADA AIN SUKUN',
+    tujuan:
+      'Peserta didik mampu membaca Mad Badal (2 harokat) serta membedakan secara tegas bunyi Hamzah sukun (يُؤْمِنُونَ) dengan \'Ain sukun (يَعْمَلُونَ).',
+    ringkasan:
+      'Latihan khusus meluruskan kekeliruan umum antara Hamzah sukun yang tertutup rapat dengan \'Ain sukun yang mengalir lembut di tenggorokan tengah.',
+    contohBacaan: 'اٰمَنُوا - اُوتُوا - اِيمَانًا • يُؤْمِنُونَ - يَعْمَلُونَ • بِئْسَ - بَعْدَ',
+    panduanMuallim:
+      'Minta peserta mengulang pasangan kata يُؤْمِنُونَ dan يَعْمَلُونَ hingga perbedaan bunyi keduanya terdengar sangat jelas.'
+  },
+  {
+    id: 118,
+    juz: 1,
+    tahap: 'Tahap 4 • Mad Thabi\'i & Bacaan Sholat',
+    pertemuanMulai: 154,
+    pertemuanSelesai: 162,
+    jumlahPertemuan: 9,
+    halaman: 'Hal. 35–36',
+    judul: 'Lafzul Jalalah (اللّٰه) Tafkhim (Tebal) & Tarqiq (Tipis)',
+    milestone: false,
+    motto: 'TEBALKAN LAFZUL JALALAH SETELAH FATHAH/DHOMMAH DAN TIPISKAN SETELAH KASRAH',
+    tujuan:
+      'Peserta didik mampu membedakan pelafalan lafadz اللّٰه tebal (Tafkhim) dan tipis (Tarqiq) dalam berbagai ayat Al-Qur\'an.',
+    ringkasan:
+      'Kaidah pelafalan nama Allah: dibaca tebal (Llooh) jika didahului Fathah/Dhommah (مِنَ اللّٰهِ، رَسُولُ اللّٰهِ) dan tipis (Llaah) jika didahului Kasrah (بِسْمِ اللّٰهِ، لِلّٰهِ).',
+    contohBacaan: 'قُلْ هُوَ اللّٰهُ • عَبْدُ اللّٰهِ • بِسْمِ اللّٰهِ • اَلْحَمْدُ لِلّٰهِ',
+    panduanMuallim:
+      'Latih bacaan Basmalah secara khusus agar lafadz اللّٰهِ terdengar tipis dan jernih setelah huruf Mim kasrah.'
+  },
+  {
+    id: 119,
+    juz: 1,
+    tahap: 'Tahap 4 • Mad Thabi\'i & Bacaan Sholat',
+    pertemuanMulai: 163,
+    pertemuanSelesai: 171,
+    jumlahPertemuan: 9,
+    halaman: 'Hal. 37–38',
+    judul: 'Praktik Bacaan Sholat Wajib (Takbiratul Ihram, Iftitah, Ruku\' & Sujud)',
+    milestone: false,
+    motto: 'TERAPKAN SELURUH KAIDAH JUZ 1 DALAM BACAAN SHOLAT SEHARI-HARI',
+    tujuan:
+      'Peserta didik mampu membaca dan menghafal bacaan Takbiratul Ihram, Doa Iftitah, Ruku\', I\'tidal, Sujud, dan Duduk di Antara Dua Sujud dengan fasih.',
+    ringkasan:
+      'Aplikasi langsung seluruh materi Juz 1 (makhraj, tasydid, sukun, dan mad thabi\'i) pada bacaan sholat wajib.',
+    contohBacaan: 'اَللّٰهُ اَكْبَرُ • سُبْحَانَ رَبِّيَ الْعَظِيمِ وَبِحَمْدِهِ • سُبْحَانَ رَبِّيَ الْاَعْلَى',
+    panduanMuallim:
+      'Simak bacaan sholat setiap peserta secara teliti terutama ketepatan panjang-pendek (mad) pada tiap kalimat.'
+  },
+  {
+    id: 120,
+    juz: 1,
+    tahap: 'Tahap 4 • Mad Thabi\'i & Bacaan Sholat',
+    pertemuanMulai: 172,
+    pertemuanSelesai: 180,
+    jumlahPertemuan: 9,
+    halaman: 'Hal. 39–40',
+    judul: 'Tasyahud, Shalawat Ibrahimiyah & Munaqosyah Khatam Juz 1',
+    milestone: true,
+    motto: 'LULUS JUZ 1 DENGAN BACAAN LANCAR, TARTIL, DAN SIAP MELANGKAH KE JUZ 2',
+    tujuan:
+      'Peserta didik mampu membaca Tasyahud Akhir, Shalawat Ibrahimiyah, dan Salam dengan fasih serta lulus Munaqosyah Akhir Metode Al-Ishlah Juz 1.',
+    ringkasan:
+      'Penuntasan bacaan tasyahud akhir dan doa sebelum salam, dilanjutkan evaluasi kelulusan Juz 1 (Hal. 1–40) sebelum naik ke buku Juz 2.',
+    contohBacaan: 'اَلتَّحِيَّاتُ الْمُبَارَكَاتُ الصَّلَوَاتُ الطَّيِّبَاتُ لِلّٰهِ • اَللّٰهُمَّ صَلِّ عَلَى مُحَمَّدٍ',
+    panduanMuallim:
+      'Halaman 40 merupakan puncak evaluasi Munaqosyah Juz 1; peserta yang lulus berhak naik ke Al-Ishlah Juz 2 Halaman 1.'
+  }
+];
+
+// ============================================================================
+// DATABASE KURIKULUM METODE AL-ISHLAH JUZ 2 (HALAMAN 1–48 • 46 UNIT)
+// Standar Program Unggulan: 180 Pertemuan Juz 2 (2 JP × 35 Menit = 70 Menit/Hari)
+// ============================================================================
+const KURIKULUM_ISHLAH_JUZ_2 = [
+  // -------------------- TAHAP 1: KAIDAH NUN & MIM SUKUN (HAL. 1–12) --------------------
   {
     id: 1,
-    bagian: 'Bagian 1',
-    kelas: 'Kelas 1 SD',
-    fase: 'Fase A',
-    semester: 'Semester 1',
-    halaman: 'Hal. 1–2',
-    judul: 'Huruf Tunggal Berharokat Fathah (اَ – خَ)',
+    juz: 2,
+    tahap: 'Tahap 1 • Kaidah Nun & Mim Sukun',
+    pertemuanMulai: 1,
+    pertemuanSelesai: 4,
+    jumlahPertemuan: 4,
+    halaman: 'Hal. 1',
+    judul: 'Ghunnah (الْغُنَّةُ)',
     milestone: false,
-    motto: 'BUKA MULUT SEMPURNA DAN UCAPKAN BUNYI A DENGAN SUARA LANTANG & PENDEK',
+    motto: 'TAHAN DENGUNG GHUNNAH 2 HAROKAT DENGAN SUARA MERDU DAN JELAS',
     tujuan:
-      'Peserta didik mampu mengenali bentuk dan melafalkan huruf hijaiyah tunggal berharokat Fathah dari Alif (اَ) hingga Kho (خَ) secara cepat, pendek (1 harokat), dan tepat makhrojnya.',
+      'Peserta didik mampu mengenali huruf Nun dan Mim bertasydid (نّ - مّ) seperti pada إِنَّهُ dan وَلَمَّا serta melafalkannya berdengung merdu selama 2 harokat.',
     ringkasan:
-      'Pengenalan 7 huruf awal berharokat Fathah (اَ، بَ، تَ، ثَ، جَ، حَ، خَ) dengan penekanan posisi makhroj pangkal tenggorokan (اَ), dua bibir (بَ), ujung lidah ke pangkal gigi seri atas (تَ), ujung lidah keluar sedikit (ثَ), tengah lidah (جَ), tengah tenggorokan bersih (حَ), dan ujung tenggorokan (خَ).',
-    panduanSD:
-      'Latih siswa Kelas 1 SD membedakan dengan tegas bunyi تَ (ta) vs ثَ (tsa) serta حَ (ha bersih) vs خَ (kho) tanpa memanjangkan suara.'
+      'Huruf Nun dan Mim bertasydid dibaca berdengung merdu selama 2 harokat. Latihan penerapan menggunakan QS. An-Nas, potongan QS. Al-Insan: 3, QS. Ad-Duha: 9–11, dan QS. Al-Fath: 1.',
+    contohBacaan: 'إِنَّهُ • وَلَمَّا • قُلْ أَعُوذُ بِرَبِّ النَّاسِ • فَأَمَّا الْيَتِيمَ فَلَا تَقْهَرْ',
+    panduanMuallim:
+      'Gunakan ketukan 2 jari untuk melatih peserta menahan dengung di pangkal hidung (khoisyum) secara stabil sebelum masuk ke huruf berikutnya.'
   },
   {
     id: 2,
-    bagian: 'Bagian 1',
-    kelas: 'Kelas 1 SD',
-    fase: 'Fase A',
-    semester: 'Semester 1',
-    halaman: 'Hal. 3–4',
-    judul: 'Huruf Tunggal Berharokat Fathah Lanjutan (دَ – غَ)',
+    juz: 2,
+    tahap: 'Tahap 1 • Kaidah Nun & Mim Sukun',
+    pertemuanMulai: 5,
+    pertemuanSelesai: 8,
+    jumlahPertemuan: 4,
+    halaman: 'Hal. 2',
+    judul: 'Peta 4 Hukum Nun Sukun (نْ) dan Tanwin',
     milestone: false,
-    motto: 'BEDAKAN HURUF TIPIS DAN TEBAL DENGAN POSISI LIDAH YANG TEPAT',
+    motto: 'KENALI HURUF SETELAH NUN SUKUN DAN TANWIN SEBELUM MEMBUNYIKANNYA',
     tujuan:
-      'Peserta didik mampu mengenali bentuk dan melafalkan huruf hijaiyah berharokat Fathah dari Dal (دَ) hingga Ghain (غَ) secara fasih dan terputus pendek.',
+      'Peserta didik mampu memetakan 4 hukum pertemuan Nun sukun/tanwin dengan 28 huruf hijaiyah: Idzhar (6), Idgham (6), Iqlab (1), dan Ikhfa (15).',
     ringkasan:
-      'Pengenalan 12 huruf lanjutan berharokat Fathah (دَ، ذَ، رَ، زَ، سَ، شَ، صَ، ضَ، طَ، ظَ، عَ، غَ) disertai latihan membedakan huruf berdekatan seperti دَ–ذَ، سَ–شَ–صَ، ضَ–ظَ، dan عَ–غَ.',
-    panduanSD:
-      'Gunakan cermin kecil atau peragaan gerak mulut agar anak mudah membedakan huruf tipis (سَ، تَ، ذَ) dan huruf tebal/isti\'la (صَ، طَ، ظَ، ضَ).'
+      'Penjelasan ringkas: Idzhar (ء ه ع ح غ خ) dibaca jelas tanpa dengung; Idgham (ي ر م ل و ن) dimasukkan ke huruf berikutnya; Iqlab (ب) diganti bunyi Mim; Ikhfa (15 huruf) disamarkan berdengung.',
+    contohBacaan: 'مَنْ آمَنَ (Idzhar) • مَنْ يُؤْمِنُ (Idgham) • مِنْ بَعْدِ (Iqlab) • إِنْ أَنْتُمْ (Ikhfa)',
+    panduanMuallim:
+      'Latih pengelompokan huruf lewat rumus cepat: 6 huruf tenggorokan (Idzhar), YARMALUN (Idgham), huruf Ba (Iqlab), dan 15 huruf sisanya (Ikhfa).'
   },
   {
     id: 3,
-    bagian: 'Bagian 1',
-    kelas: 'Kelas 1 SD',
-    fase: 'Fase A',
-    semester: 'Semester 1',
-    halaman: 'Hal. 5–6',
-    judul: 'Huruf Tunggal Berharokat Fathah Akhir (فَ – يَ)',
+    juz: 2,
+    tahap: 'Tahap 1 • Kaidah Nun & Mim Sukun',
+    pertemuanMulai: 9,
+    pertemuanSelesai: 12,
+    jumlahPertemuan: 4,
+    halaman: 'Hal. 3',
+    judul: 'Idzhar (إِظْهَارٌ)',
     milestone: false,
-    motto: 'KUASAI SELURUH 29 HURUF HIJAIYAH FATHAH SECARA ACAK TANPA MENGEJA',
+    motto: 'BACALAH JELAS DAN TEGAS TANPA DENGUNG SAAT BERTEMU HURUF TENGGOROKAN',
     tujuan:
-      'Peserta didik mampu melafalkan huruf Fa (فَ) hingga Ya (يَ) berharokat Fathah serta membaca seluruh huruf hijaiyah secara acak dengan cepat dan tanpa jeda panjang.',
+      'Peserta didik mampu melafalkan hukum Idzhar secara jelas tanpa memantul dan tanpa dengung saat Nun sukun/tanwin bertemu 6 huruf tenggorokan (ء ه ع ح غ خ).',
     ringkasan:
-      'Pengenalan huruf akhir (فَ، قَ، كَ، لَ، مَ، نَ، وَ، هَ، لَا، ءَ، يَ) dilengkapi latihan bacaan 2–3 huruf terpisah secara acak untuk menguji daya ingat visual bentuk huruf dan titiknya.',
-    panduanSD:
-      'Tunjuk huruf secara acak dari bawah ke atas atau kanan ke kiri agar siswa benar-benar mengenali bentuk huruf, bukan sekadar menghafal urutan lagu.'
+      'Pendalaman hukum Idzhar yang harus dibaca jelas tanpa dengung saat bertemu 6 huruf tenggorokan, disertai 11 baris latihan ayat.',
+    contohBacaan: 'فَمَنْ آمَنَ • إِنْ هُوَ • أَنْعَمْتَ • مِنْ حَوْلِكَ • بِقُرْآنٍ غَيْرِ • وَإِنْ خِفْتُمْ',
+    panduanMuallim:
+      'Pastikan peserta tidak menahan suara Nun sukun terlalu lama agar bunyi "n" terdengar bersih dan tidak menyerupai dengung ikhfa.'
   },
   {
     id: 4,
-    bagian: 'Bagian 1',
-    kelas: 'Kelas 1 SD',
-    fase: 'Fase A',
-    semester: 'Semester 1',
-    halaman: 'Hal. 7–8',
-    judul: 'Latihan Kata Terpisah & Bentuk Huruf Sambung Awal–Tengah–Akhir',
+    juz: 2,
+    tahap: 'Tahap 1 • Kaidah Nun & Mim Sukun',
+    pertemuanMulai: 13,
+    pertemuanSelesai: 16,
+    jumlahPertemuan: 4,
+    halaman: 'Hal. 4',
+    judul: 'Idgham & Pengecualian (Idzhar Mutlaq)',
     milestone: false,
-    motto: 'KENALI KEPALA HURUF DAN JUMLAH TITIKNYA SAAT HURUF MULAI DISAMBUNG',
+    motto: 'PERHATIKAN 4 KATA PENGECUALIAN YANG TETAP DIBACA JELAS DALAM SATU KATA',
     tujuan:
-      'Peserta didik mampu mengenali perubahan bentuk huruf hijaiyah ketika berada di awal, tengah, dan akhir kata serta mengetahui 6 huruf yang tidak dapat disambung ke kiri.',
+      'Peserta didik mampu memasukkan bunyi Nun sukun/tanwin ke huruf Idgham serta mengenali 4 pengecualian Idzhar Mutlaq yang wajib dibaca jelas.',
     ringkasan:
-      'Tabel perubahan bentuk huruf sambung (awal–tengah–akhir) serta pengenalan 6 huruf pemutus sambungan ke kiri (ا، د، ذ، ر، ز، و) beserta latihan membaca pasangan 2 huruf sambung berharokat Fathah.',
-    panduanSD:
-      'Ingatkan rumus mudah bagi anak Kelas 1: "Lihat kepala dan titiknya" (misal titik 1 di bawah = Ba, titik 2 di atas = Ta, titik 3 di atas = Tsa).'
+      'Memasukkan bunyi Nun sukun/tanwin ke huruf Idgham dengan hentakan halus ditahan 1–2 harokat (ي ن م و) serta tanpa ghunnah (ل ر). Tercantum 4 pengecualian Idzhar Mutlaq.',
+    contohBacaan: 'دُنْيَا • بُنْيَانٌ • صِنْوَانٌ • قِنْوَانٌ (4 Pengecualian Idzhar Mutlaq)',
+    panduanMuallim:
+      'Tekankan bahwa Idgham hanya terjadi jika Nun sukun dan huruf Idgham berada di dua kata terpisah; jika menyatu dalam satu kata, dibaca jelas.'
   },
   {
     id: 5,
-    bagian: 'Bagian 1',
-    kelas: 'Kelas 1 SD',
-    fase: 'Fase A',
-    semester: 'Semester 1',
-    halaman: 'Hal. 9–10',
-    judul: 'Latihan Huruf Sambung Fathah & Evaluasi Tengah Semester 1',
-    milestone: true,
-    motto: 'BACALAH LANGSUNG KATA SAMBUNG 3 HURUF DENGAN KETUKAN PENDEK DAN LANCAR',
+    juz: 2,
+    tahap: 'Tahap 1 • Kaidah Nun & Mim Sukun',
+    pertemuanMulai: 17,
+    pertemuanSelesai: 20,
+    jumlahPertemuan: 4,
+    halaman: 'Hal. 5',
+    judul: 'Idgham Bighunnah vs. Idgham Bilaghunnah',
+    milestone: false,
+    motto: 'BEDAKAN IDGHAM YANG BERDENGUNG DAN YANG LANGSUNG MASUK TANPA DENGUNG',
     tujuan:
-      'Peserta didik mampu membaca kata sambung 3 huruf berharokat Fathah secara langsung tanpa mengeja serta menuntaskan evaluasi Semester 1 Kelas 1 SD.',
+      'Peserta didik mampu membedakan pelafalan Idgham Bighunnah (berdengung pada ي ن م و) dan Idgham Bilaghunnah (tanpa dengung pada ل ر).',
     ringkasan:
-      'Latihan intensif kata sambung 3 huruf berharokat Fathah (seperti كَتَبَ، نَصَرَ، فَتَحَ، جَعَلَ، ذَهَبَ، خَلَقَ) ditutup lembar evaluasi kemampuan membaca langsung (tanpa mengeja) sebagai tolok ukur Semester 1.',
-    panduanSD:
-      'Pastikan siswa tidak mengeja ("kaf fathah ka, ta fathah ta"), melainkan langsung membunyikan "ka-ta-ba" secara mengalir dan terputus pendek.'
+      'Perbandingan langsung contoh Idgham dengan dengung dan tanpa dengung, ditutup 7 baris latihan identifikasi.',
+    contohBacaan: 'وَمَنْ يَعْمَلْ • مِنْ مَسَدٍ (Bighunnah) | مِنْ رَبِّهِمْ • وَيْلٌ لِكُلِّ (Bilaghunnah)',
+    panduanMuallim:
+      'Uji peserta secara berpasangan: satu membaca contoh Bighunnah (ditahan 2 ketukan), pasangannya membaca contoh Bilaghunnah (langsung masuk tanpa ditahan).'
   },
   {
     id: 6,
-    bagian: 'Bagian 1',
-    kelas: 'Kelas 1 SD',
-    fase: 'Fase A',
-    semester: 'Semester 2',
-    halaman: 'Hal. 11–13',
-    judul: 'Pengenalan Harokat Kasroh ( ِ ) & Latihan Kata Sambung',
-    milestone: false,
-    motto: 'TARIK RAHANG KE BAWAH DENGAN SENYUM RINGAN UNTUK BUNYI I YANG BERSIH',
+    juz: 2,
+    tahap: 'Tahap 1 • Kaidah Nun & Mim Sukun',
+    pertemuanMulai: 21,
+    pertemuanSelesai: 24,
+    jumlahPertemuan: 4,
+    halaman: 'Hal. 6',
+    judul: 'Iqlab (إِقْلَابٌ) & Evaluasi Hukum Nun Sukun Dasar',
+    milestone: true,
+    motto: 'UBAH BUNYI NUN MENJADI MIM BERDENGUNG SAAT BERTEMU HURUF BA',
     tujuan:
-      'Peserta didik mampu melafalkan harokat Kasroh (bunyi "i") secara jernih dan membedakannya dengan Fathah dalam rangkaian kata sambung 3 huruf.',
+      'Peserta didik mampu mengubah bunyi Nun sukun/tanwin menjadi bunyi Mim (م) yang mendengung saat bertemu huruf Ba (ب) serta menuntaskan evaluasi Hal. 1–6.',
     ringkasan:
-      'Pengenalan tanda harokat Kasroh di bawah huruf (اِ – يِ), latihan perbandingan Fathah–Kasroh (بَ – بِ، تَ – تِ، سَ – سِ), serta latihan kata sambung kombinasi Fathah dan Kasroh (seperti عَلِمَ، سَمِعَ، شَهِدَ، حَمِدَ).',
-    panduanSD:
-      'Koreksi bunyi Kasroh yang miring ke arah "e" (seperti "be" atau "me"); latih anak menarik bibir sedikit tersenyum agar bunyi "i" terdengar jernih.'
+      'Nun sukun/tanwin bertemu huruf Ba (ب) diganti bunyi Mim (م) dan mendengung, disertai 11 baris latihan ayat.',
+    contohBacaan: 'مِنْ بَيْنِ • بِذَنْبِهِمْ • يَنْبَغِي • مِنْ بَعْدِ • حَدِيثٍ بَعْدَهُ • لَيُنْبَذَنَّ',
+    panduanMuallim:
+      'Ingatkan peserta untuk merapatkan kedua bibir secara lembut (tidak ditekan keras) saat melafalkan bunyi Mim Iqlab.'
   },
   {
     id: 7,
-    bagian: 'Bagian 1',
-    kelas: 'Kelas 1 SD',
-    fase: 'Fase A',
-    semester: 'Semester 2',
-    halaman: 'Hal. 14–16',
-    judul: 'Pengenalan Harokat Dhommah ( ُ ) & Kombinasi Fathah–Kasroh–Dhommah',
+    juz: 2,
+    tahap: 'Tahap 1 • Kaidah Nun & Mim Sukun',
+    pertemuanMulai: 25,
+    pertemuanSelesai: 28,
+    jumlahPertemuan: 4,
+    halaman: 'Hal. 7',
+    judul: 'Ikhfa (Bagian 1 — 11 Huruf)',
     milestone: false,
-    motto: 'MONYONGKAN KEDUA BIBIR KE DEPAN DENGAN SEMPURNA UNTUK BUNYI U YANG JELAS',
+    motto: 'SAMARKAN BUNYI NUN DENGAN DENGUNG MERDU DAN BERSIAP KE HURUF BERIKUTNYA',
     tujuan:
-      'Peserta didik mampu melafalkan harokat Dhommah (bunyi "u") secara bulat dan memadukan harokat Fathah, Kasroh, dan Dhommah dalam satu kata.',
+      'Peserta didik mampu menyamarkan bunyi Nun sukun/tanwin dengan dengung merdu saat bertemu 11 huruf Ikhfa pertama (ص، د، ث، ك، ج، س، ق، ش، ذ، ط، ز).',
     ringkasan:
-      'Pengenalan tanda harokat Dhommah di atas huruf (اُ – يُ), latihan pola tiga harokat berurutan (بَ بِ بُ، تَ تِ تُ، جَ جِ جُ), serta kata-kata campuran (seperti كُتِبَ، قُرِئَ، خُلِقَ، رُزِقَ).',
-    panduanSD:
-      'Pastikan kedua bibir siswa benar-benar membulat saat membaca Dhommah lalu kembali rileks saat berpindah ke Fathah atau Kasroh.'
+      'Nun sukun/tanwin bertemu huruf Ikhfa dibaca berdengung merdu. Memuat 11 baris contoh untuk huruf ص، د، ث، ك، ج، س، ق، ش، ذ، ط، dan ز.',
+    contohBacaan: 'مِنْ صَلْصَالٍ • عِنْدَهُ • مَنْثُورًا • مَنْ كَانَ • أَنْجَيْنَا • مِنْ سُوءٍ',
+    panduanMuallim:
+      'Arahkan ujung lidah peserta agar tidak menempel ke langit-langit atas, melainkan mengambang mendekati makhroj huruf setelahnya.'
   },
   {
     id: 8,
-    bagian: 'Bagian 1',
-    kelas: 'Kelas 1 SD',
-    fase: 'Fase A',
-    semester: 'Semester 2',
-    halaman: 'Hal. 17–20',
-    judul: 'Bacaan Pendek 3–4 Huruf Sambung & Ujian Kenaikan Kelas 1',
-    milestone: true,
-    motto: 'JAGA IRAMA PENDEK 1 KETUKAN PADA SEMUA HAROKAT DASAR TANPA TERBURU-BURU',
+    juz: 2,
+    tahap: 'Tahap 1 • Kaidah Nun & Mim Sukun',
+    pertemuanMulai: 29,
+    pertemuanSelesai: 32,
+    jumlahPertemuan: 4,
+    halaman: 'Hal. 8',
+    judul: 'Ikhfa (Bagian 2 — 4 Huruf & Latihan Campuran)',
+    milestone: false,
+    motto: 'KUASAI SELURUH 15 HURUF IKHFA DENGAN KETUKAN DENGUNG YANG STABIL',
     tujuan:
-      'Peserta didik mampu membaca rangkaian 3–4 huruf sambung berharokat dasar (Fathah, Kasroh, Dhommah) secara lancar dan lulus evaluasi akhir Kelas 1 SD.',
+      'Peserta didik mampu melafalkan 4 huruf Ikhfa tersisa (ف، ت، ض، ظ) dan mempraktikkan seluruh 15 huruf Ikhfa dalam latihan campuran ayat.',
     ringkasan:
-      'Latihan penguatan kelancaran membaca kata 3–4 huruf sambung dan dua kata berangkai pendek (seperti وَوَجَدَ، فَجَعَلَ، كَتَبَ وَقَرَأَ) sebagai evaluasi komprehensif kenaikan ke materi Kelas 2 SD.',
-    panduanSD:
-      'Lakukan tes talaqqi individu halaman 17–20; siswa dinyatakan lulus Bagian 1 jika mampu membaca lancar tanpa tersendat dan tanpa memanjangkan bacaan pendek.'
+      'Lanjutan 4 huruf tersisa (ف، ت، ض، ظ) beserta 8 baris latihan campuran hukum Ikhfa dalam potongan ayat.',
+    contohBacaan: 'أَنْفُسَهُمْ • كُنْتُمْ • مَنْضُودٍ • يَنْظُرُونَ',
+    panduanMuallim:
+      'Perhatikan perbedaan Ikhfa tebal (saat bertemu ص، ض، ط، ظ، ق) dan Ikhfa tipis pada huruf lainnya.'
   },
-
-  // -------------------- BAGIAN 2: KELAS 2 SD (HAL. 21–40) -------------------
   {
     id: 9,
-    bagian: 'Bagian 2',
-    kelas: 'Kelas 2 SD',
-    fase: 'Fase A',
-    semester: 'Semester 1',
-    halaman: 'Hal. 21–24',
-    judul: "Bacaan Panjang (Mad Thobi'i) — Alif, Ya Sukun, dan Wau Sukun",
+    juz: 2,
+    tahap: 'Tahap 1 • Kaidah Nun & Mim Sukun',
+    pertemuanMulai: 33,
+    pertemuanSelesai: 36,
+    jumlahPertemuan: 4,
+    halaman: 'Hal. 9',
+    judul: '3 Hukum Bacaan Mim Sukun (مْ)',
     milestone: false,
-    motto: 'AYUNKAN BACAAN PANJANG TEPAT 2 HAROKAT — JANGAN TERLALU PENDEK ATAU BERLEBIHAN',
+    motto: 'MIM SUKUN BERDENGUNG HANYA KETIKA BERTEMU MIM DAN BA',
     tujuan:
-      "Peserta didik mampu membedakan bacaan pendek (1 harokat) dan bacaan panjang Mad Thobi'i (2 harokat) yang ditandai Alif setelah Fathah, Ya sukun setelah Kasroh, dan Wau sukun setelah Dhommah.",
+      'Peserta didik mampu membedakan 3 hukum Mim sukun: Idzhar Syafawi (jelas), Ikhfa Syafawi (bertemu ب), dan Idgham Miimi (bertemu م).',
     ringkasan:
-      "Pengenalan tiga huruf Mad Thobi'i: Fathah diikuti Alif (بَا), Kasroh diikuti Ya sukun (بِي), dan Dhommah diikuti Wau sukun (بُو), disertai latihan perbandingan pasangan pendek-panjang (قَالَ – قَلَ، قِيلَ – قِلَ، يَقُولُ – يَقُلُ).",
-    panduanSD:
-      'Gunakan ketukan 2 jari atau ayunan tangan lembut setiap kali siswa bertemu huruf Mad agar anak Kelas 2 terbiasa mengukur panjang 2 harokat secara konsisten.'
+      'Idzhar Syafawi (dibaca jelas), Ikhfa Syafawi (bertemu ب berdengung 2 harokat), Idgham Miimi (bertemu م berdengung 2 harokat), plus 8 baris latihan.',
+    contohBacaan: 'أَنْعَمْتَ (Idzhar Syafawi) • هُمْ بِمُؤْمِنِينَ (Ikhfa Syafawi) • لَكُمْ مَا (Idgham Miimi)',
+    panduanMuallim:
+      'Tekankan agar bibir tertutup rapat dan cepat saat membaca Idzhar Syafawi terutama ketika Mim sukun bertemu huruf Wau (و) dan Fa (ف).'
   },
   {
     id: 10,
-    bagian: 'Bagian 2',
-    kelas: 'Kelas 2 SD',
-    fase: 'Fase A',
-    semester: 'Semester 1',
-    halaman: 'Hal. 25–27',
-    judul: 'Pengenalan Harokat Tanwin ( ً ٍ ٌ ) — Fathatain, Kasrotain, Dhommatain',
+    juz: 2,
+    tahap: 'Tahap 1 • Kaidah Nun & Mim Sukun',
+    pertemuanMulai: 37,
+    pertemuanSelesai: 40,
+    jumlahPertemuan: 4,
+    halaman: 'Hal. 10',
+    judul: 'Latihan Perbandingan Mim Sukun',
     milestone: false,
-    motto: 'BUNYIKAN AKHIRAN AN, IN, UN DENGAN JELAS DAN SINGKAT TANPA DENGUNG PANJANG',
+    motto: 'LATIH KETELITIAN MEMBEDAKAN IDZHAR SYAFAWI, IKHFA SYAFAWI, DAN IDGHAM MIIMI',
     tujuan:
-      'Peserta didik mampu mengenali dan melafalkan harokat Tanwin (Fathatain "an", Kasrotain "in", Dhommatain "un") di akhir kata dengan jelas dan tepat.',
+      'Peserta didik mampu melafalkan perbandingan berpasangan antara Ikhfa Syafawi dan Idgham Miimi serta contoh tambahan Idzhar Syafawi secara lancar.',
     ringkasan:
-      'Pengenalan tiga tanda Tanwin: Fathatain (بًا – يًا), Kasrotain (بٍ – يٍ), dan Dhommatain (بٌ – يٌ), lengkap dengan aturan penulisan Alif penyangga pada Fathatain (kecuali pada Ta Marbuthoh ةً dan Hamzah ءً).',
-    panduanSD:
-      'Ingatkan siswa agar tidak menahan bunyi "-an/-in/-un" terlalu lama; bunyi tanwin dasar dibaca jelas dan langsung selesai.'
+      'Berisi 10 contoh tambahan Idzhar Syafawi serta perbandingan berpasangan antara 6 contoh Ikhfa Syafawi dan 6 contoh Idgham Miimi.',
+    contohBacaan: 'تَرْمِيهِمْ بِحِجَارَةٍ • عَلَيْهِمْ مُؤْصَدَةٌ • هُمْ فِيهَا خَالِدُونَ',
+    panduanMuallim:
+      'Minta peserta menandai mana contoh yang bertemu Ba (Ikhfa Syafawi) dan mana yang bertemu Mim (Idgham Miimi) sebelum membacanya.'
   },
   {
     id: 11,
-    bagian: 'Bagian 2',
-    kelas: 'Kelas 2 SD',
-    fase: 'Fase A',
-    semester: 'Semester 1',
-    halaman: 'Hal. 28–30',
-    judul: "Latihan Mad Thobi'i & Tanwin + Evaluasi Semester 1 Kelas 2",
-    milestone: true,
-    motto: 'TELITI SETIAP TANDA PANJANG DAN TANWIN DALAM RANGKAIAN KATA AL-QUR\'AN',
+    juz: 2,
+    tahap: 'Tahap 1 • Kaidah Nun & Mim Sukun',
+    pertemuanMulai: 41,
+    pertemuanSelesai: 44,
+    jumlahPertemuan: 4,
+    halaman: 'Hal. 11',
+    judul: 'Idgham Mutamatsilain (إِدْغَامُ الْمُتَمَاثِلَيْنِ)',
+    milestone: false,
+    motto: 'DUA HURUF SAMA BERTEMU DILEBUR MENJADI SATU BUNYI BERTASYDID',
     tujuan:
-      "Peserta didik mampu menggabungkan bacaan pendek, Mad Thobi'i (2 harokat), dan Tanwin dalam satu kalimat serta menuntaskan evaluasi Semester 1 Kelas 2 SD.",
+      'Peserta didik mampu memasukkan huruf sukun pertama ke huruf kedua yang sama (ب، ت، د، ذ، ع، ف، ك، ل، ه) serta memahami motivasi hadis keutamaan belajar Al-Qur\'an.',
     ringkasan:
-      'Latihan campuran kata-kata Al-Qur\'an yang memuat harokat pendek, Mad Thobi\'i, Fathah/Kasroh/Dhommah berdiri, serta Tanwin di akhir kata (seperti كِتَابًا، عَلِيمٌ، غَفُورٍ، حَكِيمًا) sebagai evaluasi tengah tahun.',
-    panduanSD:
-      'Minta siswa menunjuk huruf mana yang dibaca panjang 2 ketukan sebelum mulai membaca satu baris penuh.'
+      'Pertemuan dua huruf yang sama sehingga huruf pertama dimasukkan ke huruf kedua, disertai hadis HR. Bukhari & Muslim tentang pahala belajar Al-Qur\'an.',
+    contohBacaan: 'اِضْرِبْ بِعَصَاكَ • فَمَا رَبِحَتْ تِجَارَتُهُمْ • وَقَدْ دَخَلُوا • قُلْ لَا',
+    panduanMuallim:
+      'Bacakan terjemahan hadis di bagian bawah halaman 11 untuk memotivasi peserta yang masih berproses melancarkan bacaan saat talaqqi.'
   },
   {
     id: 12,
-    bagian: 'Bagian 2',
-    kelas: 'Kelas 2 SD',
-    fase: 'Fase A',
-    semester: 'Semester 2',
-    halaman: 'Hal. 31–34',
-    judul: 'Pengenalan Tanda Sukun ( ْ ) & Pantulan Qolqolah Dasar (ب ج د ط ق)',
-    milestone: false,
-    motto: 'MATIKAN HURUF SUKUN DENGAN MANTAP DAN PANTULKAN 5 HURUF QOLQOLAH',
+    juz: 2,
+    tahap: 'Tahap 1 • Kaidah Nun & Mim Sukun',
+    pertemuanMulai: 45,
+    pertemuanSelesai: 48,
+    jumlahPertemuan: 4,
+    halaman: 'Hal. 12',
+    judul: 'Idgham Mutajanisain & Mutaqaribain (Evaluasi Tahap 1)',
+    milestone: true,
+    motto: 'HURUF PERTAMA DIANGGAP TIDAK ADA DAN LANGSUNG MASUK KE BUNYI HURUF KEDUA',
     tujuan:
-      'Peserta didik mampu melafalkan huruf bertanda Sukun secara bersih tanpa vokal tambahan serta memantulkan 5 huruf Qolqolah (ب، ج، د، ط، ق) dengan jelas.',
+      'Peserta didik mampu menerapkan Idgham Mutajanisain dan Idgham Mutaqaribain serta lulus Evaluasi Ketuntasan Tahap 1 (Hal. 1–12).',
     ringkasan:
-      'Pengenalan tanda Sukun (huruf mati), latihan membedakan huruf sukun biasa (أَلْ، أَمْ، أَنْ، أَرْ، أَسْ) yang ditahan bersih tanpa memantul dengan 5 huruf Qolqolah (أَبْ، أَجْ، أَدْ، أَطْ، أَقْ — rumus BAJU DI THOQO) yang dibaca memantul.',
-    panduanSD:
-      'Koreksi kebiasaan anak menambahkan bunyi vokal "e" pada huruf sukun biasa (misal "al-hamdu" terbaca "ale-hamedu"); latih lidah berhenti mantap pada makhrojnya.'
+      'Idgham Mutajanisain (ت→ط، ت→د، ط→ت، د→ت، ث→ذ، ذ→ظ) dan Idgham Mutaqaribain (ق→ك، ب→م، ل→ر) dengan kaidah huruf pertama dilebur ke huruf kedua.',
+    contohBacaan: 'قَدْ تَبَيَّنَ • أَثْقَلَتْ دَعَوَا • اِرْكَبْ مَعَنَا • أَلَمْ نَخْلُقْكُمْ • قُلْ رَبِّ',
+    panduanMuallim:
+      'Lakukan tes simakan komprehensif Tahap 1 (Hal. 1–12) sebelum peserta melangkah ke Tahap 2.'
   },
+
+  // -------------------- TAHAP 2: HUKUM WAQOF, MUQOTHO'AH & TASYDID (HAL. 13–26) --------------------
   {
     id: 13,
-    bagian: 'Bagian 2',
-    kelas: 'Kelas 2 SD',
-    fase: 'Fase A',
-    semester: 'Semester 2',
-    halaman: 'Hal. 35–37',
-    judul: 'Pengenalan Tanda Tasydid ( ّ ) & Penekanan Huruf Ganda',
+    juz: 2,
+    tahap: 'Tahap 2 • Waqof, Muqotho\'ah & Tasydid',
+    pertemuanMulai: 49,
+    pertemuanSelesai: 52,
+    jumlahPertemuan: 4,
+    halaman: 'Hal. 13',
+    judul: "Mad 'Aridh Lissukun",
     milestone: false,
-    motto: 'TEKAN HURUF BERTASYDID DENGAN MANTAP DAN TAHAN DENGUNG PADA NUN & MIM',
+    motto: 'PANJANGKAN MAD DI AKHIR AYAT 6 HAROKAT DENGAN SUARA MANTAP',
     tujuan:
-      'Peserta didik mampu melafalkan huruf bertanda Tasydid dengan penekanan ganda yang tepat serta menahan dengung 2 harokat pada Nun bertasydid (نّ) dan Mim bertasydid (مّ).',
+      "Peserta didik mampu melafalkan Mad 'Aridh Lissukun sepanjang 6 harokat ketika berhenti (waqof) di akhir ayat, khususnya pada QS. Al-Fatihah.",
     ringkasan:
-      'Pengenalan fungsi Tasydid (penggabungan dua huruf sama: sukun + berharokat), latihan penekanan kata bertasydid (رَبَّنَا، إِيَّاكَ، حَقًّا، كُلَّ، مُحَمَّدٌ), serta pengenalan awal dengung Ghunnah pada إِنَّ dan ثُمَّ.',
-    panduanSD:
-      'Latih siswa merasakan perbedaan antara bacaan tanpa tasydid (عَلِمَ) dan dengan tasydid (عَلَّمَ) melalui ketukan penekanan suara.'
+      'Penjelasan waqof di akhir ayat saat Mad Thobi\'i bertemu huruf yang disukunkan karena berhenti, dibaca panjang 6 harokat. Latihan menggunakan QS. Al-Fatihah.',
+    contohBacaan: 'الْعَالَمِينَ ← الْعَالَمِينْ • الرَّحِيمِ ← الرَّحِيمْ • الْمُفْلِحُونَ ← الْمُفْلِحُونْ',
+    panduanMuallim:
+      'Gunakan ayunan tangan 6 ketukan teratur pada setiap akhir ayat Surat Al-Fatihah agar bacaan serempak dan stabil.'
   },
   {
     id: 14,
-    bagian: 'Bagian 2',
-    kelas: 'Kelas 2 SD',
-    fase: 'Fase A',
-    semester: 'Semester 2',
-    halaman: 'Hal. 38–40',
-    judul: "Latihan Komprehensif Juz 1, Surat Al-Fatihah & Munaqosyah Kelulusan Juz 1",
-    milestone: true,
-    motto: 'BACALAH SURAT AL-FATIHAH DENGAN TARTIL SEBAGAI KUNCI UTAMA SAHNYA SHOLAT',
+    juz: 2,
+    tahap: 'Tahap 2 • Waqof, Muqotho\'ah & Tasydid',
+    pertemuanMulai: 53,
+    pertemuanSelesai: 56,
+    jumlahPertemuan: 4,
+    halaman: 'Hal. 14',
+    judul: "Mad 'Iwad",
+    milestone: false,
+    motto: 'TANWIN FATHAH DI AKHIR AYAT BERUBAH MENJADI FATHAH PANJANG 2 HAROKAT',
     tujuan:
-      'Peserta didik mampu membaca ayat-ayat pendek, Surat Al-Fatihah secara utuh dengan tartil, serta lulus Munaqosyah Akhir Metode Al-Ishlah Juz 1 menuju Juz 2.',
+      "Peserta didik mampu mengubah bunyi tanwin fathah menjadi fathah panjang 2 harokat saat waqof (Mad 'Iwad) dengan tepat.",
     ringkasan:
-      'Latihan gabungan seluruh materi Juz 1 (harokat dasar, Mad Thobi\'i, Tanwin, Sukun, Qolqolah, Tasydid) melalui bacaan Surat Al-Fatihah, Surat An-Nas, Al-Falaq, dan Al-Ikhlas sebagai ujian kelulusan Juz 1.',
-    panduanSD:
-      'Halaman 38–40 merupakan puncak evaluasi kelulusan Metode Al-Ishlah Juz 1 bagi siswa Kelas 2 SD sebelum melangkah ke buku Metode Al-Ishlah Juz 2.'
+      'Tanwin fathah di akhir ayat (waqof) diubah menjadi fathah dan dibaca panjang 2 harokat, dilengkapi 7 contoh perubahan dan latihan QS. Al-Fath: 1–3.',
+    contohBacaan: 'تَوَّابًا ← تَوَّابَا • بِنَاءً ← بِنَاءَا • فَتْحًا مُبِينًا ← فَتْحًا مُبِينَا',
+    panduanMuallim:
+      'Ingatkan peserta: bunyi "-an" hilang saat berhenti dan diganti "-aa" panjang 2 ketukan, kecuali pada huruf Ta Marbuthoh (ة).'
+  },
+  {
+    id: 15,
+    juz: 2,
+    tahap: 'Tahap 2 • Waqof, Muqotho\'ah & Tasydid',
+    pertemuanMulai: 57,
+    pertemuanSelesai: 60,
+    jumlahPertemuan: 4,
+    halaman: 'Hal. 15',
+    judul: "Mad Layyin vs. Mad 'Aridh Lissukun",
+    milestone: false,
+    motto: 'BANDINGKAN BUNYI LEMBUT MAD LAYYIN DAN MAD ARIDH LISSUKUN SAAT WAQOF',
+    tujuan:
+      "Peserta didik mampu membedakan struktur Mad Layyin (QS. Quraisy) dan Mad 'Aridh Lissukun (QS. Al-'Adiyat: 6–11) serta melafalkannya 6 harokat saat waqof.",
+    ringkasan:
+      "Mad Layyin (الْبَيْتِ، خَوْفٍ — QS. Quraisy) vs. Mad 'Aridh Lissukun (لَكَنُودٌ، لَشَهِيدٌ — QS. Al-'Adiyat: 6–11), masing-masing dibaca panjang 6 harokat.",
+    contohBacaan: 'الْبَيْتِ • خَوْفٍ • وَالصَّيْفِ (Mad Layyin) | لَكَنُودٌ • لَشَهِيدٌ (Mad Aridh)',
+    panduanMuallim:
+      'Bimbing peserta menjawab latihan perbandingan di bagian bawah halaman 15 agar memahami perbedaan harokat sebelum huruf mad/layyin.'
+  },
+  {
+    id: 16,
+    juz: 2,
+    tahap: 'Tahap 2 • Waqof, Muqotho\'ah & Tasydid',
+    pertemuanMulai: 61,
+    pertemuanSelesai: 64,
+    jumlahPertemuan: 4,
+    halaman: 'Hal. 16',
+    judul: 'Doa Qunut (دُعَاءُ الْقُنُوتِ)',
+    milestone: false,
+    motto: 'PERHATIKAN AKHIR KALIMAT LAYYIN PADA DOA QUNUT AGAR TIDAK TERPANJANGKAN',
+    tujuan:
+      'Peserta didik mampu membaca dan menghafal Doa Qunut dengan ketepatan panjang-pendek akhir kalimat berpola Layyin (هَدَيْتَ، عَافَيْتَ، قَضَيْتَ).',
+    ringkasan:
+      'Latihan khusus memperhatikan akhir kalimat yang bukan Mad Thobi\'i (pola bunyi Layyin) dengan anjuran dibaca berulang hingga lancar dan hafal.',
+    contohBacaan: 'اَللّٰهُمَّ اهْدِنِي فِيمَنْ هَدَيْتَ • وَعَافِنِي فِيمَنْ عَافَيْتَ • وَتَوَلَّنِي فِيمَنْ تَوَلَّيْتَ',
+    panduanMuallim:
+      'Latih per penggalan kalimat secara klasikal dan berpasangan hingga peserta hafal di luar kepala dengan makhroj fasih.'
+  },
+  {
+    id: 17,
+    juz: 2,
+    tahap: 'Tahap 2 • Waqof, Muqotho\'ah & Tasydid',
+    pertemuanMulai: 65,
+    pertemuanSelesai: 68,
+    jumlahPertemuan: 4,
+    halaman: 'Hal. 17',
+    judul: 'Waqof Pendek & Pantulan Qolqolah',
+    milestone: false,
+    motto: 'JANGAN MEMANJANGKAN AKHIR AYAT YANG TIDAK ADA HURUF MAD',
+    tujuan:
+      'Peserta didik mampu menghentikan bacaan secara pendek pada akhir ayat non-mad serta memantulkan huruf Qolqolah (أَحَدٌ، الْفَلَقِ) dengan tegas.',
+    ringkasan:
+      'Huruf terakhir yang disukunkan dibaca pendek karena tidak didahului huruf mad, disertai pantulan Qolqolah pada QS. Al-Ikhlas dan QS. Al-Falaq.',
+    contohBacaan: 'قُلْ هُوَ اللّٰهُ أَحَدْ • اللّٰهُ الصَّمَدْ • بِرَبِّ الْفَلَقْ • إِذَا وَقَبْ',
+    panduanMuallim:
+      'Koreksi kebiasaan menyeret bunyi "ahaaad" menjadi panjang; pastikan "ha" tetap pendek 1 ketukan lalu langsung memantul pada huruf Dal.'
+  },
+  {
+    id: 18,
+    juz: 2,
+    tahap: 'Tahap 2 • Waqof, Muqotho\'ah & Tasydid',
+    pertemuanMulai: 69,
+    pertemuanSelesai: 72,
+    jumlahPertemuan: 4,
+    halaman: 'Hal. 18',
+    judul: 'Waqof Sukun Tipis (Tidak Dihentakkan)',
+    milestone: false,
+    motto: 'SUKUNKAN AKHIR AYAT NON-QOLQOLAH SECARA TIPIS TANPA PANTULAN',
+    tujuan:
+      'Peserta didik mampu mewaqofkan huruf-huruf sukun di akhir ayat secara tipis dan bersih tanpa pantulan Qolqolah pada QS. Al-Qadr.',
+    ringkasan:
+      'Contoh akhir ayat yang disukunkan dan dibaca tipis tanpa hentakan keras, dilanjutkan latihan QS. Al-Qadr.',
+    contohBacaan: 'وَالْفَجْرْ • وَلَيَالٍ عَشْرْ • لَيْلَةِ الْقَدْرْ • مَطْلَعِ الْفَجْرْ',
+    panduanMuallim:
+      'Latih peserta menahan posisi lidah saat berhenti pada huruf Ra, Ain, Ha, dan Lam agar tidak terdengar suara pantulan tambahan.'
+  },
+  {
+    id: 19,
+    juz: 2,
+    tahap: 'Tahap 2 • Waqof, Muqotho\'ah & Tasydid',
+    pertemuanMulai: 73,
+    pertemuanSelesai: 76,
+    jumlahPertemuan: 4,
+    halaman: 'Hal. 19',
+    judul: 'Ta Marbuthoh (ة → هْ) & Ro Bertasydid di Akhir Ayat',
+    milestone: true,
+    motto: 'TA MARBUTHOH BERUBAH MENJADI HA SUKUN SAAT BERHENTI DI AKHIR AYAT',
+    tujuan:
+      'Peserta didik mampu mengubah bunyi Ta Marbuthoh menjadi Ha sukun saat waqof serta menahan Ro bertasydid 1 harokat pada QS. Al-Qiyamah: 1–12.',
+    ringkasan:
+      'Penjelasan perubahan Ta Marbuthoh menjadi Ha sukun saat waqof, bacaan waqof pendek tanpa mad, serta Ro bertasydid di akhir ayat.',
+    contohBacaan: 'الْقِيَامَةُ ← الْقِيَامَهْ • اللَّوَّامَةِ ← اللَّوَّامَهْ • الْمُسْتَقَرُّ ← الْمُسْتَقَرّْ',
+    panduanMuallim:
+      'Halaman ini menjadi titik evaluasi penguasaan seluruh kaidah waqof dasar (Hal. 13–19).'
+  },
+  {
+    id: 20,
+    juz: 2,
+    tahap: 'Tahap 2 • Waqof, Muqotho\'ah & Tasydid',
+    pertemuanMulai: 77,
+    pertemuanSelesai: 80,
+    jumlahPertemuan: 4,
+    halaman: 'Hal. 20',
+    judul: "14 Huruf Muqotho'ah (Pembuka Surat)",
+    milestone: false,
+    motto: 'KENALI NAMA HURUF DAN PANJANG HAROKAT PADA SETIAP PEMBUKA SURAT',
+    tujuan:
+      'Peserta didik mampu mengenali 14 huruf Muqotho\'ah di 29 awal surat beserta rincian ketukan harokat pada setiap polanya.',
+    ringkasan:
+      'Daftar 14 huruf (ا ح ر س ص ط ع ق ك ل م ن ه ي) di 29 awal surat beserta rincian harokat tiap pola: الم (1-6-6), طه (2-2), يس (2-6), كهيعص (6-2-2-6-6).',
+    contohBacaan: 'الٓمٓ • الٓمٓصٓ • الٓر • طٰهٰ • يٰسٓ • كٓهٰيٰعٓصٓ • حٰمٓ عٓسٓقٓ',
+    panduanMuallim:
+      'Ingatkan peserta bahwa huruf Muqotho\'ah dibaca sesuai nama huruf aslinya (Alif - Laaam - Miiim), bukan dibaca berharakat biasa.'
+  },
+  {
+    id: 21,
+    juz: 2,
+    tahap: 'Tahap 2 • Waqof, Muqotho\'ah & Tasydid',
+    pertemuanMulai: 81,
+    pertemuanSelesai: 84,
+    jumlahPertemuan: 4,
+    halaman: 'Hal. 21',
+    judul: "Latihan Huruf Muqotho'ah",
+    milestone: false,
+    motto: 'BACALAH DENGAN SUARA KERAS TANPA MALU ATAU TAKUT SALAH',
+    tujuan:
+      'Peserta didik mampu melafalkan rangkaian pembuka surat Yasin, Asy-Syura, An-Naml, Maryam, Qaf, Shad, dan Al-Qalam dengan suara lantang dan durasi mad tepat.',
+    ringkasan:
+      'Anjuran membaca dengan suara keras tanpa malu atau takut salah, disertai latihan awal surat-surat pembuka Muqotho\'ah.',
+    contohBacaan: 'يٰسٓ وَالْقُرْآنِ الْحَكِيمِ • طٰسٓمٓ • قٓ وَالْقُرْآنِ الْمَجِيدِ • نٓ وَالْقَلَمِ',
+    panduanMuallim:
+      'Berikan contoh pelafalan كهيعص (Kaaaf - Haa - Yaa - \'Aiiin - Shooood) secara bertahap per huruf sebelum digabung.'
+  },
+  {
+    id: 22,
+    juz: 2,
+    tahap: 'Tahap 2 • Waqof, Muqotho\'ah & Tasydid',
+    pertemuanMulai: 85,
+    pertemuanSelesai: 88,
+    jumlahPertemuan: 4,
+    halaman: 'Hal. 22',
+    judul: 'Tasydid (Syiddah) & Makhraj (Bagian 1)',
+    milestone: false,
+    motto: 'TEKAN HURUF BERTASYDID SESUAI SIFAT BUNYINYA: DENGUNG, PANTUL, ATAU HEMBUS',
+    tujuan:
+      'Peserta didik mampu mempraktikkan penekanan huruf bertasydid berdasarkan kelompok sifat Ghunnah (م، ن), Qolqolah (ق، ط، ب، ج، د), dan berhembus halus (ت، ث، ح).',
+    ringkasan:
+      'Pengelompokan sifat bunyi huruf bertasydid/sukun: Berdengung merdu (م، ن), Memantul Qolqolah (ق، ط، ب، ج، د), dan Berhembus halus (ت، ث، ح).',
+    contohBacaan: 'اِنَّ - ثُمَّ • حَقٌّ - اَطَّلَعَ - تَبَّ • حَتَّى - بَثَّ - شُحَّ',
+    panduanMuallim:
+      'Minta peserta merasakan aliran udara lembut (hams) saat melafalkan huruf ت، ث، ح bertasydid.'
+  },
+  {
+    id: 23,
+    juz: 2,
+    tahap: 'Tahap 2 • Waqof, Muqotho\'ah & Tasydid',
+    pertemuanMulai: 89,
+    pertemuanSelesai: 92,
+    jumlahPertemuan: 4,
+    halaman: 'Hal. 23',
+    judul: 'Tasydid & Makhraj (Bagian 2 — 14 Huruf)',
+    milestone: false,
+    motto: 'JAGA KEBERSIHAN MAKHRAJ SETIAP HURUF BERTASYDID DENGAN SUARA JELAS',
+    tujuan:
+      'Peserta didik mampu melafalkan 14 huruf bertasydid berhembus halus (خ، ذ، ر، ز، س، ش، ص، ظ، ع، غ، ف، ك، ل، ه) dengan makhroj yang tepat.',
+    ringkasan:
+      'Lanjutan latihan kategori 3 untuk 14 huruf: خ، ذ، ر، ز، س، ش، ص، ظ، ع، غ، ف، ك، ل، dan ه.',
+    contohBacaan: 'سَخَّرَ • كَذَّبَ • حُرِّمَتْ • نَزَّلَ • مَسَّ • بَشَّرَ • اَللّٰهُ',
+    panduanMuallim:
+      'Perhatikan huruf Ra bertasydid agar getaran lidah (takrir) terkendali dan tidak berulang secara berlebihan.'
+  },
+  {
+    id: 24,
+    juz: 2,
+    tahap: 'Tahap 2 • Waqof, Muqotho\'ah & Tasydid',
+    pertemuanMulai: 93,
+    pertemuanSelesai: 96,
+    jumlahPertemuan: 4,
+    halaman: 'Hal. 24',
+    judul: 'Tasydid & Makhraj (Bagian 3) & Doa Orang Tua',
+    milestone: false,
+    motto: 'ULANGI BACAAN MINIMAL 3 KALI AGAR LISAN TERBIASA FASIH',
+    tujuan:
+      'Peserta didik mampu melafalkan huruf tidak berhembus (ء، ض) dan huruf halus Layyin (و، ي) saat bertasydid serta membaca doa untuk kedua orang tua.',
+    ringkasan:
+      'Kategori 4 tidak berhembus (ء، ض) dan Kategori 5 halus Layyin (و، ي). Ditutup latihan doa untuk kedua orang tua dan anjuran mengulang bacaan minimal 3 kali.',
+    contohBacaan: 'رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ وَارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا',
+    panduanMuallim:
+      'Ajak peserta membaca doa kedua orang tua bersama-sama dengan penuh penghayatan di akhir sesi.'
+  },
+  {
+    id: 25,
+    juz: 2,
+    tahap: 'Tahap 2 • Waqof, Muqotho\'ah & Tasydid',
+    pertemuanMulai: 97,
+    pertemuanSelesai: 100,
+    jumlahPertemuan: 4,
+    halaman: 'Hal. 25',
+    judul: 'Tanda Waqof dalam Al-Qur\'an',
+    milestone: false,
+    motto: 'PATUHI RAMBU-RAMBU TANDA WAQOF AGAR MAKNA AYAT TETAP TERJAGA',
+    tujuan:
+      'Peserta didik mampu mengenali dan mematuhi 5 tanda waqof utama (لا، ج، صلے، قلی، م) dalam bacaan QS. At-Tin lengkap.',
+    ringkasan:
+      'Pengenalan 5 tanda berhenti: لا (tidak boleh berhenti), ج (boleh berhenti/sambung), صلے (disambung lebih utama), قلی (berhenti lebih utama), dan م (harus berhenti).',
+    contohBacaan: 'وَالتِّينِ وَالزَّيْتُونِ • وَطُورِ سِينِينَ • وَهٰذَا الْبَلَدِ الْأَمِينِ (QS. At-Tin)',
+    panduanMuallim:
+      'Latih pengulangan ibtida (memulai kembali bacaan) apabila peserta terpaksa berhenti pada tanda لا karena kehabisan napas.'
+  },
+  {
+    id: 26,
+    juz: 2,
+    tahap: 'Tahap 2 • Waqof, Muqotho\'ah & Tasydid',
+    pertemuanMulai: 101,
+    pertemuanSelesai: 104,
+    jumlahPertemuan: 4,
+    halaman: 'Hal. 26',
+    judul: 'Tanda Waqof Muroqobah (Evaluasi Tahap 2)',
+    milestone: true,
+    motto: 'BERHENTI DI SALAH SATU TANDA TITIK TIGA — JANGAN BERHENTI DI KEDUANYA',
+    tujuan:
+      'Peserta didik mampu menerapkan kaidah Waqof Muroqobah (titik tiga) serta lulus Evaluasi Ketuntasan Tahap 2 (Hal. 13–26).',
+    ringkasan:
+      'Kaidah berhenti di salah satu dari dua tanda titik tiga (contoh pada QS. Al-Baqarah: 2). Latihan: QS. Al-Baqarah: 1–5.',
+    contohBacaan: 'ذٰلِكَ الْكِتَابُ لَا رَيْبَ ۛ فِيهِ ۛ هُدًى لِلْمُتَّقِينَ',
+    panduanMuallim:
+      'Lakukan tes talaqqi evaluasi Tahap 2 (Hal. 13–26) sebelum peserta melanjutkan ke Tahap 3.'
+  },
+
+  // -------------------- TAHAP 3: GHORIB, QOLQOLAH, RO & HUKUM MAD (HAL. 27–39) --------------------
+  {
+    id: 27,
+    juz: 2,
+    tahap: 'Tahap 3 • Ghorib, Qolqolah, Ro & Mad',
+    pertemuanMulai: 105,
+    pertemuanSelesai: 108,
+    jumlahPertemuan: 4,
+    halaman: 'Hal. 27',
+    judul: 'Bacaan Ayat-Ayat Ghoribah (6 Bacaan Khusus)',
+    milestone: false,
+    motto: 'BACAAN GHORIB WAJIB DISIMAK DAN DICONTOHKAN LANGSUNG OLEH MU\'ALLIM',
+    tujuan:
+      'Peserta didik mampu melafalkan 6 bacaan khusus (Imalah, Isymam, Naql, Tashil, Saktah, dan Badal) sesuai talqin langsung dari Mu\'allim.',
+    ringkasan:
+      'Pengenalan 6 bacaan khusus: Imalah (مَجْرِيهَا), Isymam (لَا تَأْمَنَّا), Naql (بِئْسَ الِاسْمُ), Tashil (أَأَعْجَمِيٌّ), Saktah (4 tempat), dan Badal (فِي السَّمَاوَاتِ ۖ ائْتُونِي).',
+    contohBacaan: 'مَجْرِيهَا (Imalah) • لَا تَأْمَنَّا (Isymam) • بِئْسَ الِاسْمُ (Naql) • أَأَعْجَمِيٌّ (Tashil)',
+    panduanMuallim:
+      'Demonstrasikan gerak bibir Isymam dan jeda tanpa napas pada Saktah secara jelas dan berulang.'
+  },
+  {
+    id: 28,
+    juz: 2,
+    tahap: 'Tahap 3 • Ghorib, Qolqolah, Ro & Mad',
+    pertemuanMulai: 109,
+    pertemuanSelesai: 112,
+    jumlahPertemuan: 4,
+    halaman: 'Hal. 28',
+    judul: 'Badal Shod menjadi Sin & Kata "Ana" (أَنَا)',
+    milestone: false,
+    motto: 'KENALI 4 TEMPAT KHUSUS HURUF SHOD DAN BACA PENDEK KATA ANA',
+    tujuan:
+      'Peserta didik mampu membedakan pelafalan huruf Shod pada 4 ayat khusus serta membaca pendek lafadz أَنَا ketika washol.',
+    ringkasan:
+      '4 tempat khusus huruf Shod: وَيَبْصُطُ (س), بَصْطَةً (س), بِمُصَيْطِرٍ (ص), dan الْمُصَيْطِرُونَ (س/ص). Kata أَنَا dibaca pendek.',
+    contohBacaan: 'وَيَبْصُطُ • بَصْطَةً • بِمُصَيْطِرٍ • الْمُصَيْطِرُونَ • أَنَا نَذِيرٌ',
+    panduanMuallim:
+      'Tunjukkan tanda huruf Sin kecil di atas atau bawah huruf Shod pada mushaf standar Indonesia.'
+  },
+  {
+    id: 29,
+    juz: 2,
+    tahap: 'Tahap 3 • Ghorib, Qolqolah, Ro & Mad',
+    pertemuanMulai: 113,
+    pertemuanSelesai: 116,
+    jumlahPertemuan: 4,
+    halaman: 'Hal. 29',
+    judul: 'Nun Wiqoyah (نُونُ الْوِقَايَةِ)',
+    milestone: false,
+    motto: 'BELAJAR MEMBACA AL-QUR\'AN HARUS BERHADAPAN LANGSUNG DENGAN MU\'ALLIM',
+    tujuan:
+      'Peserta didik mampu menyambung bacaan tanwin yang bertemu Hamzah Washol dengan mengganti bunyi tanwin menjadi Nun kasrah (نِ).',
+    ringkasan:
+      'Apabila tanwin disambung dengan Hamzah Washol, bunyi tanwin diganti huruf Nun kasrah (نِ), disertai pengingat wajib talaqqi Mu\'allim.',
+    contohBacaan: 'مُحَمَّدٍ الَّذِي ← مُحَمَّدِنِ الَّذِي • أَحَدٌ اللَّهُ ← أَحَدُنِ اللَّهُ',
+    panduanMuallim:
+      'Latih contoh populer QS. Al-Ikhlas ayat 1–2 jika dibaca washol: Qul huwalloohu ahadunillaahush-shomad.'
+  },
+  {
+    id: 30,
+    juz: 2,
+    tahap: 'Tahap 3 • Ghorib, Qolqolah, Ro & Mad',
+    pertemuanMulai: 117,
+    pertemuanSelesai: 120,
+    jumlahPertemuan: 4,
+    halaman: 'Hal. 30',
+    judul: 'Hamzah Washol & Tulisan Panjang Dibaca Pendek',
+    milestone: false,
+    motto: 'TELITI HURUF BERHAROKAT BULAT KECIL (SHIFIR) YANG TETAP DIBACA PENDEK',
+    tujuan:
+      'Peserta didik mampu melafalkan Hamzah Washol di awal/tengah kalimat serta membaca pendek kata-kata bertanda shifir.',
+    ringkasan:
+      'Hamzah Washol di awal kalimat dibaca jelas, di tengah tidak dibaca. Tulisan panjang dibaca pendek: أَنَا، لٰكِنَّا، ثَمُودَا، مِائَةُ، قَوَارِيرَا.',
+    contohBacaan: 'اِسْتَغْفِرِ اللَّهَ - وَاسْتَغْفِرِ اللَّهَ • لٰكِنَّا • مِائَةُ • قَوَارِيرَا',
+    panduanMuallim:
+      'Minta peserta menandai bulat kecil (shifir) di atas Alif/Ya sebagai pengingat bahwa huruf tersebut tidak dipanjangkan.'
+  },
+  {
+    id: 31,
+    juz: 2,
+    tahap: 'Tahap 3 • Ghorib, Qolqolah, Ro & Mad',
+    pertemuanMulai: 121,
+    pertemuanSelesai: 124,
+    jumlahPertemuan: 4,
+    halaman: 'Hal. 31',
+    judul: 'Qolqolah Shughro & Qolqolah Kubro',
+    milestone: false,
+    motto: 'BEDAKAN PANTULAN TIPIS DI TENGAH KATA DAN PANTULAN TEBAL DI AKHIR WAQOF',
+    tujuan:
+      'Peserta didik mampu membedakan Qolqolah Shughro (sukun asli) dan Qolqolah Kubro (sukun karena waqof) dalam bacaan QS. Al-Insyirah.',
+    ringkasan:
+      'Pembedaan Qolqolah Shughro (tipis, sukun asli) dengan Qolqolah Kubro (tebal, bukan sukun asli/waqof). Latihan: QS. Al-Insyirah lengkap.',
+    contohBacaan: 'أَطْعَمَهُمْ • نَشْرَحْ • يَجْعَلْ (Shughro) | خَلَقْ • أَحَدْ • الْحَطَبْ (Kubro)',
+    panduanMuallim:
+      'Latih kelancaran aliran bacaan pada Qolqolah Shughro agar langsung menyambung ke huruf berikutnya tanpa jeda berhenti.'
+  },
+  {
+    id: 32,
+    juz: 2,
+    tahap: 'Tahap 3 • Ghorib, Qolqolah, Ro & Mad',
+    pertemuanMulai: 125,
+    pertemuanSelesai: 128,
+    jumlahPertemuan: 4,
+    halaman: 'Hal. 32',
+    judul: 'Hukum Huruf Ro (Tafkhim & Tarqiq)',
+    milestone: false,
+    motto: 'TEBALKAN RO BERHAROKAT FATHAH/DHOMMAH DAN TIPISKAN RO BERHAROKAT KASROH',
+    tujuan:
+      'Peserta didik mampu membedakan bacaan Ro tebal (Tafkhim) dan Ro tipis (Tarqiq) dalam potongan ayat serta bacaan tartil QS. Saba\': 36–37.',
+    ringkasan:
+      'Ro dibaca tebal (Tafkhim) saat رَ، رُ atau sukun didahului fathah/dhammah, dan dibaca tipis (Tarqiq) saat رِ atau sukun didahului kasrah.',
+    contohBacaan: 'رَبَّنَا • رُزِقْنَا • أَرْسَلْنَا (Tafkhim) | رِزْقًا • فِرْعَوْنَ • مِرْيَةٍ (Tarqiq)',
+    panduanMuallim:
+      'Arahkan posisi rahang rileks dan sedikit senyum saat melafalkan Ro Tarqiq (رِ / إِرْ) agar bunyinya bersih dan tipis.'
+  },
+  {
+    id: 33,
+    juz: 2,
+    tahap: 'Tahap 3 • Ghorib, Qolqolah, Ro & Mad',
+    pertemuanMulai: 129,
+    pertemuanSelesai: 132,
+    jumlahPertemuan: 4,
+    halaman: 'Hal. 33',
+    judul: 'Latihan Tartil & Merdu (Evaluasi Ghorib, Ro & Qolqolah)',
+    milestone: true,
+    motto: 'BACALAH DENGAN TARTIL, TENANG, DAN PERHATIKAN SETIAP HUKUM TAJWID',
+    tujuan:
+      'Peserta didik mampu membaca ayat panjang QS. Al-Ahzab: 35 secara tartil dan merdu sebagai evaluasi ketuntasan Hal. 27–33.',
+    ringkasan:
+      'Teks QS. Al-Ahzab: 35 beserta latihan mengidentifikasi hukum bacaan yang terdapat di dalamnya.',
+    contohBacaan: 'إِنَّ الْمُسْلِمِينَ وَالْمُسْلِمَاتِ وَالْمُؤْمِنِينَ وَالْمُؤْمِنَاتِ... (QS. Al-Ahzab: 35)',
+    panduanMuallim:
+      'Gunakan ayat ini untuk menilai kestabilan napas, tempo tartil, dan ketepatan hukum bacaan yang dipelajari pada Hal. 27–33.'
+  },
+  {
+    id: 34,
+    juz: 2,
+    tahap: 'Tahap 3 • Ghorib, Qolqolah, Ro & Mad',
+    pertemuanMulai: 133,
+    pertemuanSelesai: 136,
+    jumlahPertemuan: 4,
+    halaman: 'Hal. 34',
+    judul: 'Mad Wajib Muttashil',
+    milestone: false,
+    motto: 'MAD BERTEMU HAMZAH DALAM SATU KATA DIBACA PANJANG 6 HAROKAT',
+    tujuan:
+      'Peserta didik mampu mengidentifikasi dan membaca Mad Wajib Muttashil sepanjang 6 harokat pada 12 contoh ayat.',
+    ringkasan:
+      'Mad bertemu Hamzah dalam satu lafadz, dalam buku ini dibaca panjang 6 harokat, dilengkapi 12 contoh ayat.',
+    contohBacaan: 'جَآءَ • سَوَآءٌ • دُعَآءً • هَنِيٓئًا • لِلْمَلَآئِكَةِ • السَّمَآءِ',
+    panduanMuallim:
+      'Tekankan bahwa tanda layar (~) di atas huruf mad yang diikuti Hamzah dalam satu kata wajib dipanjangkan 6 ketukan.'
+  },
+  {
+    id: 35,
+    juz: 2,
+    tahap: 'Tahap 3 • Ghorib, Qolqolah, Ro & Mad',
+    pertemuanMulai: 137,
+    pertemuanSelesai: 140,
+    jumlahPertemuan: 4,
+    halaman: 'Hal. 35',
+    judul: 'Mad Jaiz Munfashil',
+    milestone: false,
+    motto: 'MAD BERTEMU HAMZAH DI KATA BERIKUTNYA DIBACA PANJANG 5 HAROKAT',
+    tujuan:
+      'Peserta didik mampu membedakan Mad Jaiz Munfashil (5 harokat, terpisah dua kata) dengan Mad Wajib Muttashil (6 harokat, satu kata).',
+    ringkasan:
+      'Mad bertemu Hamzah dalam dua kalimat, dibaca panjang 5 harokat, dilengkapi 11 contoh ayat.',
+    contohBacaan: 'وَلَآ أَنْتُمْ • بِمَآ أُنْزِلَ • إِلَّآ أَنْفُسَهُمْ • قَالُوٓا إِنَّمَا',
+    panduanMuallim:
+      'Latih peserta membedakan posisi Hamzah: jika Hamzah berada di awal kata berikutnya, maka hukumnya Mad Jaiz Munfashil.'
+  },
+  {
+    id: 36,
+    juz: 2,
+    tahap: 'Tahap 3 • Ghorib, Qolqolah, Ro & Mad',
+    pertemuanMulai: 141,
+    pertemuanSelesai: 144,
+    jumlahPertemuan: 4,
+    halaman: 'Hal. 36',
+    judul: 'Mad Lazim Mutsaqqol Kilmi',
+    milestone: false,
+    motto: 'PANJANGKAN 6 HAROKAT LALU HENTAKKAN HALUS PADA HURUF BERTASYDID',
+    tujuan:
+      'Peserta didik mampu melafalkan Mad Lazim Mutsaqqol Kilmi sepanjang 6 harokat diikuti penekanan tasydid 1 harokat secara tepat.',
+    ringkasan:
+      'Mad Thobi\'i bertemu tasydid, dibaca panjang 6 harokat lalu huruf bertasydid dihentakkan halus. Membedah kata وَلَا الضَّالِّينَ per segmen.',
+    contohBacaan: 'وَلَا الضَّآلِّينَ • أَتُحَآجُّونَنَا • حَآجَّ • بِضَآرِّينَ • الْحَآقَّةُ',
+    panduanMuallim:
+      'Latih pembedahan kata وَلَا الضَّالِّينَ per potongan sesuai panduan di halaman 36 agar tidak terburu-buru menekan huruf Lam bertasydid.'
+  },
+  {
+    id: 37,
+    juz: 2,
+    tahap: 'Tahap 3 • Ghorib, Qolqolah, Ro & Mad',
+    pertemuanMulai: 145,
+    pertemuanSelesai: 147,
+    jumlahPertemuan: 3,
+    halaman: 'Hal. 37',
+    judul: 'Tanda Panjang & Penerapan Mad (QS. An-Nasr & Al-Kafirun)',
+    milestone: false,
+    motto: 'BEDAKAN MAD THOBI\'I 2 HAROKAT DAN MAD BERTANDA LAYAR LEBIH DARI 2 HAROKAT',
+    tujuan:
+      'Peserta didik mampu membedakan panjang Mad Thobi\'i, Mad Wajib Muttashil, Mad Jaiz Munfashil, dan Alif pendek أَنَا dalam QS. An-Nasr dan QS. Al-Kafirun.',
+    ringkasan:
+      'Penjelasan tanda baca layar/bendera dengan bedah tajwid pada QS. An-Nasr dan QS. Al-Kafirun.',
+    contohBacaan: 'إِذَا جَآءَ نَصْرُ اللّٰهِ وَالْفَتْحُ • قُلْ يَآ أَيُّهَا الْكَافِرُونَ',
+    panduanMuallim:
+      'Minta peserta menyebutkan hukum mad pada setiap tanda layar yang muncul di QS. An-Nasr dan QS. Al-Kafirun.'
+  },
+  {
+    id: 38,
+    juz: 2,
+    tahap: 'Tahap 3 • Ghorib, Qolqolah, Ro & Mad',
+    pertemuanMulai: 148,
+    pertemuanSelesai: 151,
+    jumlahPertemuan: 4,
+    halaman: 'Hal. 38',
+    judul: 'Mad Shilah Qoshiroh & Shilah Thowilah (Ayat Kursi)',
+    milestone: false,
+    motto: 'PERHATIKAN KATA GANTI HU/HI SAAT BERTEMU HAMZAH DAN NON-HAMZAH',
+    tujuan:
+      'Peserta didik mampu membedakan Mad Shilah Qoshiroh (2 harokat) dan Mad Shilah Thowilah (5 harokat) dalam bacaan Ayat Kursi (QS. Al-Baqarah: 255).',
+    ringkasan:
+      'Penerapan Shilah Qoshiroh (2 harokat) dan Shilah Thowilah (5 harokat) disertai teks lengkap Ayat Kursi (QS. Al-Baqarah: 255).',
+    contohBacaan: 'لَهُ مَا فِي السَّمَاوَاتِ (Qoshiroh) | عِنْدَهُ إِلَّا بِإِذْنِهِ (Thowilah)',
+    panduanMuallim:
+      'Tunjukkan tanda dhommah terbalik/kasroh tegak pada kata ganti (هـ) serta tanda layar di atasnya jika bertemu Hamzah.'
+  },
+  {
+    id: 39,
+    juz: 2,
+    tahap: 'Tahap 3 • Ghorib, Qolqolah, Ro & Mad',
+    pertemuanMulai: 152,
+    pertemuanSelesai: 154,
+    jumlahPertemuan: 3,
+    halaman: 'Hal. 39',
+    judul: 'Mad Farqi (Evaluasi Tahap 3)',
+    milestone: true,
+    motto: 'MAD FARQI HANYA TERDAPAT PADA 4 AYAT KHUSUS DI DALAM AL-QUR\'AN',
+    tujuan:
+      'Peserta didik mampu melafalkan Mad Farqi (2–6 harokat) pada 4 tempat khusus dalam Al-Qur\'an serta lulus Evaluasi Ketuntasan Tahap 3 (Hal. 27–39).',
+    ringkasan:
+      'Dibaca panjang 2–6 harokat dan terdapat pada 4 ayat di dalam Al-Qur\'an: الذَّكَرَيْنِ (QS. 6:143 & 144) serta آللَّهُ (QS. 10:59 & 27:59).',
+    contohBacaan: 'قُلْ آللّٰهُ أَذِنَ لَكُمْ • قُلْ آلذَّكَرَيْنِ حَرَّمَ أَمِ الْأُنْثَيَيْنِ',
+    panduanMuallim:
+      'Lakukan evaluasi talaqqi seluruh hukum Mad dan Ghorib (Hal. 27–39) sebelum memasuki Tahap 4.'
+  },
+
+  // -------------------- TAHAP 4: APLIKASI TARTIL, DOA & MUNAQOSYAH (HAL. 40–48) --------------------
+  {
+    id: 40,
+    juz: 2,
+    tahap: 'Tahap 4 • Aplikasi Tartil & Munaqosyah',
+    pertemuanMulai: 155,
+    pertemuanSelesai: 157,
+    jumlahPertemuan: 3,
+    halaman: 'Hal. 40',
+    judul: '7 Ayat Penguat Hati (Bagian 1 — 6 Ayat Pertama)',
+    milestone: false,
+    motto: 'BACALAH AYAT-AYAT PENGUAT TAUHID DENGAN TARTIL DAN PENGHAYATAN',
+    tujuan:
+      'Peserta didik mampu membaca 6 ayat pertama dari 7 ayat pilihan (QS. At-Taubah: 51, Yunus: 107, Hud: 6, Hud: 56, Al-\'Ankabut: 60, dan Fatir: 2) secara tartil dan fasih.',
+    ringkasan:
+      'Latihan membaca tartil 6 ayat pertama dari 7 ayat pilihan sebagai penguatan tauhid dan tawakal.',
+    contohBacaan: 'قُلْ لَنْ يُصِيبَنَا إِلَّا مَا كَتَبَ اللّٰهُ لَنَا هُوَ مَوْلَانَا... (QS. At-Taubah: 51)',
+    panduanMuallim:
+      'Fokus pada penerapan gabungan seluruh hukum tajwid (Nun sukun, Mim sukun, Mad, dan Waqof) dalam rangkaian ayat utuh.'
+  },
+  {
+    id: 41,
+    juz: 2,
+    tahap: 'Tahap 4 • Aplikasi Tartil & Munaqosyah',
+    pertemuanMulai: 158,
+    pertemuanSelesai: 161,
+    jumlahPertemuan: 4,
+    halaman: 'Hal. 41',
+    judul: '7 Ayat Penguat Hati (Bagian 2) & Sayyidul Istighfar',
+    milestone: false,
+    motto: 'BIASAKAN MEMBACA SAYYIDUL ISTIGHFAR DI WAKTU PAGI DAN PETANG',
+    tujuan:
+      'Peserta didik mampu membaca ayat ke-7 (QS. Az-Zumar: 38) serta melafalkan dan menghafal bacaan Sayyidul Istighfar dengan makhroj yang fasih.',
+    ringkasan:
+      'Lanjutan ayat ke-7 (QS. Az-Zumar: 38) diikuti teks lengkap bacaan Sayyidul Istighfar.',
+    contohBacaan: 'اَللّٰهُمَّ أَنْتَ رَبِّي لَا إِلٰهَ إِلَّا أَنْتَ خَلَقْتَنِي وَأَنَا عَبْدُكَ...',
+    panduanMuallim:
+      'Bimbing peserta melafalkan penggalan panjang pada Sayyidul Istighfar dengan tempat waqof dan ibtida yang tepat.'
+  },
+  {
+    id: 42,
+    juz: 2,
+    tahap: 'Tahap 4 • Aplikasi Tartil & Munaqosyah',
+    pertemuanMulai: 162,
+    pertemuanSelesai: 164,
+    jumlahPertemuan: 3,
+    halaman: 'Hal. 42',
+    judul: 'Cara Membaca Doa & Adab Berdoa',
+    milestone: false,
+    motto: 'AWALI DOA DENGAN SHOLAWAT DAN PUJIAN KEPADA ALLAH, SERTA DOAKAN ORANG TUA',
+    tujuan:
+      'Peserta didik mampu mempraktikkan urutan adab berdoa yang benar dari pembuka hingga penutup serta membiasakan mendoakan kedua orang tua.',
+    ringkasan:
+      'Panduan urutan berdoa: membaca sholawat, basmalah dan hamdalah, memanjatkan doa hajat, lalu menutup dengan doa sapu jagat dan sholawat.',
+    contohBacaan: 'رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ',
+    panduanMuallim:
+      'Tunjuk peserta secara bergiliran untuk memimpin doa majelis mengikuti urutan adab di halaman 42.'
+  },
+  {
+    id: 43,
+    juz: 2,
+    tahap: 'Tahap 4 • Aplikasi Tartil & Munaqosyah',
+    pertemuanMulai: 165,
+    pertemuanSelesai: 168,
+    jumlahPertemuan: 4,
+    halaman: 'Hal. 43',
+    judul: 'Doa Perbaikan Segala Urusan & Doa Keselamatan',
+    milestone: false,
+    motto: 'PAHAMI MAKNA DOA AGAR HATI LEBIH KHUSYUK SAAT MEMOHON KEPADA ALLAH',
+    tujuan:
+      'Peserta didik mampu membaca teks Arab doa perbaikan urusan agama, dunia, akhirat serta doa keselamatan dengan tartil dan memahami artinya.',
+    ringkasan:
+      'Teks Arab dan terjemahan doa perbaikan urusan agama, dunia, akhirat, kehidupan, serta kematian, diikuti doa keselamatan.',
+    contohBacaan: 'اَللّٰهُمَّ إِنَّا نَسْأَلُكَ سَلَامَةً فِي الدِّينِ وَعَافِيَةً فِي الْجَسَدِ...',
+    panduanMuallim:
+      'Ajak peserta membaca teks Arab beserta terjemahannya agar terbiasa memahami isi doa yang dipanjatkan.'
+  },
+  {
+    id: 44,
+    juz: 2,
+    tahap: 'Tahap 4 • Aplikasi Tartil & Munaqosyah',
+    pertemuanMulai: 169,
+    pertemuanSelesai: 172,
+    jumlahPertemuan: 4,
+    halaman: 'Hal. 44',
+    judul: 'Evaluasi Tartil Ayat Panjang (QS. Al-Baqarah: 285–286)',
+    milestone: true,
+    motto: 'ULANGI BACAAN AMANAR-RASULU HINGGA LANCAR, TARTIL, DAN HAFAL',
+    tujuan:
+      'Peserta didik mampu membaca dan menghafal dua ayat terakhir Surat Al-Baqarah (QS. Al-Baqarah: 285–286) sebagai uji kelancaran ayat panjang.',
+    ringkasan:
+      'Teks QS. Al-Baqarah: 285–286 untuk dibaca berulang-ulang sampai lancar dan hafal.',
+    contohBacaan: 'آمَنَ الرَّسُولُ بِمَا أُنْزِلَ إِلَيْهِ مِنْ رَبِّهِ وَالْمُؤْمِنُونَ...',
+    panduanMuallim:
+      'Pastikan peserta menguasai tanda-tanda waqof di tengah ayat panjang agar tidak kehabisan napas di tempat yang keliru.'
+  },
+  {
+    id: 45,
+    juz: 2,
+    tahap: 'Tahap 4 • Aplikasi Tartil & Munaqosyah',
+    pertemuanMulai: 173,
+    pertemuanSelesai: 176,
+    jumlahPertemuan: 4,
+    halaman: 'Hal. 45–47',
+    judul: 'Latihan Surat Utuh (QS. Al-Mulk — 30 Ayat)',
+    milestone: false,
+    motto: 'JAGA KONSISTENSI TAJWID, MAD, DAN WAQOF DARI AWAL HINGGA AKHIR SURAT',
+    tujuan:
+      'Peserta didik mampu membaca satu surat panjang secara utuh (QS. Al-Mulk, 30 Ayat) dengan tartil dan menerapkan seluruh kaidah Juz 1 & Juz 2.',
+    ringkasan:
+      'Teks lengkap Surat Al-Mulk (Surat ke-67, Juz 29, Makkiyah, 30 Ayat) sebagai praktik membaca surat panjang secara utuh.',
+    contohBacaan: 'تَبَارَكَ الَّذِي بِيَدِهِ الْمُلْكُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ (QS. Al-Mulk: 1–30)',
+    panduanMuallim:
+      'Bagi target setoran menjadi 3 tahap (Ayat 1–10 di Hal. 45, Ayat 11–20 di Hal. 46, Ayat 21–30 di Hal. 47) sebelum disimak utuh 30 ayat.'
+  },
+  {
+    id: 46,
+    juz: 2,
+    tahap: 'Tahap 4 • Aplikasi Tartil & Munaqosyah',
+    pertemuanMulai: 177,
+    pertemuanSelesai: 180,
+    jumlahPertemuan: 4,
+    halaman: 'Hal. 48',
+    judul: 'Daftar Surat, Doa Khotmil Qur\'an & Munaqosyah Juz 2',
+    milestone: true,
+    motto: 'NIATKAN KHATAM AL-QUR\'AN MINIMAL SETAHUN SEKALI DAN MULIAKAN MU\'ALLIM',
+    tujuan:
+      'Peserta didik mengenal urutan surat 101–114, membaca Doa Khotmil Qur\'an dengan fasih, serta lulus Munaqosyah Akhir Metode Al-Ishlah Juz 2.',
+    ringkasan:
+      'Tabel nama surat ke-101 sampai ke-114, dilanjutkan Doa Khotmil Qur\'an serta pesan penutup memuliakan mu\'allim Al-Qur\'an.',
+    contohBacaan: 'اَللّٰهُمَّ ارْحَمْنِي بِالْقُرْآنِ وَاجْعَلْهُ لِي إِمَامًا وَنُورًا وَهُدًى وَرَحْمَةً...',
+    panduanMuallim:
+      'Halaman 48 merupakan puncak evaluasi Munaqosyah Khatam Metode Al-Ishlah Juz 2 sebelum peserta lulus ke tahap tadarus mushaf 30 juz.'
   }
 ];
+
+// ============================================================================
+// KONFIGURASI JALUR PROGRAM UNGGULAN (1 TAHUN, 2 TAHUN, MAKSIMAL 3 TAHUN)
+// ============================================================================
+const JALUR_PROGRAM = {
+  standar2Tahun: {
+    id: 'standar2Tahun',
+    label: 'Standar 2 Tahun',
+    judulLengkap: 'Standar 2 Tahun (Program Unggulan)',
+    ringkas: '360 Pertemuan Total (180 Juz 1 + 180 Juz 2) • 2 JP/Hari (70 Menit)',
+    faktor: 1
+  },
+  akselerasi1Tahun: {
+    id: 'akselerasi1Tahun',
+    label: 'Akselerasi 1 Tahun',
+    judulLengkap: 'Akselerasi 1 Tahun (Intensif)',
+    ringkas: '180 Pertemuan Total (90 Juz 1 + 90 Juz 2) • 2 JP/Hari (70 Menit)',
+    faktor: 0.5
+  },
+  pendalaman3Tahun: {
+    id: 'pendalaman3Tahun',
+    label: 'Pendalaman 3 Tahun',
+    judulLengkap: 'Pendalaman 3 Tahun (+ Tahfidz)',
+    ringkas: '540 Pertemuan Total (270 Juz 1 + 270 Juz 2) • 2 JP/Hari (70 Menit)',
+    faktor: 1.5
+  }
+};
 
 // ============================================================================
 // DATA SANDBOX SIMULASI SEMENTARA (TIDAK PERNAH TERSIMPAN PERMANEN KE DATABASE)
@@ -307,18 +1371,18 @@ const SANDBOX_TEACHERS = [
     code: 'DEMO-ADM',
     email: 'admin.demo@contoh.sch.id',
     password: '123',
-    defaultClass: 'Kelas 1A',
+    defaultClass: 'Halaqah 1 (Juz 1 • Dasar)',
     role: 'admin',
     isPrimaryAdmin: true,
     status: 'approved'
   },
   {
     id: 'demo-guru',
-    name: 'Ustzh. Siti Aminah, S.Pd.I (Simulasi)',
+    name: 'Ust. Hasan Basri, S.Pd.I (Simulasi)',
     code: 'DEMO-001',
     email: 'guru.demo@contoh.sch.id',
     password: '123',
-    defaultClass: 'Kelas 1A',
+    defaultClass: 'Halaqah 3 (Juz 2 • Lanjutan)',
     role: 'guru',
     isPrimaryAdmin: false,
     status: 'approved'
@@ -328,62 +1392,75 @@ const SANDBOX_TEACHERS = [
 const SANDBOX_STUDENTS = [
   {
     id: 'ds-1',
-    nama: 'Ibrahim Al-Ghifari (Contoh)',
-    kelas: 'Kelas 1A',
-    halaman: 8,
+    nama: 'Muhammad Al-Fatih (Contoh)',
+    kelas: 'Halaqah 1 (Juz 1 • Dasar)',
+    juz: 1,
+    halaman: 14,
     status: 'Lancar / Naik',
-    catatan: 'Sudah mengenal bentuk huruf sambung awal-tengah-akhir dengan baik',
-    penyimak: 'Ustzh. Siti Aminah (Simulasi)',
-    tanggal: '01 Des 2026'
+    catatan: 'Sudah lancar membedakan makhraj ز-ج dan س-ش pada Halaman Tahqiq',
+    penyimak: 'Ust. Ahmad Fauzi (Simulasi)',
+    tanggal: '02 Des 2026'
   },
   {
     id: 'ds-2',
-    nama: 'Fatimah Az-Zahra (Contoh)',
-    kelas: 'Kelas 1A',
-    halaman: 12,
+    nama: 'Aisyah Humaira (Contoh)',
+    kelas: 'Halaqah 1 (Juz 1 • Dasar)',
+    juz: 1,
+    halaman: 26,
     status: 'Lancar / Naik',
-    catatan: 'Pelafalan harokat Fathah dan Kasroh jernih tanpa mengeja',
-    penyimak: 'Ustzh. Siti Aminah (Simulasi)',
-    tanggal: '01 Des 2026'
+    catatan: 'Huruf Lin dan Sukun sudah bersih tanpa memantul',
+    penyimak: 'Ust. Ahmad Fauzi (Simulasi)',
+    tanggal: '02 Des 2026'
   },
   {
     id: 'ds-3',
-    nama: 'Umar Al-Faruq (Contoh)',
-    kelas: 'Kelas 1A',
-    halaman: 5,
-    status: 'Mengulang',
-    catatan: 'Perlu latihan membedakan huruf حَ dan خَ secara acak',
-    penyimak: 'Ustzh. Siti Aminah (Simulasi)',
-    tanggal: '01 Des 2026'
+    nama: 'Zaidan Ar-Rasyid (Contoh)',
+    kelas: 'Halaqah 3 (Juz 2 • Lanjutan)',
+    juz: 2,
+    halaman: 6,
+    status: 'Lancar / Naik',
+    catatan: 'Dengung Iqlab dan 4 pengecualian Idzhar Mutlaq sudah dikuasai',
+    penyimak: 'Ust. Hasan Basri (Simulasi)',
+    tanggal: '02 Des 2026'
   },
   {
     id: 'ds-4',
-    nama: 'Maryam Al-Batul (Contoh)',
-    kelas: 'Kelas 2A',
-    halaman: 24,
-    status: 'Lancar / Naik',
-    catatan: "Panjang Mad Thobi'i konsisten 2 harokat",
-    penyimak: 'Ust. Ahmad Fauzi (Simulasi)',
-    tanggal: '01 Des 2026'
+    nama: 'Khadijah Nurul Ilmi (Contoh)',
+    kelas: 'Halaqah 3 (Juz 2 • Lanjutan)',
+    juz: 2,
+    halaman: 15,
+    status: 'Mengulang',
+    catatan: 'Perlu memperjelas perbedaan Mad Layyin dan Mad Aridh Lissukun',
+    penyimak: 'Ust. Hasan Basri (Simulasi)',
+    tanggal: '02 Des 2026'
   }
 ];
 
 const SANDBOX_PROGRESS = {
-  'Kelas 1A': {
-    1: { status: 'Tuntas', updatedBy: 'Ustzh. Siti Aminah (Simulasi)', updatedAt: '15 Okt 2026' },
-    2: { status: 'Sedang Berjalan', updatedBy: 'Ustzh. Siti Aminah (Simulasi)', updatedAt: '01 Des 2026' }
+  'Halaqah 1 (Juz 1 • Dasar)': {
+    101: { status: 'Tuntas', updatedBy: 'Ust. Ahmad Fauzi (Simulasi)', updatedAt: '15 Okt 2026' },
+    102: { status: 'Sedang Berjalan', updatedBy: 'Ust. Ahmad Fauzi (Simulasi)', updatedAt: '02 Des 2026' }
+  },
+  'Halaqah 3 (Juz 2 • Lanjutan)': {
+    1: { status: 'Tuntas', updatedBy: 'Ust. Hasan Basri (Simulasi)', updatedAt: '20 Okt 2026' },
+    2: { status: 'Sedang Berjalan', updatedBy: 'Ust. Hasan Basri (Simulasi)', updatedAt: '02 Des 2026' }
   }
 };
 
-const DAFTAR_KELAS = [
-  'Kelas 1A',
-  'Kelas 1B',
-  'Kelas 2A',
-  'Kelas 2B'
+// Daftar Rombel / Halaqah Universal (Mencakup Juz 1 & Juz 2)
+const DAFTAR_HALAQAH = [
+  'Halaqah 1 (Juz 1 • Dasar)',
+  'Halaqah 2 (Juz 1 • Tahqiq & Mad)',
+  'Halaqah 3 (Juz 2 • Tajwid Dasar)',
+  'Halaqah 4 (Juz 2 • Ghorib & Tartil)',
+  'Rombel Unggulan A',
+  'Rombel Unggulan B',
+  'Rombel Unggulan C',
+  'Kelas Umum / Privat'
 ];
 
 // ============================================================================
-// KOMPONEN UTAMA APLIKASI (LPQQ INDONESIA . JENJANG DASAR TINGKAT 1 — JUZ 1)
+// KOMPONEN UTAMA APLIKASI (PORTAL TERPADU JUZ 1 & JUZ 2 • TEMA HIJAU)
 // ============================================================================
 export default function App() {
   useEffect(() => {
@@ -395,25 +1472,34 @@ export default function App() {
   }, []);
 
   // --------------------------------------------------------------------------
-  // STATE DATA ASLI (TERSIMPAN DI LOCALSTORAGE v8 KHUSUS JUZ 1)
+  // STATE DATA ASLI (TERSIMPAN DI LOCALSTORAGE v10)
   // --------------------------------------------------------------------------
   const [usageMode, setUsageMode] = useState(() => {
-    return localStorage.getItem('ishlah_juz1_mode_v8') || 'lembaga';
+    return localStorage.getItem('ishlah_terpadu_mode_v10') || 'lembaga';
   });
 
   const [institutionName, setInstitutionName] = useState(() => {
-    return localStorage.getItem('ishlah_juz1_institution_v8') || 'LPQQ INDONESIA';
+    return localStorage.getItem('ishlah_terpadu_institution_v10') || 'LPQQ INDONESIA';
   });
   const [institutionSubtitle, setInstitutionSubtitle] = useState(() => {
     return (
-      localStorage.getItem('ishlah_juz1_inst_sub_v8') ||
-      'JENJANG DASAR TINGKAT 1 (KELAS 1–2 SD)'
+      localStorage.getItem('ishlah_terpadu_inst_sub_v10') ||
+      'PROGRAM UNGGULAN AL-QUR\'AN • 2 JP/HARI (35 MENIT × 2)'
     );
+  });
+
+  const [programTrack, setProgramTrack] = useState(() => {
+    return localStorage.getItem('ishlah_terpadu_track_v10') || 'standar2Tahun';
+  });
+
+  const [activeJuz, setActiveJuz] = useState(() => {
+    const saved = Number(localStorage.getItem('ishlah_terpadu_juz_v10'));
+    return saved === 2 ? 2 : 1;
   });
 
   const [teachers, setTeachers] = useState(() => {
     try {
-      const saved = localStorage.getItem('ishlah_juz1_teachers_v8');
+      const saved = localStorage.getItem('ishlah_terpadu_teachers_v10');
       return saved ? JSON.parse(saved) : [];
     } catch {
       return [];
@@ -422,7 +1508,7 @@ export default function App() {
 
   const [currentUser, setCurrentUser] = useState(() => {
     try {
-      const saved = localStorage.getItem('ishlah_juz1_user_v8');
+      const saved = localStorage.getItem('ishlah_terpadu_user_v10');
       return saved ? JSON.parse(saved) : null;
     } catch {
       return null;
@@ -431,7 +1517,7 @@ export default function App() {
 
   const [unitProgress, setUnitProgress] = useState(() => {
     try {
-      const saved = localStorage.getItem('ishlah_juz1_progress_v8');
+      const saved = localStorage.getItem('ishlah_terpadu_progress_v10');
       return saved ? JSON.parse(saved) : {};
     } catch {
       return {};
@@ -440,7 +1526,7 @@ export default function App() {
 
   const [students, setStudents] = useState(() => {
     try {
-      const saved = localStorage.getItem('ishlah_juz1_students_v8');
+      const saved = localStorage.getItem('ishlah_terpadu_students_v10');
       return saved ? JSON.parse(saved) : [];
     } catch {
       return [];
@@ -448,21 +1534,23 @@ export default function App() {
   });
 
   // --------------------------------------------------------------------------
-  // STATE MODE SIMULASI / TUTORIAL SEMENTARA (SANDBOX MEMORI — TIDAK DISIMPAN)
+  // STATE MODE SIMULASI / TUTORIAL SEMENTARA (SANDBOX MEMORI)
   // --------------------------------------------------------------------------
   const [isDemoMode, setIsDemoMode] = useState(false);
   const [demoRole, setDemoRole] = useState('admin');
   const [demoInstName, setDemoInstName] = useState('LPQQ INDONESIA (Mode Simulasi)');
-  const [demoInstSub, setDemoInstSub] = useState('JENJANG DASAR TINGKAT 1 (KELAS 1–2 SD)');
+  const [demoInstSub, setDemoInstSub] = useState(
+    'PROGRAM UNGGULAN AL-QUR\'AN • 2 JP/HARI (35 MENIT × 2)'
+  );
   const [demoTeachers, setDemoTeachers] = useState(SANDBOX_TEACHERS);
   const [demoStudents, setDemoStudents] = useState(SANDBOX_STUDENTS);
   const [demoProgress, setDemoProgress] = useState(SANDBOX_PROGRESS);
 
   // --------------------------------------------------------------------------
-  // STATE NAVIGASI & FORMULIR
+  // STATE NAVIGASI, MODUL PDF LOKAL & FORMULIR
   // --------------------------------------------------------------------------
   const [activeClass, setActiveClass] = useState(() => {
-    return localStorage.getItem('ishlah_juz1_class_v8') || 'Kelas 1A';
+    return localStorage.getItem('ishlah_terpadu_class_v10') || 'Halaqah 1 (Juz 1 • Dasar)';
   });
 
   const hasAdmin = useMemo(() => {
@@ -472,7 +1560,7 @@ export default function App() {
   const [authTab, setAuthTab] = useState(() => (hasAdmin ? 'login' : 'register'));
   const [loginEmail, setLoginEmail] = useState('');
   const [loginPassword, setLoginPassword] = useState('');
-  const [loginClass, setLoginClass] = useState('Kelas 1A');
+  const [loginClass, setLoginClass] = useState('Halaqah 1 (Juz 1 • Dasar)');
   const [authError, setAuthError] = useState('');
   const [authSuccess, setAuthSuccess] = useState('');
 
@@ -482,19 +1570,18 @@ export default function App() {
   const [regCode, setRegCode] = useState('');
   const [regEmail, setRegEmail] = useState('');
   const [regPassword, setRegPassword] = useState('');
-  const [regClass, setRegClass] = useState('Kelas 1A');
+  const [regClass, setRegClass] = useState('Halaqah 1 (Juz 1 • Dasar)');
 
   const [activeStep, setActiveStep] = useState('silabus');
-  const [selectedUnitId, setSelectedUnitId] = useState(1);
-  const [kelasFilter, setKelasFilter] = useState('Semua');
+  const [selectedUnitId, setSelectedUnitId] = useState(101);
+  const [tahapFilter, setTahapFilter] = useState('Semua');
 
-  const [pdfUrl, setPdfUrl] = useState(() => {
-    return (
-      localStorage.getItem('ishlah_juz1_pdf_url_v8') ||
-      DEFAULT_PDF_JUZ_1_PREVIEW
-    );
+  // State Path/Blob PDF Tertanam untuk Juz 1 & Juz 2 (Tanpa Google Drive)
+  const [localPdfSources, setLocalPdfSources] = useState({
+    1: EMBEDDED_PDF_PATHS[1],
+    2: EMBEDDED_PDF_PATHS[2]
   });
-  const [pdfInput, setPdfInput] = useState(pdfUrl);
+  const localPdfPickerRef = useRef(null);
 
   const [newStudentName, setNewStudentName] = useState('');
   const [searchStudent, setSearchStudent] = useState('');
@@ -505,14 +1592,53 @@ export default function App() {
   const [modalNewCode, setModalNewCode] = useState('');
   const [modalNewEmail, setModalNewEmail] = useState('');
   const [modalNewPass, setModalNewPass] = useState('123');
-  const [modalNewClass, setModalNewClass] = useState('Kelas 1A');
+  const [modalNewClass, setModalNewClass] = useState('Halaqah 1 (Juz 1 • Dasar)');
   const [modalNewRole, setModalNewRole] = useState('guru');
   const fileImportRef = useRef(null);
 
+  // Timer Default: 70 Menit (2 JP × 35 Menit)
   const [secondsLeft, setSecondsLeft] = useState(70 * 60);
   const [isTimerRunning, setIsTimerRunning] = useState(false);
   const [projectorMode, setProjectorMode] = useState(false);
   const [toastMsg, setToastMsg] = useState('');
+
+  // --------------------------------------------------------------------------
+  // HELPER KURIKULUM AKTIF (JUZ 1 ATAU JUZ 2) & HITUNG PERTEMUAN
+  // --------------------------------------------------------------------------
+  const activeCurriculum = useMemo(() => {
+    return activeJuz === 1 ? KURIKULUM_ISHLAH_JUZ_1 : KURIKULUM_ISHLAH_JUZ_2;
+  }, [activeJuz]);
+
+  const activeTrackInfo = JALUR_PROGRAM[programTrack] || JALUR_PROGRAM.standar2Tahun;
+
+  const formatPertemuanRange = (unit) => {
+    const faktor = activeTrackInfo.faktor;
+    const start = Math.max(1, Math.round((unit.pertemuanMulai - 1) * faktor) + 1);
+    const end = Math.max(start, Math.round(unit.pertemuanSelesai * faktor));
+    const count = end - start + 1;
+    return {
+      label: start === end ? `Pertemuan ke-${start}` : `Pertemuan ${start}–${end}`,
+      jumlah: `${count} Pertemuan (${count * 2} JP)`
+    };
+  };
+
+  const handleSwitchJuz = (targetJuz) => {
+    setActiveJuz(targetJuz);
+    setTahapFilter('Semua');
+    setSelectedUnitId(targetJuz === 1 ? 101 : 1);
+  };
+
+  const handleSelectLocalPdfFile = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const objectUrl = URL.createObjectURL(file);
+    setLocalPdfSources((prev) => ({
+      ...prev,
+      [activeJuz]: objectUrl
+    }));
+    showToast(`File PDF lokal "${file.name}" berhasil dimuat untuk Juz ${activeJuz}!`);
+    e.target.value = '';
+  };
 
   // --------------------------------------------------------------------------
   // RESOLVER DATA AKTIF
@@ -540,39 +1666,47 @@ export default function App() {
   }, [activeTeachers]);
 
   useEffect(() => {
-    localStorage.setItem('ishlah_juz1_mode_v8', usageMode);
+    localStorage.setItem('ishlah_terpadu_mode_v10', usageMode);
   }, [usageMode]);
 
   useEffect(() => {
-    localStorage.setItem('ishlah_juz1_institution_v8', institutionName);
+    localStorage.setItem('ishlah_terpadu_institution_v10', institutionName);
   }, [institutionName]);
 
   useEffect(() => {
-    localStorage.setItem('ishlah_juz1_inst_sub_v8', institutionSubtitle);
+    localStorage.setItem('ishlah_terpadu_inst_sub_v10', institutionSubtitle);
   }, [institutionSubtitle]);
 
   useEffect(() => {
-    localStorage.setItem('ishlah_juz1_teachers_v8', JSON.stringify(teachers));
+    localStorage.setItem('ishlah_terpadu_track_v10', programTrack);
+  }, [programTrack]);
+
+  useEffect(() => {
+    localStorage.setItem('ishlah_terpadu_juz_v10', String(activeJuz));
+  }, [activeJuz]);
+
+  useEffect(() => {
+    localStorage.setItem('ishlah_terpadu_teachers_v10', JSON.stringify(teachers));
   }, [teachers]);
 
   useEffect(() => {
     if (currentUser) {
-      localStorage.setItem('ishlah_juz1_user_v8', JSON.stringify(currentUser));
+      localStorage.setItem('ishlah_terpadu_user_v10', JSON.stringify(currentUser));
     } else {
-      localStorage.removeItem('ishlah_juz1_user_v8');
+      localStorage.removeItem('ishlah_terpadu_user_v10');
     }
   }, [currentUser]);
 
   useEffect(() => {
-    localStorage.setItem('ishlah_juz1_class_v8', activeClass);
+    localStorage.setItem('ishlah_terpadu_class_v10', activeClass);
   }, [activeClass]);
 
   useEffect(() => {
-    localStorage.setItem('ishlah_juz1_progress_v8', JSON.stringify(unitProgress));
+    localStorage.setItem('ishlah_terpadu_progress_v10', JSON.stringify(unitProgress));
   }, [unitProgress]);
 
   useEffect(() => {
-    localStorage.setItem('ishlah_juz1_students_v8', JSON.stringify(students));
+    localStorage.setItem('ishlah_terpadu_students_v10', JSON.stringify(students));
   }, [students]);
 
   useEffect(() => {
@@ -597,7 +1731,7 @@ export default function App() {
         year: 'numeric'
       }).format(new Date());
     } catch {
-      return 'Selasa, 1 Desember 2026';
+      return 'Rabu, 2 Desember 2026';
     }
   }, []);
 
@@ -609,24 +1743,27 @@ export default function App() {
         year: 'numeric'
       }).format(new Date());
     } catch {
-      return '01 Des 2026';
+      return '02 Des 2026';
     }
   }, []);
 
   const currentUnit = useMemo(() => {
     return (
-      KURIKULUM_ISHLAH_JUZ_1.find((u) => u.id === selectedUnitId) ||
-      KURIKULUM_ISHLAH_JUZ_1[0]
+      activeCurriculum.find((u) => u.id === selectedUnitId) || activeCurriculum[0]
     );
-  }, [selectedUnitId]);
+  }, [activeCurriculum, selectedUnitId]);
 
-  const syncDefaultUnitByClass = (targetClass) => {
-    if (targetClass.startsWith('Kelas 1')) {
-      setSelectedUnitId(1);
-      setKelasFilter('Kelas 1 SD');
-    } else if (targetClass.startsWith('Kelas 2')) {
-      setSelectedUnitId(9);
-      setKelasFilter('Kelas 2 SD');
+  const syncDefaultByHalaqah = (targetHalaqah) => {
+    if (targetHalaqah.includes('Juz 1')) {
+      setActiveJuz(1);
+      setSelectedUnitId(targetHalaqah.includes('Tahqiq') ? 107 : 101);
+      setTahapFilter('Semua');
+    } else if (targetHalaqah.includes('Juz 2')) {
+      setActiveJuz(2);
+      setSelectedUnitId(targetHalaqah.includes('Ghorib') ? 27 : 1);
+      setTahapFilter('Semua');
+    } else {
+      setTahapFilter('Semua');
     }
   };
 
@@ -634,20 +1771,21 @@ export default function App() {
   const handleStartDemoTutorial = () => {
     setDemoRole('admin');
     setDemoInstName('LPQQ INDONESIA (Mode Simulasi)');
-    setDemoInstSub('JENJANG DASAR TINGKAT 1 (KELAS 1–2 SD)');
+    setDemoInstSub('PROGRAM UNGGULAN AL-QUR\'AN • 2 JP/HARI (35 MENIT × 2)');
     setDemoTeachers(SANDBOX_TEACHERS);
     setDemoStudents(SANDBOX_STUDENTS);
     setDemoProgress(SANDBOX_PROGRESS);
-    setActiveClass('Kelas 1A');
-    syncDefaultUnitByClass('Kelas 1A');
+    setActiveClass('Halaqah 1 (Juz 1 • Dasar)');
+    setActiveJuz(1);
+    setSelectedUnitId(101);
+    setTahapFilter('Semua');
     setActiveStep('silabus');
     setIsDemoMode(true);
     showToast(
-      'Mode Simulasi aktif! Anda bebas mencoba semua fitur Juz 1 tanpa mendaftar sebagai Admin.'
+      'Mode Simulasi aktif! Anda bebas mencoba seluruh fitur Juz 1 & Juz 2 tanpa mengunci pendaftaran Admin.'
     );
   };
 
-  // Keluar dari Mode Simulasi & Arahkan ke Pendaftaran Admin Utama
   const handleExitDemoToRegister = () => {
     setIsDemoMode(false);
     setIsTimerRunning(false);
@@ -656,7 +1794,7 @@ export default function App() {
     if (!hasAdmin) {
       setAuthTab('register');
       setAuthSuccess(
-        'Simulasi selesai. Silakan daftarkan diri Anda sebagai Admin Utama untuk mulai menggunakan aplikasi Juz 1 secara resmi.'
+        'Simulasi selesai. Silakan daftarkan diri Anda sebagai Admin Utama untuk mulai menggunakan portal secara resmi.'
       );
     } else {
       setAuthTab('login');
@@ -685,7 +1823,7 @@ export default function App() {
     setIsDemoMode(false);
     setCurrentUser(found);
     setActiveClass(loginClass);
-    syncDefaultUnitByClass(loginClass);
+    syncDefaultByHalaqah(loginClass);
     showToast(
       `Ahlan wa Sahlan, ${found.name} (${
         found.role === 'admin' ? 'Admin — Akses Penuh' : 'Guru — Mengajar'
@@ -716,11 +1854,11 @@ export default function App() {
         regInstName.trim() ||
         (regModeChoice === 'perorangan'
           ? `Majelis Al-Qur'an ${regName.trim()}`
-          : 'LPQQ INDONESIA');
+          : 'SDIT / LPQQ INDONESIA');
       const finalSub =
         regModeChoice === 'perorangan'
-          ? 'Bimbingan Perorangan / Privat (Juz 1)'
-          : 'JENJANG DASAR TINGKAT 1 (KELAS 1–2 SD)';
+          ? 'Bimbingan Perorangan / Privat • 2 JP/Hari (35 Menit × 2)'
+          : 'PROGRAM UNGGULAN AL-QUR\'AN • 2 JP/HARI (35 MENIT × 2)';
 
       const primaryAdmin = {
         id: `g-admin-${Date.now()}`,
@@ -741,10 +1879,8 @@ export default function App() {
       setTeachers([primaryAdmin]);
       setCurrentUser(primaryAdmin);
       setActiveClass(regClass);
-      syncDefaultUnitByClass(regClass);
-      showToast(
-        `Selamat! ${primaryAdmin.name} terdaftar sebagai Admin Utama. Pendaftaran Admin baru kini otomatis terkunci.`
-      );
+      syncDefaultByHalaqah(regClass);
+      showToast(`Selamat! ${primaryAdmin.name} terdaftar sebagai Admin Utama.`);
     } else {
       const newGuruPending = {
         id: `g-${Date.now()}`,
@@ -766,7 +1902,7 @@ export default function App() {
       setAuthTab('login');
       setLoginEmail(newGuruPending.email);
       setAuthSuccess(
-        `Pendaftaran Guru atas nama ${newGuruPending.name} berhasil dikirim! Akun Anda menunggu persetujuan (ACC) dari Admin Utama sebelum dapat digunakan masuk.`
+        `Pendaftaran Guru atas nama ${newGuruPending.name} berhasil dikirim! Akun menunggu persetujuan Admin Utama.`
       );
     }
   };
@@ -890,50 +2026,33 @@ export default function App() {
     });
     if (isDemoMode) setDemoProgress(updater);
     else setUnitProgress(updater);
-    showToast(`Status Materi ${unitId} (${activeClass}) diubah menjadi "${newStatus}"`);
+    showToast(`Status Materi (${activeClass}) diubah menjadi "${newStatus}"`);
   };
 
-  const handleSavePdfUrl = (e) => {
-    e.preventDefault();
-    if (!isAdmin) return;
-    let cleanUrl = pdfInput.trim();
-    if (cleanUrl.includes('/view')) {
-      cleanUrl = cleanUrl.replace('/view', '/preview');
-    }
-    setPdfUrl(cleanUrl);
-    setPdfInput(cleanUrl);
-    if (!isDemoMode) {
-      localStorage.setItem('ishlah_juz1_pdf_url_v8', cleanUrl);
-    }
-    showToast(
-      `Tautan Modul PDF Juz 1 berhasil dimuat${isDemoMode ? ' (Simulasi)' : ' dan disimpan'}!`
-    );
-  };
-
-  const classStats = useMemo(() => {
-    const gradeTarget = activeClass.startsWith('Kelas 1')
-      ? 'Kelas 1 SD'
-      : 'Kelas 2 SD';
-
-    const relevantUnits = KURIKULUM_ISHLAH_JUZ_1.filter((u) => u.kelas === gradeTarget);
+  // Statistik Ketuntasan Juz Aktif pada Halaqah / Rombel Aktif
+  const halaqahStats = useMemo(() => {
     const classMap = activeProgress[activeClass] || {};
     let tuntas = 0;
     let berjalan = 0;
-    relevantUnits.forEach((u) => {
+    activeCurriculum.forEach((u) => {
       const st = classMap[u.id]?.status || 'Belum Mulai';
       if (st === 'Tuntas') tuntas += 1;
       if (st === 'Sedang Berjalan') berjalan += 1;
     });
-    const percent = relevantUnits.length
-      ? Math.round((tuntas / relevantUnits.length) * 100)
-      : 0;
-    return { tuntas, berjalan, total: relevantUnits.length, percent, gradeTarget };
-  }, [activeProgress, activeClass]);
+    const total = activeCurriculum.length;
+    const percent = total ? Math.round((tuntas / total) * 100) : 0;
+    return { tuntas, berjalan, total, percent };
+  }, [activeProgress, activeClass, activeCurriculum]);
+
+  // Daftar Tahap Unik pada Juz Aktif
+  const availableTahapList = useMemo(() => {
+    return Array.from(new Set(activeCurriculum.map((u) => u.tahap)));
+  }, [activeCurriculum]);
 
   const filteredUnits = useMemo(() => {
-    if (kelasFilter === 'Semua') return KURIKULUM_ISHLAH_JUZ_1;
-    return KURIKULUM_ISHLAH_JUZ_1.filter((u) => u.kelas === kelasFilter);
-  }, [kelasFilter]);
+    if (tahapFilter === 'Semua') return activeCurriculum;
+    return activeCurriculum.filter((u) => u.tahap === tahapFilter);
+  }, [activeCurriculum, tahapFilter]);
 
   const classStudents = useMemo(() => {
     return activeStudents
@@ -945,30 +2064,31 @@ export default function App() {
     e.preventDefault();
     if (!isAdmin) return;
     if (!newStudentName.trim()) return;
-    const defaultHal = activeClass.startsWith('Kelas 1') ? 1 : 21;
+    const defaultJuz = activeClass.includes('Juz 2') ? 2 : activeJuz;
     const newStudent = {
       id: `s-${Date.now()}`,
       nama: newStudentName.trim(),
       kelas: activeClass,
-      halaman: defaultHal,
+      juz: defaultJuz,
+      halaman: 1,
       status: 'Lancar / Naik',
-      catatan: "Mulai bimbingan dasar bersama Mu'allim",
+      catatan: "Mulai bimbingan intensif 2 JP/hari bersama Mu'allim",
       penyimak: activeUser.name,
       tanggal: shortDate
     };
     if (isDemoMode) setDemoStudents((prev) => [newStudent, ...prev]);
     else setStudents((prev) => [newStudent, ...prev]);
     setNewStudentName('');
-    showToast(`Siswa "${newStudent.nama}" ditambahkan ke ${activeClass}`);
+    showToast(`Peserta "${newStudent.nama}" ditambahkan ke ${activeClass}`);
   };
 
   const handleDeleteStudent = (studentId, studentName) => {
     if (!isAdmin) return;
-    if (window.confirm(`Hapus siswa "${studentName}" dari daftar ${activeClass}?`)) {
+    if (window.confirm(`Hapus peserta "${studentName}" dari daftar ${activeClass}?`)) {
       const updater = (prev) => prev.filter((s) => s.id !== studentId);
       if (isDemoMode) setDemoStudents(updater);
       else setStudents(updater);
-      showToast(`Siswa "${studentName}" telah dihapus.`);
+      showToast(`Peserta "${studentName}" telah dihapus.`);
     }
   };
 
@@ -976,24 +2096,30 @@ export default function App() {
     const updater = (prev) =>
       prev.map((s) => {
         if (s.id !== studentId) return s;
-        return {
+        const updated = {
           ...s,
           [field]: value,
           penyimak: activeUser.name,
           tanggal: shortDate
         };
+        if (field === 'juz') {
+          const maxPage = value === 1 ? 40 : 48;
+          if (updated.halaman > maxPage) updated.halaman = maxPage;
+        }
+        return updated;
       });
     if (isDemoMode) setDemoStudents(updater);
     else setStudents(updater);
   };
 
   const handleCopyWA = (student) => {
-    const textWA = `*LAPORAN TALAQQI AL-QUR'AN (${activeInstName.toUpperCase()} — JUZ 1)*\nAssalamu'alaikum Wr. Wb. Ayah/Bunda dari ananda *${student.nama}* (${student.kelas}).\n\nBerikut catatan capaian belajar mengaji hari ini (${student.tanggal}):\n• *Capaian Buku:* Juz 1 Halaman ${student.halaman}\n• *Hasil Simakan:* ${student.status}\n• *Catatan Mu'allim:* ${student.catatan || 'Alhamdulillah lancar, pertahankan ketepatan makhroj dan harokat pendek/panjang.'}\n• *Guru Penyimak:* ${student.penyimak}\n\nMohon pendampingan muroja'ah di rumah selama 10 menit agar bacaan semakin fasih. Jazakumullahu Khairan.`;
+    const juzNum = student.juz || 1;
+    const textWA = `*LAPORAN TALAQQI AL-QUR'AN (${activeInstName.toUpperCase()})*\nAssalamu'alaikum Wr. Wb. Wali dari ananda/peserta *${student.nama}* (${student.kelas}).\n\nBerikut catatan capaian belajar mengaji hari ini (${student.tanggal}):\n• *Capaian Buku:* Al-Ishlah Juz ${juzNum} Halaman ${student.halaman}\n• *Hasil Simakan:* ${student.status}\n• *Catatan Mu'allim:* ${student.catatan || 'Alhamdulillah lancar, pertahankan ketepatan tajwid, makhraj, dan kelantangan suara.'}\n• *Guru Penyimak:* ${student.penyimak}\n\nMohon pendampingan muroja'ah di rumah selama 10–15 menit agar bacaan semakin fasih. Jazakumullahu Khairan.`;
 
     try {
       navigator.clipboard.writeText(textWA);
       setCopiedId(student.id);
-      showToast(`Laporan WA ananda ${student.nama} berhasil disalin!`);
+      showToast(`Laporan WA ${student.nama} berhasil disalin!`);
       setTimeout(() => setCopiedId(null), 2500);
     } catch {
       showToast('Gagal menyalin otomatis. Silakan ulangi.');
@@ -1002,12 +2128,12 @@ export default function App() {
 
   const handleExportBackup = () => {
     const payload = {
-      app: 'Portal Metode Al-Ishlah Juz 1',
+      app: 'Portal Terpadu Metode Al-Ishlah Juz 1 & Juz 2',
       exportedAt: new Date().toISOString(),
       usageMode,
+      programTrack,
       institutionName: activeInstName,
       institutionSubtitle: activeInstSub,
-      pdfUrl,
       teachers: activeTeachers,
       students: activeStudents,
       unitProgress: activeProgress
@@ -1018,10 +2144,10 @@ export default function App() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `backup-ishlah-juz1-${activeInstName.toLowerCase().replace(/\s+/g, '-')}.json`;
+    a.download = `backup-ishlah-juz1-2-${activeInstName.toLowerCase().replace(/\s+/g, '-')}.json`;
     a.click();
     URL.revokeObjectURL(url);
-    showToast('File cadangan data Juz 1 (.json) berhasil diunduh!');
+    showToast('File cadangan data (.json) berhasil diunduh!');
   };
 
   const handleImportBackup = (e) => {
@@ -1037,13 +2163,9 @@ export default function App() {
       try {
         const data = JSON.parse(event.target.result);
         if (data.usageMode) setUsageMode(data.usageMode);
+        if (data.programTrack) setProgramTrack(data.programTrack);
         if (data.institutionName) setInstitutionName(data.institutionName);
         if (data.institutionSubtitle) setInstitutionSubtitle(data.institutionSubtitle);
-        if (data.pdfUrl) {
-          setPdfUrl(data.pdfUrl);
-          setPdfInput(data.pdfUrl);
-          localStorage.setItem('ishlah_juz1_pdf_url_v8', data.pdfUrl);
-        }
         if (Array.isArray(data.teachers) && data.teachers.length > 0) {
           setTeachers(data.teachers);
         }
@@ -1053,7 +2175,7 @@ export default function App() {
         if (data.unitProgress && typeof data.unitProgress === 'object') {
           setUnitProgress(data.unitProgress);
         }
-        showToast('Data Juz 1 berhasil dipulihkan dari file JSON!');
+        showToast('Data berhasil dipulihkan dari file JSON!');
       } catch {
         showToast('Format file JSON tidak valid.');
       }
@@ -1070,7 +2192,7 @@ export default function App() {
     }
     if (
       window.confirm(
-        'Reset sistem Juz 1 ke kondisi awal (menghapus seluruh akun Admin, Guru, dan Siswa sehingga pendaftaran Admin Pertama dibuka kembali)?'
+        'Reset sistem ke kondisi awal (menghapus seluruh akun Admin, Guru, dan Peserta sehingga pendaftaran Admin Pertama dibuka kembali)?'
       )
     ) {
       setTeachers([]);
@@ -1088,31 +2210,39 @@ export default function App() {
     return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
   };
 
+  // 5 Fase Waktu Otomatis untuk Sesi 2 JP × 35 Menit (70 Menit)
   const activeTimerPhase = useMemo(() => {
     const elapsedMin = Math.floor((70 * 60 - secondsLeft) / 60);
     if (elapsedMin < 10)
       return {
-        label: "Tahap 1: Pembukaan & Muroja'ah (Menit 0–10)",
-        color: 'text-[#0B3D2C] bg-[#F3E9DA]'
+        label: "Tahap 1: Pembukaan, Doa & Muroja'ah Klasikal (Menit 0–10 • 10 Menit)",
+        color: 'text-[#063B29] bg-[#DCFCE7]'
       };
     if (elapsedMin < 25)
       return {
-        label: 'Tahap 2: Klasikal Suara Keras / Tahqiq (Menit 10–25)',
-        color: 'text-[#FFFDF9] bg-[#135D43]'
+        label: 'Tahap 2: Talqin & Klasikal Tahqiq Suara Lantang (Menit 10–25 • 15 Menit)',
+        color: 'text-[#FFFDF9] bg-[#0A5C40]'
       };
-    if (elapsedMin < 60)
+    if (elapsedMin < 55)
       return {
-        label: 'Tahap 3: Talaqqi Privat Satu per Satu (Menit 25–60)',
-        color: 'text-[#092E21] bg-[#E8D8C2]'
+        label: 'Tahap 3: Talaqqi Privat Satu per Satu & Peer-Drill (Menit 25–55 • 30 Menit)',
+        color: 'text-[#042F21] bg-[#D1FAE5]'
+      };
+    if (elapsedMin < 65)
+      return {
+        label: 'Tahap 4: Pendalaman Makhroj, Tajwid & Hafalan Doa (Menit 55–65 • 10 Menit)',
+        color: 'text-[#063B29] bg-[#DCFCE7]'
       };
     return {
-      label: 'Tahap 4: Evaluasi & Penutup (Menit 60–70)',
-      color: 'text-[#0B3D2C] bg-[#EFE3D0]'
+      label: 'Tahap 5: Evaluasi Harian, Kartu Kontrol & Penutup (Menit 65–70 • 5 Menit)',
+      color: 'text-[#FFFDF9] bg-[#063B29]'
     };
   }, [secondsLeft]);
 
+  const activePdfSrc = localPdfSources[activeJuz];
+
   // ==========================================================================
-  // TAMPILAN 1: HALAMAN LOGIN, PENDAFTARAN & TOMBOL SIMULASI TUTORIAL
+  // TAMPILAN 1: HALAMAN LOGIN, PENDAFTARAN & TOMBOL SIMULASI TUTORIAL (HIJAU)
   // ==========================================================================
   if (!activeUser) {
     const primaryAdminInfo = teachers.find(
@@ -1121,76 +2251,73 @@ export default function App() {
 
     return (
       <div
-        className="min-h-screen bg-gradient-to-br from-[#062C1E] via-[#0E4D37] to-[#0B3D2C] flex flex-col justify-between p-4 sm:p-6 lg:p-10"
+        className="min-h-screen bg-gradient-to-br from-[#03261A] via-[#084732] to-[#053525] flex flex-col justify-between p-4 sm:p-6 lg:p-10"
         style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
       >
-        {/* Header Atas */}
         <div className="max-w-6xl w-full mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-white/90">
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-2xl bg-[#F7EFE2] text-[#0B3D2C] flex items-center justify-center shadow-lg font-extrabold text-xl border border-[#D4AF7A]/50">
+            <div className="w-11 h-11 rounded-2xl bg-[#ECF5F0] text-[#053525] flex items-center justify-center shadow-lg font-extrabold text-xl border border-[#A7F3D0]/60">
               اِ
             </div>
             <div>
-              <span className="text-xs uppercase tracking-widest text-[#E6CFA8] font-bold block">
+              <span className="text-xs uppercase tracking-widest text-[#A7F3D0] font-bold block">
                 {institutionName} . {institutionSubtitle}
               </span>
               <h1 className="text-lg sm:text-xl font-extrabold text-[#FFFDF9] tracking-tight">
-                Portal Mengajar Metode Al-Ishlah — Juz 1
+                Portal Terpadu Metode Al-Ishlah — Juz 1 & Juz 2
               </h1>
             </div>
           </div>
 
-          <div className="flex items-center gap-2 text-xs bg-white/10 backdrop-blur-md px-3.5 py-2 rounded-full border border-white/15 text-[#F7EFE2]">
+          <div className="flex items-center gap-2 text-xs bg-white/10 backdrop-blur-md px-3.5 py-2 rounded-full border border-white/15 text-[#ECF5F0]">
             {hasAdmin ? (
               <>
-                <Lock className="w-4 h-4 text-[#F3D8A8]" />
+                <Lock className="w-4 h-4 text-[#FDE68A]" />
                 <span>Admin Utama Terdaftar • Pendaftaran Admin Terkunci</span>
               </>
             ) : (
               <>
-                <KeyRound className="w-4 h-4 text-[#F3D8A8]" />
+                <KeyRound className="w-4 h-4 text-[#FDE68A]" />
                 <span>Instalasi Baru • Belum Ada Admin Terdaftar</span>
               </>
             )}
           </div>
         </div>
 
-        {/* Konten Utama 2 Kolom */}
         <div className="max-w-6xl w-full mx-auto my-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          {/* Kolom Kiri: Info & Tombol Coba Simulasi / Tutorial */}
           <div className="lg:col-span-6 text-[#FFFDF9] space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#F7EFE2]/15 border border-[#E6CFA8]/35 text-[#F3D8A8] text-xs font-semibold">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#ECF5F0]/15 border border-[#A7F3D0]/35 text-[#A7F3D0] text-xs font-semibold">
               <Sparkles className="w-3.5 h-3.5" />
-              <span>Kurikulum Dasar Al-Qur'an SD Kelas 1 & 2 (Juz 1 • Hal. 1–40)</span>
+              <span>Kurikulum Terpadu Juz 1 (Hal. 1–40) & Juz 2 (Hal. 1–48)</span>
             </div>
 
             <h2 className="text-3xl sm:text-4xl font-extrabold leading-tight">
-              Kendali Mengajar Terpadu untuk{' '}
-              <span className="text-[#F3D8A8]">Lembaga & Perorangan</span>
+              Program Unggulan Al-Qur'an{' '}
+              <span className="text-[#FDE68A]">2 JP / Hari (35 Menit × 2)</span>
             </h2>
 
-            <p className="text-[#EADBC8] text-sm sm:text-base leading-relaxed">
-              Baru pertama kali membuka portal Juz 1 ini? Silakan coba{' '}
-              <strong className="text-[#FFFDF9]">Mode Simulasi / Tutorial</strong> terlebih
-              dahulu tanpa mendaftar. Jika sudah cocok, Anda dapat mendaftarkan diri sebagai{' '}
-              <strong className="text-[#FFFDF9]">Admin Utama</strong>.
+            <p className="text-[#D1FAE5] text-sm sm:text-base leading-relaxed">
+              Satu portal mengajar lengkap untuk menuntaskan{' '}
+              <strong className="text-[#FFFDF9]">Metode Al-Ishlah Juz 1 & Juz 2</strong> secara{' '}
+              <strong className="text-[#FFFDF9]">lancar dan fasih</strong> dalam{' '}
+              <strong className="text-[#FFFDF9]">1–2 tahun (maksimal 3 tahun)</strong>. Modul
+              buku tertanam langsung di aplikasi tanpa bergantung tautan cloud eksternal.
             </p>
 
-            {/* Kartu Uji Coba / Simulasi Tutorial */}
-            <div className="bg-white/10 backdrop-blur-md border border-[#F3D8A8]/40 rounded-2xl p-5 space-y-3.5">
-              <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#F3D8A8]">
+            <div className="bg-white/10 backdrop-blur-md border border-[#A7F3D0]/40 rounded-2xl p-5 space-y-3.5">
+              <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#FDE68A]">
                 <Eye className="w-4 h-4" />
-                <span>Ingin Melihat-lihat & Mencoba Fitur Lebih Dulu?</span>
+                <span>Ingin Mencoba Silabus Juz 1 & 2 Serta RPP 70 Menit Lebih Dulu?</span>
               </div>
-              <p className="text-xs text-[#EADBC8] leading-relaxed">
-                Gunakan tombol di bawah untuk langsung masuk ke ruang tutorial dengan data contoh.
+              <p className="text-xs text-[#D1FAE5] leading-relaxed">
+                Klik tombol di bawah untuk langsung masuk ke ruang tutorial dengan data contoh.
                 Mode ini <strong className="text-[#FFFDF9]">tidak mendaftarkan Admin</strong>{' '}
                 sehingga hak pendaftaran Admin Utama tetap aman milik Anda.
               </p>
               <button
                 type="button"
                 onClick={handleStartDemoTutorial}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#F7EFE2] hover:bg-[#EFE3D0] text-[#0B3D2C] font-extrabold text-xs sm:text-sm shadow-lg transition-all cursor-pointer"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#ECF5F0] hover:bg-[#D1FAE5] text-[#053525] font-extrabold text-xs sm:text-sm shadow-lg transition-all cursor-pointer"
               >
                 <Play className="w-4 h-4 fill-current" />
                 <span>Coba Simulasi / Tutorial Aplikasi (Gratis Tanpa Daftar)</span>
@@ -1198,8 +2325,8 @@ export default function App() {
             </div>
 
             {hasAdmin && (
-              <div className="bg-black/25 border border-white/15 rounded-2xl p-4 text-xs text-[#EADBC8] space-y-2">
-                <div className="font-bold text-[#F3D8A8]">
+              <div className="bg-black/25 border border-white/15 rounded-2xl p-4 text-xs text-[#D1FAE5] space-y-2">
+                <div className="font-bold text-[#FDE68A]">
                   Status Portal Resmi: Admin Utama Sudah Aktif
                 </div>
                 <p>
@@ -1207,17 +2334,16 @@ export default function App() {
                   {primaryAdminInfo?.name}
                 </p>
                 <p>
-                  • Pendaftaran Admin baru dari halaman depan sudah dikunci. Calon guru baru dapat
-                  mendaftar lewat tab <em>Daftar Guru Baru</em> untuk disetujui Admin.
+                  • Calon guru baru dapat mendaftar lewat tab <em>Daftar Guru Baru</em> untuk
+                  disetujui Admin.
                 </p>
               </div>
             )}
           </div>
 
-          {/* Kolom Kanan: Kartu Masuk & Daftar */}
           <div className="lg:col-span-6">
-            <div className="bg-[#FFFDF9] rounded-3xl shadow-2xl overflow-hidden border border-[#E5D5BE]">
-              <div className="grid grid-cols-2 bg-[#F3E9DA] p-1.5 m-4 rounded-2xl">
+            <div className="bg-[#FFFDF9] rounded-3xl shadow-2xl overflow-hidden border border-[#C6DFD2]">
+              <div className="grid grid-cols-2 bg-[#E6F4EC] p-1.5 m-4 rounded-2xl">
                 <button
                   type="button"
                   onClick={() => {
@@ -1226,8 +2352,8 @@ export default function App() {
                   }}
                   className={`flex items-center justify-center gap-2 py-2.5 text-sm font-bold rounded-xl transition-all cursor-pointer ${
                     authTab === 'login'
-                      ? 'bg-[#135D43] text-[#FFFDF9] shadow-md'
-                      : 'text-[#1E4D3B] hover:text-[#062C1E]'
+                      ? 'bg-[#0A5C40] text-[#FFFDF9] shadow-md'
+                      : 'text-[#134E3A] hover:text-[#042F21]'
                   }`}
                 >
                   <LogIn className="w-4 h-4" />
@@ -1243,8 +2369,8 @@ export default function App() {
                   }}
                   className={`flex items-center justify-center gap-2 py-2.5 text-sm font-bold rounded-xl transition-all cursor-pointer ${
                     authTab === 'register'
-                      ? 'bg-[#135D43] text-[#FFFDF9] shadow-md'
-                      : 'text-[#1E4D3B] hover:text-[#062C1E]'
+                      ? 'bg-[#0A5C40] text-[#FFFDF9] shadow-md'
+                      : 'text-[#134E3A] hover:text-[#042F21]'
                   }`}
                 >
                   <UserPlus className="w-4 h-4" />
@@ -1269,7 +2395,7 @@ export default function App() {
               {authTab === 'login' ? (
                 <form onSubmit={handleLoginSubmit} className="px-6 pb-7 pt-2 space-y-4">
                   <div>
-                    <label className="block text-xs font-bold text-[#092E21] mb-1.5">
+                    <label className="block text-xs font-bold text-[#062E20] mb-1.5">
                       Email Admin / Guru
                     </label>
                     <input
@@ -1278,12 +2404,12 @@ export default function App() {
                       value={loginEmail}
                       onChange={(e) => setLoginEmail(e.target.value)}
                       placeholder="Masukkan email terdaftar"
-                      className="w-full px-4 py-2.5 rounded-xl border border-[#D8C3A5] bg-white text-sm text-[#092E21] focus:outline-none focus:ring-2 focus:ring-[#135D43]"
+                      className="w-full px-4 py-2.5 rounded-xl border border-[#A7CEBA] bg-white text-sm text-[#062E20] focus:outline-none focus:ring-2 focus:ring-[#0A5C40]"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[#092E21] mb-1.5">
+                    <label className="block text-xs font-bold text-[#062E20] mb-1.5">
                       Kata Sandi
                     </label>
                     <input
@@ -1292,37 +2418,32 @@ export default function App() {
                       value={loginPassword}
                       onChange={(e) => setLoginPassword(e.target.value)}
                       placeholder="Masukkan kata sandi"
-                      className="w-full px-4 py-2.5 rounded-xl border border-[#D8C3A5] bg-white text-sm text-[#092E21] focus:outline-none focus:ring-2 focus:ring-[#135D43]"
+                      className="w-full px-4 py-2.5 rounded-xl border border-[#A7CEBA] bg-white text-sm text-[#062E20] focus:outline-none focus:ring-2 focus:ring-[#0A5C40]"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[#092E21] mb-1.5">
-                      Pilih Kelas yang Akan Diajar Hari Ini
+                    <label className="block text-xs font-bold text-[#062E20] mb-1.5">
+                      Pilih Halaqah / Rombel Mengajar Hari Ini
                     </label>
                     <select
                       value={loginClass}
                       onChange={(e) => setLoginClass(e.target.value)}
-                      className="w-full px-4 py-2.5 rounded-xl border border-[#D8C3A5] text-sm font-semibold text-[#0B3D2C] bg-[#FBF7F0] focus:outline-none focus:ring-2 focus:ring-[#135D43]"
+                      className="w-full px-4 py-2.5 rounded-xl border border-[#A7CEBA] text-sm font-semibold text-[#053525] bg-[#F4FAF6] focus:outline-none focus:ring-2 focus:ring-[#0A5C40]"
                     >
-                      {DAFTAR_KELAS.map((k) => {
-                        const info = k.startsWith('Kelas 1')
-                          ? 'SD Fase A (Juz 1 • Hal. 1–20)'
-                          : 'SD Fase A (Juz 1 • Hal. 21–40)';
-                        return (
-                          <option key={k} value={k}>
-                            {k} — {info}
-                          </option>
-                        );
-                      })}
+                      {DAFTAR_HALAQAH.map((h) => (
+                        <option key={h} value={h}>
+                          {h}
+                        </option>
+                      ))}
                     </select>
                   </div>
 
                   <button
                     type="submit"
-                    className="w-full py-3 rounded-xl bg-gradient-to-r from-[#135D43] to-[#0B3D2C] hover:from-[#0B3D2C] hover:to-[#062C1E] text-[#FFFDF9] font-bold text-sm shadow-lg shadow-[#0B3D2C]/25 transition-all cursor-pointer mt-2"
+                    className="w-full py-3 rounded-xl bg-gradient-to-r from-[#0A5C40] to-[#053525] hover:from-[#07442F] hover:to-[#03261A] text-[#FFFDF9] font-bold text-sm shadow-lg shadow-[#053525]/25 transition-all cursor-pointer mt-2"
                   >
-                    Masuk ke Ruang Mengajar Juz 1
+                    Masuk ke Ruang Mengajar
                   </button>
                 </form>
               ) : (
@@ -1343,19 +2464,19 @@ export default function App() {
                           onClick={() => setRegModeChoice('lembaga')}
                           className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
                             regModeChoice === 'lembaga'
-                              ? 'bg-[#135D43] text-[#FFFDF9] border-[#135D43]'
-                              : 'bg-[#FBF7F0] text-[#092E21] border-[#D8C3A5]'
+                              ? 'bg-[#0A5C40] text-[#FFFDF9] border-[#0A5C40]'
+                              : 'bg-[#F4FAF6] text-[#062E20] border-[#A7CEBA]'
                           }`}
                         >
-                          <div className="font-bold text-xs">Admin Lembaga</div>
+                          <div className="font-bold text-xs">Admin Sekolah / Lembaga</div>
                           <div
                             className={`text-[10px] mt-0.5 ${
                               regModeChoice === 'lembaga'
-                                ? 'text-[#EADBC8]'
-                                : 'text-[#2B634E]'
+                                ? 'text-[#D1FAE5]'
+                                : 'text-[#134E3A]'
                             }`}
                           >
-                            Sekolah / TPQ dengan beberapa guru
+                            SDIT / TPQ / Madrasah dengan banyak guru
                           </div>
                         </button>
 
@@ -1364,27 +2485,27 @@ export default function App() {
                           onClick={() => setRegModeChoice('perorangan')}
                           className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
                             regModeChoice === 'perorangan'
-                              ? 'bg-[#135D43] text-[#FFFDF9] border-[#135D43]'
-                              : 'bg-[#FBF7F0] text-[#092E21] border-[#D8C3A5]'
+                              ? 'bg-[#0A5C40] text-[#FFFDF9] border-[#0A5C40]'
+                              : 'bg-[#F4FAF6] text-[#062E20] border-[#A7CEBA]'
                           }`}
                         >
-                          <div className="font-bold text-xs">Perorangan / Privat</div>
+                          <div className="font-bold text-xs">Perorangan / Umum</div>
                           <div
                             className={`text-[10px] mt-0.5 ${
                               regModeChoice === 'perorangan'
-                                ? 'text-[#EADBC8]'
-                                : 'text-[#2B634E]'
+                                ? 'text-[#D1FAE5]'
+                                : 'text-[#134E3A]'
                             }`}
                           >
-                            Guru ngaji privat (Admin + Ustadz)
+                            Bimbingan privat / kelas umum dewasa
                           </div>
                         </button>
                       </div>
 
                       <div>
-                        <label className="block text-xs font-bold text-[#092E21] mb-1">
+                        <label className="block text-xs font-bold text-[#062E20] mb-1">
                           {regModeChoice === 'lembaga'
-                            ? 'Nama Sekolah / Lembaga / TPQ'
+                            ? 'Nama Sekolah SDIT / Lembaga / TPQ'
                             : 'Nama Majelis / Bimbingan Privat'}
                         </label>
                         <input
@@ -1394,27 +2515,27 @@ export default function App() {
                           onChange={(e) => setRegInstName(e.target.value)}
                           placeholder={
                             regModeChoice === 'lembaga'
-                              ? 'Contoh: LPQQ INDONESIA'
+                              ? 'Contoh: SDIT Al-Ishlah Unggulan'
                               : 'Contoh: Majelis Ngaji Ust. Abdullah'
                           }
-                          className="w-full px-3.5 py-2 rounded-xl border border-[#D8C3A5] bg-white text-sm text-[#092E21] focus:outline-none focus:ring-2 focus:ring-[#135D43]"
+                          className="w-full px-3.5 py-2 rounded-xl border border-[#A7CEBA] bg-white text-sm text-[#062E20] focus:outline-none focus:ring-2 focus:ring-[#0A5C40]"
                         />
                       </div>
                     </div>
                   ) : (
-                    <div className="p-3 rounded-xl bg-[#F3E9DA] border border-[#D8C3A5] text-[#0B3D2C] text-xs flex items-start gap-2">
-                      <Lock className="w-4 h-4 text-[#135D43] shrink-0 mt-0.5" />
+                    <div className="p-3 rounded-xl bg-[#E6F4EC] border border-[#A7CEBA] text-[#053525] text-xs flex items-start gap-2">
+                      <Lock className="w-4 h-4 text-[#0A5C40] shrink-0 mt-0.5" />
                       <span>
                         <strong>Pendaftaran Admin Terkunci:</strong> Admin Utama sudah terdaftar.
-                        Formulir ini hanya untuk pendaftaran <strong>Guru Baru</strong> (menunggu
-                        persetujuan Admin).
+                        Formulir ini untuk pendaftaran <strong>Guru Baru</strong> (menunggu ACC
+                        Admin).
                       </span>
                     </div>
                   )}
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div className="sm:col-span-2">
-                      <label className="block text-xs font-bold text-[#092E21] mb-1">
+                      <label className="block text-xs font-bold text-[#062E20] mb-1">
                         Nama Lengkap & Gelar
                       </label>
                       <input
@@ -1423,11 +2544,11 @@ export default function App() {
                         value={regName}
                         onChange={(e) => setRegName(e.target.value)}
                         placeholder="Ust. Abdullah, S.Pd"
-                        className="w-full px-3.5 py-2 rounded-xl border border-[#D8C3A5] bg-white text-sm text-[#092E21] focus:outline-none focus:ring-2 focus:ring-[#135D43]"
+                        className="w-full px-3.5 py-2 rounded-xl border border-[#A7CEBA] bg-white text-sm text-[#062E20] focus:outline-none focus:ring-2 focus:ring-[#0A5C40]"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-bold text-[#092E21] mb-1">
+                      <label className="block text-xs font-bold text-[#062E20] mb-1">
                         Kode Pengajar
                       </label>
                       <input
@@ -1435,14 +2556,14 @@ export default function App() {
                         value={regCode}
                         onChange={(e) => setRegCode(e.target.value)}
                         placeholder={!hasAdmin ? 'ADM-001' : 'MLM-002'}
-                        className="w-full px-3.5 py-2 rounded-xl border border-[#D8C3A5] bg-white text-sm uppercase text-[#092E21] focus:outline-none focus:ring-2 focus:ring-[#135D43]"
+                        className="w-full px-3.5 py-2 rounded-xl border border-[#A7CEBA] bg-white text-sm uppercase text-[#062E20] focus:outline-none focus:ring-2 focus:ring-[#0A5C40]"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-xs font-bold text-[#092E21] mb-1">
+                      <label className="block text-xs font-bold text-[#062E20] mb-1">
                         Email
                       </label>
                       <input
@@ -1451,11 +2572,11 @@ export default function App() {
                         value={regEmail}
                         onChange={(e) => setRegEmail(e.target.value)}
                         placeholder="nama@email.com"
-                        className="w-full px-3.5 py-2 rounded-xl border border-[#D8C3A5] bg-white text-sm text-[#092E21] focus:outline-none focus:ring-2 focus:ring-[#135D43]"
+                        className="w-full px-3.5 py-2 rounded-xl border border-[#A7CEBA] bg-white text-sm text-[#062E20] focus:outline-none focus:ring-2 focus:ring-[#0A5C40]"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-bold text-[#092E21] mb-1">
+                      <label className="block text-xs font-bold text-[#062E20] mb-1">
                         Kata Sandi
                       </label>
                       <input
@@ -1464,23 +2585,23 @@ export default function App() {
                         value={regPassword}
                         onChange={(e) => setRegPassword(e.target.value)}
                         placeholder="Buat sandi"
-                        className="w-full px-3.5 py-2 rounded-xl border border-[#D8C3A5] bg-white text-sm text-[#092E21] focus:outline-none focus:ring-2 focus:ring-[#135D43]"
+                        className="w-full px-3.5 py-2 rounded-xl border border-[#A7CEBA] bg-white text-sm text-[#062E20] focus:outline-none focus:ring-2 focus:ring-[#0A5C40]"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[#092E21] mb-1">
-                      Kelas Ampuan Utama
+                    <label className="block text-xs font-bold text-[#062E20] mb-1">
+                      Halaqah / Rombel Ampuan Utama
                     </label>
                     <select
                       value={regClass}
                       onChange={(e) => setRegClass(e.target.value)}
-                      className="w-full px-3.5 py-2 rounded-xl border border-[#D8C3A5] text-sm font-semibold text-[#0B3D2C] bg-[#FBF7F0] focus:outline-none focus:ring-2 focus:ring-[#135D43]"
+                      className="w-full px-3.5 py-2 rounded-xl border border-[#A7CEBA] text-sm font-semibold text-[#053525] bg-[#F4FAF6] focus:outline-none focus:ring-2 focus:ring-[#0A5C40]"
                     >
-                      {DAFTAR_KELAS.map((k) => (
-                        <option key={k} value={k}>
-                          {k}
+                      {DAFTAR_HALAQAH.map((h) => (
+                        <option key={h} value={h}>
+                          {h}
                         </option>
                       ))}
                     </select>
@@ -1488,7 +2609,7 @@ export default function App() {
 
                   <button
                     type="submit"
-                    className="w-full py-3 rounded-xl bg-gradient-to-r from-[#135D43] to-[#0B3D2C] hover:from-[#0B3D2C] hover:to-[#062C1E] text-[#FFFDF9] font-extrabold text-sm shadow-lg transition-all cursor-pointer mt-2"
+                    className="w-full py-3 rounded-xl bg-gradient-to-r from-[#0A5C40] to-[#053525] hover:from-[#07442F] hover:to-[#03261A] text-[#FFFDF9] font-extrabold text-sm shadow-lg transition-all cursor-pointer mt-2"
                   >
                     {!hasAdmin
                       ? 'Daftarkan Admin Utama & Mulai Mengajar'
@@ -1500,9 +2621,8 @@ export default function App() {
           </div>
         </div>
 
-        {/* Footer Bawah */}
-        <div className="max-w-6xl w-full mx-auto text-center text-xs text-[#EADBC8]/80">
-          LPQQ INDONESIA • Metode Al-Ishlah Juz 1 • Jenjang Dasar Tingkat 1 (Kelas 1–2 SD)
+        <div className="max-w-6xl w-full mx-auto text-center text-xs text-[#D1FAE5]/80">
+          Metode Al-Ishlah Juz 1 (Hal. 1–40) & Juz 2 (Hal. 1–48) • Program Unggulan 2 JP / Hari (35 Menit × 2)
         </div>
       </div>
     );
@@ -1512,23 +2632,24 @@ export default function App() {
   // MODE PROYEKTOR KELAS LAYAR PENUH
   // ==========================================================================
   if (projectorMode) {
+    const pInfo = formatPertemuanRange(currentUnit);
     return (
       <div
-        className="fixed inset-0 z-50 bg-[#041F15] text-[#FFFDF9] flex flex-col"
+        className="fixed inset-0 z-50 bg-[#031F15] text-[#FFFDF9] flex flex-col"
         style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
       >
-        <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-3 bg-[#062C1E] border-b border-[#D4AF7A]/30">
+        <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-3 bg-[#053525] border-b border-[#A7F3D0]/30">
           <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3 py-1 rounded-lg bg-[#F7EFE2] text-[#0B3D2C] font-extrabold text-xs sm:text-sm">
-              {activeClass} • {currentUnit.kelas} ({currentUnit.halaman})
+            <span className="px-3 py-1 rounded-lg bg-[#ECF5F0] text-[#053525] font-extrabold text-xs sm:text-sm">
+              JUZ {activeJuz} • {activeClass} • {pInfo.label} ({currentUnit.halaman})
             </span>
             <div>
               <h2 className="font-bold text-sm sm:text-base text-[#FFFDF9]">
-                Buku Asli Al-Ishlah Juz 1 — {currentUnit.judul}
+                Buku Al-Ishlah Juz {activeJuz} — {currentUnit.judul}
               </h2>
-              <p className="text-[11px] text-[#EADBC8]">
-                Mu'allim: {activeUser.name} • Gulir PDF ke{' '}
-                <strong className="text-[#F3D8A8]">{currentUnit.halaman}</strong>
+              <p className="text-[11px] text-[#D1FAE5]">
+                Mu'allim: {activeUser.name} • Acuan Halaman:{' '}
+                <strong className="text-[#FDE68A]">{currentUnit.halaman}</strong>
               </p>
             </div>
           </div>
@@ -1536,19 +2657,31 @@ export default function App() {
           <button
             type="button"
             onClick={() => setProjectorMode(false)}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#FFFDF9] hover:bg-[#F3E9DA] text-[#0B3D2C] font-bold text-xs sm:text-sm transition-all cursor-pointer"
+            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#FFFDF9] hover:bg-[#D1FAE5] text-[#053525] font-bold text-xs sm:text-sm transition-all cursor-pointer"
           >
             <Minimize2 className="w-4 h-4" />
             <span>Keluar Layar Penuh</span>
           </button>
         </div>
 
-        <div className="flex-1 w-full bg-[#03170F] p-2 sm:p-3">
+        {/* Kartu Peraga Cepat di Atas Layar Proyektor */}
+        <div className="bg-[#084732] px-6 py-3 border-b border-[#A7F3D0]/20 flex flex-col md:flex-row items-center justify-between gap-3">
+          <div className="text-xs text-[#FDE68A] font-bold">
+            Motto: "{currentUnit.motto}"
+          </div>
+          <div
+            dir="rtl"
+            className="text-lg sm:text-xl font-bold text-[#FFFDF9] tracking-wide bg-black/25 px-4 py-1.5 rounded-xl border border-white/15"
+          >
+            {currentUnit.contohBacaan}
+          </div>
+        </div>
+
+        <div className="flex-1 w-full bg-[#021710] p-2 sm:p-3">
           <iframe
-            src={pdfUrl}
+            src={activePdfSrc}
             className="w-full h-full rounded-xl bg-white"
-            allow="autoplay"
-            title="Proyektor Buku Asli Al-Ishlah Juz 1"
+            title={`Proyektor Buku Al-Ishlah Juz ${activeJuz}`}
           />
         </div>
       </div>
@@ -1556,11 +2689,13 @@ export default function App() {
   }
 
   // ==========================================================================
-  // TAMPILAN UTAMA PORTAL MENGAJAR JUZ 1
+  // TAMPILAN UTAMA PORTAL MENGAJAR TERPADU (JUZ 1 & JUZ 2 • TEMA HIJAU)
   // ==========================================================================
+  const currentPertemuanInfo = formatPertemuanRange(currentUnit);
+
   return (
     <div
-      className="min-h-screen bg-[#F7EFE2] text-[#092E21] flex flex-col"
+      className="min-h-screen bg-[#ECF5F0] text-[#062E20] flex flex-col"
       style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
     >
       <style>{`
@@ -1572,21 +2707,20 @@ export default function App() {
       `}</style>
 
       {toastMsg && (
-        <div className="no-print fixed bottom-5 right-5 z-50 bg-[#0B3D2C] text-[#FFFDF9] px-4 py-3 rounded-2xl shadow-xl border border-[#D4AF7A]/50 flex items-center gap-2.5 text-xs sm:text-sm font-semibold">
-          <CheckCircle2 className="w-4 h-4 text-[#F3D8A8] shrink-0" />
+        <div className="no-print fixed bottom-5 right-5 z-50 bg-[#053525] text-[#FFFDF9] px-4 py-3 rounded-2xl shadow-xl border border-[#A7F3D0]/50 flex items-center gap-2.5 text-xs sm:text-sm font-semibold">
+          <CheckCircle2 className="w-4 h-4 text-[#FDE68A] shrink-0" />
           <span>{toastMsg}</span>
         </div>
       )}
 
       {/* BILAH KHUSUS MODE SIMULASI / TUTORIAL */}
       {isDemoMode && (
-        <div className="no-print bg-amber-400 text-amber-950 px-4 sm:px-6 py-2.5 border-b border-amber-500">
+        <div className="no-print bg-amber-300 text-amber-950 px-4 sm:px-6 py-2.5 border-b border-amber-400">
           <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-2.5 text-xs">
             <div className="flex items-center gap-2 font-bold">
               <Eye className="w-4 h-4 shrink-0" />
               <span>
-                MODE SIMULASI / TUTORIAL JUZ 1 — Data ini hanya contoh sementara & tidak mengunci
-                pendaftaran Admin.
+                MODE SIMULASI / TUTORIAL — Data contoh sementara & tidak mengunci pendaftaran Admin.
               </span>
             </div>
 
@@ -1600,7 +2734,7 @@ export default function App() {
                   }}
                   className={`px-2.5 py-1 rounded-md font-extrabold text-[11px] cursor-pointer transition-all ${
                     demoRole === 'admin'
-                      ? 'bg-[#0B3D2C] text-[#FFFDF9]'
+                      ? 'bg-[#053525] text-[#FFFDF9]'
                       : 'text-amber-950 hover:bg-amber-950/10'
                   }`}
                 >
@@ -1615,7 +2749,7 @@ export default function App() {
                   }}
                   className={`px-2.5 py-1 rounded-md font-extrabold text-[11px] cursor-pointer transition-all ${
                     demoRole === 'guru'
-                      ? 'bg-[#0B3D2C] text-[#FFFDF9]'
+                      ? 'bg-[#053525] text-[#FFFDF9]'
                       : 'text-amber-950 hover:bg-amber-950/10'
                   }`}
                 >
@@ -1626,13 +2760,11 @@ export default function App() {
               <button
                 type="button"
                 onClick={handleExitDemoToRegister}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#0B3D2C] hover:bg-[#062C1E] text-[#FFFDF9] font-extrabold text-[11px] shadow-sm cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#053525] hover:bg-[#03261A] text-[#FFFDF9] font-extrabold text-[11px] shadow-sm cursor-pointer"
               >
                 <UserPlus className="w-3.5 h-3.5" />
                 <span>
-                  {!hasAdmin
-                    ? 'Selesai Demo & Daftar Admin Utama'
-                    : 'Keluar Mode Simulasi'}
+                  {!hasAdmin ? 'Selesai Demo & Daftar Admin Utama' : 'Keluar Mode Simulasi'}
                 </span>
               </button>
             </div>
@@ -1643,16 +2775,16 @@ export default function App() {
       {/* MODAL PANEL ADMIN */}
       {showAdminModal && isAdmin && (
         <div className="no-print fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-[#FFFDF9] text-[#092E21] w-full max-w-3xl rounded-3xl shadow-2xl border border-[#E5D5BE] overflow-hidden my-8">
-            <div className="bg-[#0B3D2C] text-[#FFFDF9] px-6 py-4 flex items-center justify-between">
+          <div className="bg-[#FFFDF9] text-[#062E20] w-full max-w-3xl rounded-3xl shadow-2xl border border-[#C6DFD2] overflow-hidden my-8">
+            <div className="bg-[#053525] text-[#FFFDF9] px-6 py-4 flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <Settings className="w-5 h-5 text-[#F3D8A8]" />
+                <Settings className="w-5 h-5 text-[#FDE68A]" />
                 <div>
                   <h2 className="font-extrabold text-base">
-                    Panel Kendali Penuh Admin Juz 1 {isDemoMode ? '(Simulasi)' : ''}
+                    Panel Kendali Penuh Admin {isDemoMode ? '(Simulasi)' : ''}
                   </h2>
-                  <p className="text-[11px] text-[#EADBC8]">
-                    Hanya Admin yang dapat menerima guru, menambah Admin baru, dan mengelola data lembaga.
+                  <p className="text-[11px] text-[#D1FAE5]">
+                    Kelola identitas lembaga, persetujuan guru, dan cadangan data program.
                   </p>
                 </div>
               </div>
@@ -1666,43 +2798,43 @@ export default function App() {
             </div>
 
             <div className="p-6 space-y-6 max-h-[80vh] overflow-y-auto">
-              <div className="bg-[#FBF7F0] border border-[#E5D5BE] rounded-2xl p-4 space-y-3">
+              <div className="bg-[#F4FAF6] border border-[#C6DFD2] rounded-2xl p-4 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#135D43]">
+                  <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#0A5C40]">
                     <Building2 className="w-4 h-4" />
-                    <span>1. Identitas Lembaga / Majelis Privat</span>
+                    <span>1. Identitas Sekolah SDIT / Lembaga / Majelis Umum</span>
                   </div>
 
-                  <div className="flex items-center gap-1.5 bg-white p-1 rounded-xl border border-[#D8C3A5] text-[11px]">
+                  <div className="flex items-center gap-1.5 bg-white p-1 rounded-xl border border-[#A7CEBA] text-[11px]">
                     <button
                       type="button"
                       onClick={() => setUsageMode('lembaga')}
                       className={`px-2.5 py-1 rounded-lg font-bold cursor-pointer ${
                         usageMode === 'lembaga'
-                          ? 'bg-[#135D43] text-[#FFFDF9]'
-                          : 'text-[#0B3D2C]'
+                          ? 'bg-[#0A5C40] text-[#FFFDF9]'
+                          : 'text-[#053525]'
                       }`}
                     >
-                      Lembaga
+                      Sekolah / Lembaga
                     </button>
                     <button
                       type="button"
                       onClick={() => setUsageMode('perorangan')}
                       className={`px-2.5 py-1 rounded-lg font-bold cursor-pointer ${
                         usageMode === 'perorangan'
-                          ? 'bg-[#135D43] text-[#FFFDF9]'
-                          : 'text-[#0B3D2C]'
+                          ? 'bg-[#0A5C40] text-[#FFFDF9]'
+                          : 'text-[#053525]'
                       }`}
                     >
-                      Perorangan
+                      Umum / Privat
                     </button>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-bold text-[#092E21] mb-1">
-                      Nama Lembaga / Sekolah / Majelis
+                    <label className="block text-xs font-bold text-[#062E20] mb-1">
+                      Nama Lembaga / SDIT / Majelis
                     </label>
                     <input
                       type="text"
@@ -1712,12 +2844,12 @@ export default function App() {
                           ? setDemoInstName(e.target.value)
                           : setInstitutionName(e.target.value)
                       }
-                      className="w-full px-3.5 py-2 rounded-xl border border-[#D8C3A5] bg-white text-xs sm:text-sm font-semibold"
+                      className="w-full px-3.5 py-2 rounded-xl border border-[#A7CEBA] bg-white text-xs sm:text-sm font-semibold"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-[#092E21] mb-1">
-                      Keterangan Jenjang / Tingkat
+                    <label className="block text-xs font-bold text-[#062E20] mb-1">
+                      Keterangan Program Unggulan
                     </label>
                     <input
                       type="text"
@@ -1727,7 +2859,7 @@ export default function App() {
                           ? setDemoInstSub(e.target.value)
                           : setInstitutionSubtitle(e.target.value)
                       }
-                      className="w-full px-3.5 py-2 rounded-xl border border-[#D8C3A5] bg-white text-xs sm:text-sm"
+                      className="w-full px-3.5 py-2 rounded-xl border border-[#A7CEBA] bg-white text-xs sm:text-sm"
                     />
                   </div>
                 </div>
@@ -1748,9 +2880,9 @@ export default function App() {
                         className="p-3 flex flex-wrap items-center justify-between gap-2 text-xs"
                       >
                         <div>
-                          <div className="font-bold text-[#092E21]">{pt.name}</div>
-                          <div className="text-[11px] text-[#2B634E]">
-                            {pt.email} • Kode: {pt.code} • Kelas: {pt.defaultClass}
+                          <div className="font-bold text-[#062E20]">{pt.name}</div>
+                          <div className="text-[11px] text-[#134E3A]">
+                            {pt.email} • Kode: {pt.code} • Halaqah: {pt.defaultClass}
                           </div>
                         </div>
                         <div className="flex items-center gap-2">
@@ -1777,8 +2909,8 @@ export default function App() {
                 </div>
               )}
 
-              <div className="bg-[#FBF7F0] border border-[#E5D5BE] rounded-2xl p-4 space-y-4">
-                <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#135D43]">
+              <div className="bg-[#F4FAF6] border border-[#C6DFD2] rounded-2xl p-4 space-y-4">
+                <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#0A5C40]">
                   <Users className="w-4 h-4" />
                   <span>
                     2. Manajemen Guru & Admin ({activeTeachers.filter((t) => t.status === 'approved').length} Aktif)
@@ -1787,7 +2919,7 @@ export default function App() {
 
                 <form
                   onSubmit={handleAdminAddAccount}
-                  className="grid grid-cols-1 sm:grid-cols-12 gap-2 bg-white p-3 rounded-xl border border-[#E5D5BE]"
+                  className="grid grid-cols-1 sm:grid-cols-12 gap-2 bg-white p-3 rounded-xl border border-[#C6DFD2]"
                 >
                   <input
                     type="text"
@@ -1795,7 +2927,7 @@ export default function App() {
                     value={modalNewName}
                     onChange={(e) => setModalNewName(e.target.value)}
                     placeholder="Nama Lengkap (Ust. ...)"
-                    className="sm:col-span-3 px-3 py-1.5 rounded-lg border border-[#D8C3A5] text-xs"
+                    className="sm:col-span-3 px-3 py-1.5 rounded-lg border border-[#A7CEBA] text-xs"
                   />
                   <input
                     type="email"
@@ -1803,12 +2935,12 @@ export default function App() {
                     value={modalNewEmail}
                     onChange={(e) => setModalNewEmail(e.target.value)}
                     placeholder="Email login"
-                    className="sm:col-span-3 px-3 py-1.5 rounded-lg border border-[#D8C3A5] text-xs"
+                    className="sm:col-span-3 px-3 py-1.5 rounded-lg border border-[#A7CEBA] text-xs"
                   />
                   <select
                     value={modalNewRole}
                     onChange={(e) => setModalNewRole(e.target.value)}
-                    className="sm:col-span-3 px-2 py-1.5 rounded-lg border border-[#D8C3A5] text-xs font-bold text-[#0B3D2C] bg-[#FBF7F0]"
+                    className="sm:col-span-3 px-2 py-1.5 rounded-lg border border-[#A7CEBA] text-xs font-bold text-[#053525] bg-[#F4FAF6]"
                   >
                     <option value="guru">Peran: Guru (Mengajar)</option>
                     <option value="admin">Peran: Admin (Akses Penuh)</option>
@@ -1816,24 +2948,24 @@ export default function App() {
                   <select
                     value={modalNewClass}
                     onChange={(e) => setModalNewClass(e.target.value)}
-                    className="sm:col-span-2 px-2 py-1.5 rounded-lg border border-[#D8C3A5] text-xs font-semibold"
+                    className="sm:col-span-2 px-2 py-1.5 rounded-lg border border-[#A7CEBA] text-xs font-semibold"
                   >
-                    {DAFTAR_KELAS.map((k) => (
-                      <option key={k} value={k}>
-                        {k}
+                    {DAFTAR_HALAQAH.map((h) => (
+                      <option key={h} value={h}>
+                        {h}
                       </option>
                     ))}
                   </select>
                   <button
                     type="submit"
-                    className="sm:col-span-1 py-1.5 px-2 rounded-lg bg-[#135D43] hover:bg-[#0B3D2C] text-[#FFFDF9] text-xs font-bold flex items-center justify-center cursor-pointer"
+                    className="sm:col-span-1 py-1.5 px-2 rounded-lg bg-[#0A5C40] hover:bg-[#053525] text-[#FFFDF9] text-xs font-bold flex items-center justify-center cursor-pointer"
                     title="Tambahkan Akun"
                   >
                     <Plus className="w-4 h-4" />
                   </button>
                 </form>
 
-                <div className="divide-y divide-[#E5D5BE] bg-white rounded-xl border border-[#E5D5BE]">
+                <div className="divide-y divide-[#C6DFD2] bg-white rounded-xl border border-[#C6DFD2]">
                   {activeTeachers
                     .filter((t) => t.status === 'approved')
                     .map((t) => {
@@ -1844,13 +2976,13 @@ export default function App() {
                           className="px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs"
                         >
                           <div>
-                            <div className="font-bold text-[#092E21] flex flex-wrap items-center gap-1.5">
+                            <div className="font-bold text-[#062E20] flex flex-wrap items-center gap-1.5">
                               <span>{t.name}</span>
                               <span
                                 className={`px-2 py-0.5 rounded text-[10px] font-bold ${
                                   t.role === 'admin'
-                                    ? 'bg-[#0B3D2C] text-[#F3D8A8]'
-                                    : 'bg-[#F3E9DA] text-[#0B3D2C]'
+                                    ? 'bg-[#053525] text-[#FDE68A]'
+                                    : 'bg-[#E6F4EC] text-[#053525]'
                                 }`}
                               >
                                 {t.isPrimaryAdmin
@@ -1865,8 +2997,8 @@ export default function App() {
                                 </span>
                               )}
                             </div>
-                            <div className="text-[11px] text-[#2B634E]">
-                              {t.email} • Sandi: <strong>{t.password}</strong> • Kelas:{' '}
+                            <div className="text-[11px] text-[#134E3A]">
+                              {t.email} • Sandi: <strong>{t.password}</strong> • Halaqah:{' '}
                               {t.defaultClass}
                             </div>
                           </div>
@@ -1876,7 +3008,7 @@ export default function App() {
                               <button
                                 type="button"
                                 onClick={() => handleToggleRole(t)}
-                                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#F3E9DA] hover:bg-[#E8D8C2] text-[#0B3D2C] border border-[#D8C3A5] font-bold text-[11px] cursor-pointer"
+                                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#E6F4EC] hover:bg-[#D1FAE5] text-[#053525] border border-[#A7CEBA] font-bold text-[11px] cursor-pointer"
                               >
                                 <ShieldCheck className="w-3.5 h-3.5" />
                                 <span>
@@ -1900,15 +3032,15 @@ export default function App() {
                 </div>
               </div>
 
-              <div className="bg-[#FBF7F0] border border-[#E5D5BE] rounded-2xl p-4 space-y-3">
-                <div className="text-xs font-extrabold uppercase tracking-wider text-[#135D43]">
+              <div className="bg-[#F4FAF6] border border-[#C6DFD2] rounded-2xl p-4 space-y-3">
+                <div className="text-xs font-extrabold uppercase tracking-wider text-[#0A5C40]">
                   3. Duplikasi Data & Reset Sistem
                 </div>
                 <div className="flex flex-wrap items-center gap-2.5 pt-1">
                   <button
                     type="button"
                     onClick={handleExportBackup}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#135D43] hover:bg-[#0B3D2C] text-[#FFFDF9] text-xs font-bold cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0A5C40] hover:bg-[#053525] text-[#FFFDF9] text-xs font-bold cursor-pointer"
                   >
                     <Download className="w-3.5 h-3.5" />
                     <span>Ekspor Data (.json)</span>
@@ -1917,7 +3049,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => fileImportRef.current?.click()}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white hover:bg-[#F3E9DA] text-[#0B3D2C] border border-[#D8C3A5] text-xs font-bold cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white hover:bg-[#E6F4EC] text-[#053525] border border-[#A7CEBA] text-xs font-bold cursor-pointer"
                   >
                     <Upload className="w-3.5 h-3.5" />
                     <span>Impor Data (.json)</span>
@@ -1945,38 +3077,65 @@ export default function App() {
         </div>
       )}
 
-      {/* Header Portal Utama */}
-      <header className="no-print bg-gradient-to-r from-[#062C1E] via-[#0E4D37] to-[#0B3D2C] text-[#FFFDF9] shadow-lg sticky top-0 z-30">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3">
+      {/* HEADER PORTAL UTAMA (HIJAU ZAMRUD) */}
+      <header className="no-print bg-gradient-to-r from-[#03261A] via-[#084732] to-[#053525] text-[#FFFDF9] shadow-lg sticky top-0 z-30">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#F7EFE2] text-[#0B3D2C] flex items-center justify-center font-extrabold text-xl shadow">
+            <div className="w-10 h-10 rounded-xl bg-[#ECF5F0] text-[#053525] flex items-center justify-center font-extrabold text-xl shadow">
               اِ
             </div>
             <div>
               <h1 className="font-extrabold text-base sm:text-lg leading-tight tracking-tight">
-                Portal Mengajar Metode Al-Ishlah — Juz 1
+                Portal Terpadu Metode Al-Ishlah (Juz 1 & Juz 2)
               </h1>
-              <p className="text-[11px] sm:text-xs text-[#EADBC8]">
-                {activeInstName} . {activeInstSub} • Kurikulum Juz 1 (Hal. 1–40)
+              <p className="text-[11px] sm:text-xs text-[#D1FAE5]">
+                {activeInstName} • {activeInstSub}
               </p>
             </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
-            <div className="flex items-center gap-2 bg-black/25 border border-[#E6CFA8]/35 px-3 py-1.5 rounded-xl">
-              <School className="w-4 h-4 text-[#F3D8A8]" />
-              <span className="text-xs text-[#EADBC8] hidden sm:inline">Kelas Aktif:</span>
+            {/* Pengalih Cepat Buku Juz 1 & Juz 2 */}
+            <div className="flex items-center bg-black/30 p-1 rounded-xl border border-[#A7F3D0]/35">
+              <button
+                type="button"
+                onClick={() => handleSwitchJuz(1)}
+                className={`px-3 py-1.5 rounded-lg text-xs font-extrabold transition-all cursor-pointer flex items-center gap-1.5 ${
+                  activeJuz === 1
+                    ? 'bg-[#ECF5F0] text-[#053525] shadow-sm'
+                    : 'text-[#D1FAE5] hover:text-white'
+                }`}
+              >
+                <Layers className="w-3.5 h-3.5" />
+                <span>Juz 1 (Hal. 1–40)</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => handleSwitchJuz(2)}
+                className={`px-3 py-1.5 rounded-lg text-xs font-extrabold transition-all cursor-pointer flex items-center gap-1.5 ${
+                  activeJuz === 2
+                    ? 'bg-[#ECF5F0] text-[#053525] shadow-sm'
+                    : 'text-[#D1FAE5] hover:text-white'
+                }`}
+              >
+                <Layers className="w-3.5 h-3.5" />
+                <span>Juz 2 (Hal. 1–48)</span>
+              </button>
+            </div>
+
+            <div className="flex items-center gap-2 bg-black/25 border border-[#A7F3D0]/35 px-3 py-1.5 rounded-xl">
+              <School className="w-4 h-4 text-[#FDE68A]" />
               <select
                 value={activeClass}
                 onChange={(e) => {
                   setActiveClass(e.target.value);
-                  syncDefaultUnitByClass(e.target.value);
+                  syncDefaultByHalaqah(e.target.value);
                 }}
-                className="bg-transparent text-xs sm:text-sm font-extrabold text-[#F3D8A8] focus:outline-none cursor-pointer"
+                className="bg-transparent text-xs sm:text-sm font-extrabold text-[#FDE68A] focus:outline-none cursor-pointer"
               >
-                {DAFTAR_KELAS.map((k) => (
-                  <option key={k} value={k} className="text-[#092E21] bg-[#FFFDF9]">
-                    {k}
+                {DAFTAR_HALAQAH.map((h) => (
+                  <option key={h} value={h} className="text-[#062E20] bg-[#FFFDF9]">
+                    {h}
                   </option>
                 ))}
               </select>
@@ -1986,7 +3145,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setShowAdminModal(true)}
-                className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#F7EFE2] hover:bg-[#EFE3D0] text-[#0B3D2C] text-xs font-extrabold transition-all cursor-pointer shadow-sm"
+                className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#ECF5F0] hover:bg-[#D1FAE5] text-[#053525] text-xs font-extrabold transition-all cursor-pointer shadow-sm"
                 title="Kelola Guru, Admin & Cadangan Data"
               >
                 <Settings className="w-3.5 h-3.5" />
@@ -2000,21 +3159,21 @@ export default function App() {
             )}
 
             <div className="flex items-center gap-2 bg-white/10 px-3 py-1.5 rounded-xl border border-white/15">
-              <div className="w-7 h-7 rounded-full bg-[#F7EFE2]/20 border border-[#E6CFA8] text-[#F3D8A8] flex items-center justify-center text-xs font-bold">
+              <div className="w-7 h-7 rounded-full bg-[#ECF5F0]/20 border border-[#A7F3D0] text-[#FDE68A] flex items-center justify-center text-xs font-bold">
                 {activeUser.name.charAt(0)}
               </div>
               <div className="text-left">
                 <div className="text-xs font-bold leading-none text-[#FFFDF9]">
                   {activeUser.name}
                 </div>
-                <div className="text-[10px] text-[#F3D8A8] mt-0.5 font-semibold">
+                <div className="text-[10px] text-[#FDE68A] mt-0.5 font-semibold">
                   {isDemoMode
                     ? `Simulasi (${isAdmin ? 'Admin' : 'Guru'})`
                     : activeUser.isPrimaryAdmin
-                    ? 'Admin Utama (Akses Penuh)'
+                    ? 'Admin Utama'
                     : isAdmin
-                    ? 'Admin (Akses Penuh)'
-                    : 'Guru Terdaftar (Mengajar)'}
+                    ? 'Admin'
+                    : 'Guru'}
                 </div>
               </div>
             </div>
@@ -2040,36 +3199,36 @@ export default function App() {
         </div>
 
         {/* Bilah Navigasi 4 Tahap */}
-        <div className="bg-black/25 border-t border-[#E6CFA8]/20">
+        <div className="bg-black/25 border-t border-[#A7F3D0]/20">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 overflow-x-auto">
             <nav className="flex items-center justify-between min-w-[640px] gap-2">
               {[
                 {
                   id: 'silabus',
                   step: '1',
-                  label: 'Silabus Juz 1',
-                  sub: 'Peta Kelas 1–2 SD',
+                  label: `Silabus Pertemuan Juz ${activeJuz}`,
+                  sub: activeJuz === 1 ? '4 Tahap (Hal. 1–40)' : '4 Tahap (Hal. 1–48)',
                   icon: BookOpen
                 },
                 {
                   id: 'rpp',
                   step: '2',
-                  label: 'RPP & Mengajar',
-                  sub: `${currentUnit.kelas} (${currentUnit.halaman})`,
+                  label: 'RPP 2 JP / Hari (70 Menit)',
+                  sub: `Juz ${activeJuz} • ${currentPertemuanInfo.label} (${currentUnit.halaman})`,
                   icon: FileText
                 },
                 {
                   id: 'modul',
                   step: '3',
-                  label: 'Modul PDF Asli',
-                  sub: `Buku Juz 1 (${currentUnit.halaman})`,
+                  label: `Modul Tertanam Juz ${activeJuz}`,
+                  sub: `PDF Lokal & Peraga (${currentUnit.halaman})`,
                   icon: Presentation
                 },
                 {
                   id: 'kontrol',
                   step: '4',
                   label: 'Kontrol Talaqqi',
-                  sub: `Siswa ${activeClass}`,
+                  sub: `Peserta ${activeClass}`,
                   icon: Users
                 }
               ].map((nav, idx, arr) => {
@@ -2082,15 +3241,15 @@ export default function App() {
                       onClick={() => setActiveStep(nav.id)}
                       className={`flex-1 flex items-center gap-3 px-3.5 py-2 rounded-xl text-left transition-all cursor-pointer ${
                         isActive
-                          ? 'bg-[#FFFDF9] text-[#0B3D2C] shadow-md'
-                          : 'bg-white/5 hover:bg-white/10 text-[#EADBC8]'
+                          ? 'bg-[#FFFDF9] text-[#053525] shadow-md'
+                          : 'bg-white/5 hover:bg-white/10 text-[#D1FAE5]'
                       }`}
                     >
                       <div
                         className={`w-7 h-7 rounded-lg flex items-center justify-center font-extrabold text-xs shrink-0 ${
                           isActive
-                            ? 'bg-[#135D43] text-[#FFFDF9]'
-                            : 'bg-[#0B3D2C] text-[#F3D8A8]'
+                            ? 'bg-[#0A5C40] text-[#FFFDF9]'
+                            : 'bg-[#053525] text-[#FDE68A]'
                         }`}
                       >
                         {nav.step}
@@ -2103,8 +3262,8 @@ export default function App() {
                         <div
                           className={`text-[10px] truncate ${
                             isActive
-                              ? 'text-[#2B634E] font-semibold'
-                              : 'text-[#EADBC8]/75'
+                              ? 'text-[#134E3A] font-semibold'
+                              : 'text-[#D1FAE5]/75'
                           }`}
                         >
                           {nav.sub}
@@ -2112,7 +3271,7 @@ export default function App() {
                       </div>
                     </button>
                     {idx < arr.length - 1 && (
-                      <ChevronRight className="w-4 h-4 text-[#E6CFA8]/50 shrink-0" />
+                      <ChevronRight className="w-4 h-4 text-[#A7F3D0]/50 shrink-0" />
                     )}
                   </React.Fragment>
                 );
@@ -2123,86 +3282,145 @@ export default function App() {
       </header>
 
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
-        {/* LANGKAH 1: SILABUS INTERAKTIF */}
+        {/* LANGKAH 1: SILABUS INTERAKTIF BERBASIS PERTEMUAN & PEMILIH JALUR PROGRAM */}
         {activeStep === 'silabus' && (
           <div className="space-y-6">
-            <div className="bg-[#FFFDF9] rounded-2xl p-5 sm:p-6 shadow-sm border border-[#E5D5BE] flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-              <div className="space-y-1.5">
-                <div className="flex items-center gap-2">
-                  <span className="px-2.5 py-0.5 rounded-md bg-[#135D43] text-[#FFFDF9] text-xs font-extrabold">
-                    {activeClass} ({classStats.gradeTarget})
-                  </span>
-                  <span className="text-xs text-[#2B634E] font-medium">
-                    {todayFormatted}
-                  </span>
+            <div className="bg-[#FFFDF9] rounded-2xl p-5 sm:p-6 shadow-sm border border-[#C6DFD2] space-y-5">
+              <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+                <div className="space-y-2 max-w-2xl">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="px-2.5 py-0.5 rounded-md bg-[#0A5C40] text-[#FFFDF9] text-xs font-extrabold">
+                      BUKU AL-ISHLAH JUZ {activeJuz} ({activeJuz === 1 ? 'HAL. 1–40' : 'HAL. 1–48'})
+                    </span>
+                    <span className="px-2.5 py-0.5 rounded-md bg-[#E6F4EC] text-[#053525] text-xs font-bold">
+                      {activeClass}
+                    </span>
+                    <span className="text-xs text-[#134E3A] font-medium">
+                      {todayFormatted}
+                    </span>
+                  </div>
+                  <h2 className="text-xl sm:text-2xl font-extrabold text-[#062E20]">
+                    Silabus Program Unggulan — Al-Ishlah Juz {activeJuz}
+                  </h2>
+                  <p className="text-xs sm:text-sm text-[#134E3A]">
+                    Alokasi harian <strong>2 JP × 35 Menit (70 Menit/Hari)</strong>. Pilih jalur
+                    target khatam di bawah ini untuk menghitung otomatis jumlah pertemuan tiap unit.
+                  </p>
                 </div>
-                <h2 className="text-xl sm:text-2xl font-extrabold text-[#092E21]">
-                  Silabus Terpadu Metode Al-Ishlah — Juz 1 (Kelas 1–2 SD)
-                </h2>
-                <p className="text-xs sm:text-sm text-[#1E4D3B]">
-                  Pemetaan 14 Unit dasar dibagi untuk <strong>Kelas 1 SD</strong> (Hal. 1–20:
-                  Huruf Tunggal, Sambung, Harokat Dasar) dan <strong>Kelas 2 SD</strong> (Hal.
-                  21–40: Mad Thobi'i, Tanwin, Sukun, Qolqolah, Tasydid & Al-Fatihah).
-                </p>
+
+                <div className="bg-[#F4FAF6] border border-[#C6DFD2] rounded-2xl p-4 min-w-[270px]">
+                  <div className="flex items-center justify-between text-xs font-bold text-[#053525] mb-1.5">
+                    <span>Ketuntasan Juz {activeJuz} ({activeClass})</span>
+                    <span className="text-base font-extrabold text-[#0A5C40]">
+                      {halaqahStats.percent}%
+                    </span>
+                  </div>
+                  <div className="w-full h-2.5 bg-[#D1FAE5] rounded-full overflow-hidden mb-2">
+                    <div
+                      className="h-full bg-[#0A5C40] transition-all duration-500"
+                      style={{ width: `${halaqahStats.percent}%` }}
+                    />
+                  </div>
+                  <div className="flex items-center justify-between text-[11px] text-[#134E3A]">
+                    <span>
+                      Tuntas: <strong>{halaqahStats.tuntas}/{halaqahStats.total}</strong> Unit
+                    </span>
+                    <span>
+                      Berjalan: <strong>{halaqahStats.berjalan}</strong> Unit
+                    </span>
+                  </div>
+                </div>
               </div>
 
-              <div className="bg-[#FBF7F0] border border-[#E5D5BE] rounded-2xl p-4 min-w-[270px]">
-                <div className="flex items-center justify-between text-xs font-bold text-[#0B3D2C] mb-1.5">
-                  <span>Progres {classStats.gradeTarget}</span>
-                  <span className="text-base font-extrabold text-[#135D43]">
-                    {classStats.percent}%
-                  </span>
+              {/* PEMILIHAN JALUR PROGRAM LANGSUNG DI HALAMAN SILABUS */}
+              <div className="pt-3 border-t border-[#E6F4EC] space-y-2.5">
+                <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#053525]">
+                  <Calendar className="w-4 h-4 text-[#0A5C40]" />
+                  <span>Pilih Jalur Target Khatam (Otomatis Menghitung Pertemuan Tiap Unit):</span>
                 </div>
-                <div className="w-full h-2.5 bg-[#E8D8C2] rounded-full overflow-hidden mb-2">
-                  <div
-                    className="h-full bg-[#135D43] transition-all duration-500"
-                    style={{ width: `${classStats.percent}%` }}
-                  />
-                </div>
-                <div className="flex items-center justify-between text-[11px] text-[#1E4D3B]">
-                  <span>
-                    Tuntas: <strong>{classStats.tuntas}/{classStats.total}</strong> Unit
-                  </span>
-                  <span>
-                    Berjalan: <strong>{classStats.berjalan}</strong> Unit
-                  </span>
+
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                  {Object.values(JALUR_PROGRAM).map((track) => {
+                    const isSelected = programTrack === track.id;
+                    return (
+                      <button
+                        key={track.id}
+                        type="button"
+                        onClick={() => {
+                          setProgramTrack(track.id);
+                          showToast(`Jalur Program diubah ke: ${track.judulLengkap}`);
+                        }}
+                        className={`p-3.5 rounded-2xl border text-left transition-all cursor-pointer ${
+                          isSelected
+                            ? 'bg-[#053525] text-[#FFFDF9] border-[#053525] shadow-md'
+                            : 'bg-[#F4FAF6] hover:bg-[#E6F4EC] text-[#062E20] border-[#A7CEBA]'
+                        }`}
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-extrabold text-xs sm:text-sm">
+                            {track.judulLengkap}
+                          </span>
+                          {isSelected && (
+                            <CheckCircle2 className="w-4 h-4 text-[#FDE68A] shrink-0" />
+                          )}
+                        </div>
+                        <p
+                          className={`text-[11px] mt-1 ${
+                            isSelected ? 'text-[#D1FAE5]' : 'text-[#134E3A]'
+                          }`}
+                        >
+                          {track.ringkas}
+                        </p>
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
             </div>
 
+            {/* Filter Tahap & Switcher Juz */}
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex flex-wrap items-center gap-1.5 bg-[#FFFDF9] p-1.5 rounded-xl border border-[#E5D5BE] shadow-sm">
-                {[
-                  { id: 'Semua', label: 'Semua Jenjang (14 Unit • 40 Hal.)' },
-                  { id: 'Kelas 1 SD', label: 'Kelas 1 SD (Unit 1–8 • Hal. 1–20)' },
-                  { id: 'Kelas 2 SD', label: 'Kelas 2 SD (Unit 9–14 • Hal. 21–40)' }
-                ].map((filter) => (
+              <div className="flex flex-wrap items-center gap-1.5 bg-[#FFFDF9] p-1.5 rounded-xl border border-[#C6DFD2] shadow-sm">
+                <button
+                  type="button"
+                  onClick={() => setTahapFilter('Semua')}
+                  className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                    tahapFilter === 'Semua'
+                      ? 'bg-[#0A5C40] text-[#FFFDF9] shadow-sm'
+                      : 'text-[#053525] hover:bg-[#E6F4EC]'
+                  }`}
+                >
+                  Semua Tahap Juz {activeJuz} ({activeJuz === 1 ? 'Hal. 1–40' : 'Hal. 1–48'})
+                </button>
+                {availableTahapList.map((tName) => (
                   <button
-                    key={filter.id}
+                    key={tName}
                     type="button"
-                    onClick={() => setKelasFilter(filter.id)}
+                    onClick={() => setTahapFilter(tName)}
                     className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                      kelasFilter === filter.id
-                        ? 'bg-[#135D43] text-[#FFFDF9] shadow-sm'
-                        : 'text-[#0B3D2C] hover:bg-[#F3E9DA]'
+                      tahapFilter === tName
+                        ? 'bg-[#0A5C40] text-[#FFFDF9] shadow-sm'
+                        : 'text-[#053525] hover:bg-[#E6F4EC]'
                     }`}
                   >
-                    {filter.label}
+                    {tName.split('•')[0].trim()}
                   </button>
                 ))}
               </div>
 
-              <div className="text-xs text-[#1E4D3B] flex items-center gap-1.5">
-                <Award className="w-4 h-4 text-[#135D43]" />
+              <div className="text-xs text-[#134E3A] flex items-center gap-1.5">
+                <Award className="w-4 h-4 text-[#0A5C40]" />
                 <span>
                   Kartu berbingkai tegas menandakan{' '}
-                  <strong>Milestone Evaluasi Semester / Kenaikan</strong>
+                  <strong>Titik Evaluasi / Munaqosyah Tahap</strong>
                 </span>
               </div>
             </div>
 
+            {/* Grid Kartu Unit Silabus */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
               {filteredUnits.map((unit) => {
+                const pInfo = formatPertemuanRange(unit);
                 const prog = activeProgress[activeClass]?.[unit.id] || {
                   status: 'Belum Mulai',
                   updatedBy: '-',
@@ -2210,8 +3428,8 @@ export default function App() {
                 };
 
                 const statusStyles = {
-                  Tuntas: 'bg-emerald-50 text-emerald-900 border-emerald-300',
-                  'Sedang Berjalan': 'bg-[#F3E9DA] text-[#0B3D2C] border-[#D4AF7A]',
+                  Tuntas: 'bg-emerald-100 text-emerald-950 border-emerald-400',
+                  'Sedang Berjalan': 'bg-amber-50 text-amber-950 border-amber-300',
                   'Belum Mulai': 'bg-slate-100 text-slate-600 border-slate-200'
                 };
 
@@ -2220,44 +3438,48 @@ export default function App() {
                     key={unit.id}
                     className={`bg-[#FFFDF9] rounded-2xl border transition-all flex flex-col justify-between p-5 shadow-sm hover:shadow-md ${
                       unit.milestone
-                        ? 'border-[#135D43] ring-2 ring-[#135D43]/15'
-                        : 'border-[#E5D5BE]'
+                        ? 'border-[#0A5C40] ring-2 ring-[#0A5C40]/15'
+                        : 'border-[#C6DFD2]'
                     }`}
                   >
                     <div>
                       <div className="flex items-start justify-between gap-2 mb-3">
                         <div className="flex flex-wrap items-center gap-1.5">
-                          <span className="px-2.5 py-0.5 rounded-md bg-[#135D43] text-[#FFFDF9] text-[11px] font-bold">
-                            Unit {unit.id} • {unit.kelas}
+                          <span className="px-2.5 py-0.5 rounded-md bg-[#0A5C40] text-[#FFFDF9] text-[11px] font-bold">
+                            {pInfo.label}
                           </span>
-                          <span className="px-2 py-0.5 rounded-md bg-[#F3E9DA] text-[#0B3D2C] text-[11px] font-semibold">
-                            {unit.fase} • {unit.semester}
+                          <span className="px-2 py-0.5 rounded-md bg-[#E6F4EC] text-[#053525] text-[11px] font-semibold">
+                            {pInfo.jumlah}
                           </span>
                         </div>
-                        <span className="px-2.5 py-0.5 rounded-md bg-[#FBF7F0] border border-[#D8C3A5] text-[#0B3D2C] text-xs font-extrabold shrink-0">
+                        <span className="px-2.5 py-0.5 rounded-md bg-[#F4FAF6] border border-[#A7CEBA] text-[#053525] text-xs font-extrabold shrink-0">
                           {unit.halaman}
                         </span>
                       </div>
 
+                      <div className="text-[11px] font-bold text-[#134E3A] mb-1.5">
+                        Juz {unit.juz} • {unit.tahap}
+                      </div>
+
                       {unit.milestone && (
-                        <div className="mb-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#0B3D2C] text-[#F3D8A8] text-[11px] font-extrabold">
+                        <div className="mb-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#053525] text-[#FDE68A] text-[11px] font-extrabold">
                           <Award className="w-3.5 h-3.5" />
-                          <span>MILESTONE EVALUASI ({unit.semester})</span>
+                          <span>EVALUASI KETUNTASAN TAHAP</span>
                         </div>
                       )}
 
-                      <h3 className="font-extrabold text-base text-[#092E21] mb-2 leading-snug">
+                      <h3 className="font-extrabold text-base text-[#062E20] mb-2 leading-snug">
                         {unit.judul}
                       </h3>
 
-                      <p className="text-xs text-[#1E4D3B] line-clamp-3 leading-relaxed mb-4">
+                      <p className="text-xs text-[#134E3A] line-clamp-3 leading-relaxed mb-4">
                         {unit.ringkasan}
                       </p>
                     </div>
 
-                    <div className="space-y-3 pt-3 border-t border-[#EFE3D0]">
+                    <div className="space-y-3 pt-3 border-t border-[#E6F4EC]">
                       <div className="flex items-center justify-between gap-2">
-                        <label className="text-[11px] font-bold text-[#2B634E]">
+                        <label className="text-[11px] font-bold text-[#134E3A]">
                           Status ({activeClass}):
                         </label>
                         <select
@@ -2273,9 +3495,9 @@ export default function App() {
                         </select>
                       </div>
 
-                      <div className="text-[11px] text-[#2B634E] bg-[#FBF7F0] px-3 py-1.5 rounded-lg flex items-center justify-between">
+                      <div className="text-[11px] text-[#134E3A] bg-[#F4FAF6] px-3 py-1.5 rounded-lg flex items-center justify-between">
                         <span className="truncate">
-                          Update: <strong className="text-[#092E21]">{prog.updatedBy}</strong>
+                          Update: <strong className="text-[#062E20]">{prog.updatedBy}</strong>
                         </span>
                         <span className="shrink-0 ml-2">{prog.updatedAt}</span>
                       </div>
@@ -2287,10 +3509,10 @@ export default function App() {
                             setSelectedUnitId(unit.id);
                             setActiveStep('rpp');
                           }}
-                          className="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-[#135D43] hover:bg-[#0B3D2C] text-[#FFFDF9] text-xs font-bold transition-all cursor-pointer"
+                          className="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-[#0A5C40] hover:bg-[#053525] text-[#FFFDF9] text-xs font-bold transition-all cursor-pointer"
                         >
                           <FileText className="w-3.5 h-3.5" />
-                          <span>Buka RPP</span>
+                          <span>Buka RPP 2 JP</span>
                         </button>
 
                         <button
@@ -2299,7 +3521,7 @@ export default function App() {
                             setSelectedUnitId(unit.id);
                             setActiveStep('modul');
                           }}
-                          className="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-[#F3E9DA] hover:bg-[#E8D8C2] text-[#0B3D2C] border border-[#D8C3A5] text-xs font-bold transition-all cursor-pointer"
+                          className="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-[#E6F4EC] hover:bg-[#D1FAE5] text-[#053525] border border-[#A7CEBA] text-xs font-bold transition-all cursor-pointer"
                         >
                           <Presentation className="w-3.5 h-3.5" />
                           <span>Buka Modul</span>
@@ -2313,46 +3535,49 @@ export default function App() {
           </div>
         )}
 
-        {/* LANGKAH 2: RPP DIGITAL & LIVE TEACHING TIMER */}
+        {/* LANGKAH 2: RPP DIGITAL DURASI 2 JP (35 MENIT × 2 = 70 MENIT) & LIVE TIMER */}
         {activeStep === 'rpp' && (
           <div className="space-y-6">
-            <div className="no-print bg-[#FFFDF9] rounded-2xl p-4 sm:p-5 shadow-sm border border-[#E5D5BE] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div className="no-print bg-[#FFFDF9] rounded-2xl p-4 sm:p-5 shadow-sm border border-[#C6DFD2] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
               <div className="flex flex-wrap items-center gap-3">
                 <button
                   type="button"
                   onClick={() => setActiveStep('silabus')}
-                  className="px-3 py-2 rounded-xl bg-[#F3E9DA] hover:bg-[#E8D8C2] text-[#0B3D2C] text-xs font-bold flex items-center gap-1 cursor-pointer"
+                  className="px-3 py-2 rounded-xl bg-[#E6F4EC] hover:bg-[#D1FAE5] text-[#053525] text-xs font-bold flex items-center gap-1 cursor-pointer"
                 >
                   <ChevronLeft className="w-4 h-4" />
                   <span>Silabus</span>
                 </button>
 
                 <div>
-                  <label className="block text-[10px] font-bold uppercase text-[#2B634E]">
-                    Pilih Unit & Halaman RPP
+                  <label className="block text-[10px] font-bold uppercase text-[#134E3A]">
+                    Pilih Unit Pertemuan Juz {activeJuz}
                   </label>
                   <select
                     value={selectedUnitId}
                     onChange={(e) => setSelectedUnitId(Number(e.target.value))}
-                    className="text-xs sm:text-sm font-extrabold text-[#0B3D2C] bg-[#FBF7F0] border border-[#D8C3A5] rounded-xl px-3 py-1.5 focus:outline-none cursor-pointer max-w-md"
+                    className="text-xs sm:text-sm font-extrabold text-[#053525] bg-[#F4FAF6] border border-[#A7CEBA] rounded-xl px-3 py-1.5 focus:outline-none cursor-pointer max-w-md"
                   >
-                    {KURIKULUM_ISHLAH_JUZ_1.map((u) => (
-                      <option key={u.id} value={u.id}>
-                        [Unit {u.id} • {u.kelas}] {u.halaman}: {u.judul}
-                      </option>
-                    ))}
+                    {activeCurriculum.map((u) => {
+                      const pInfo = formatPertemuanRange(u);
+                      return (
+                        <option key={u.id} value={u.id}>
+                          [Juz {u.juz} • {pInfo.label}] {u.halaman}: {u.judul}
+                        </option>
+                      );
+                    })}
                   </select>
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3 bg-[#062C1E] text-[#FFFDF9] px-4 py-2.5 rounded-2xl">
+              <div className="flex flex-wrap items-center gap-3 bg-[#03261A] text-[#FFFDF9] px-4 py-2.5 rounded-2xl">
                 <div className="flex items-center gap-2">
-                  <Clock className="w-4 h-4 text-[#F3D8A8]" />
+                  <Clock className="w-4 h-4 text-[#FDE68A]" />
                   <div>
-                    <div className="text-[10px] text-[#EADBC8] uppercase font-bold">
-                      Timer Mengajar (2 JP)
+                    <div className="text-[10px] text-[#D1FAE5] uppercase font-bold">
+                      Timer Mengajar (2 JP × 35m)
                     </div>
-                    <div className="text-lg font-mono font-extrabold text-[#F3D8A8] leading-none">
+                    <div className="text-lg font-mono font-extrabold text-[#FDE68A] leading-none">
                       {formatTimer(secondsLeft)}
                     </div>
                   </div>
@@ -2364,8 +3589,8 @@ export default function App() {
                     onClick={() => setIsTimerRunning(!isTimerRunning)}
                     className={`p-2 rounded-lg font-bold text-xs flex items-center gap-1 cursor-pointer ${
                       isTimerRunning
-                        ? 'bg-[#F7EFE2] text-[#0B3D2C]'
-                        : 'bg-[#186E50] text-[#FFFDF9] border border-[#E6CFA8]/40'
+                        ? 'bg-[#ECF5F0] text-[#053525]'
+                        : 'bg-[#0A5C40] text-[#FFFDF9] border border-[#A7F3D0]/40'
                     }`}
                   >
                     {isTimerRunning ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
@@ -2378,8 +3603,8 @@ export default function App() {
                       setIsTimerRunning(false);
                       setSecondsLeft(70 * 60);
                     }}
-                    className="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-[#EADBC8] cursor-pointer"
-                    title="Reset Timer 70:00"
+                    className="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-[#D1FAE5] cursor-pointer"
+                    title="Reset Timer 70:00 (2 JP × 35 Menit)"
                   >
                     <RotateCcw className="w-4 h-4" />
                   </button>
@@ -2390,7 +3615,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#F3E9DA] hover:bg-[#E8D8C2] text-[#0B3D2C] border border-[#D8C3A5] text-xs font-bold transition-all cursor-pointer"
+                  className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#E6F4EC] hover:bg-[#D1FAE5] text-[#053525] border border-[#A7CEBA] text-xs font-bold transition-all cursor-pointer"
                 >
                   <Printer className="w-4 h-4" />
                   <span>Cetak / PDF RPP</span>
@@ -2399,162 +3624,162 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setActiveStep('modul')}
-                  className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#135D43] hover:bg-[#0B3D2C] text-[#FFFDF9] text-xs font-extrabold transition-all cursor-pointer"
+                  className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#0A5C40] hover:bg-[#053525] text-[#FFFDF9] text-xs font-extrabold transition-all cursor-pointer"
                 >
-                  <span>Buka Modul PDF</span>
+                  <span>Buka Modul</span>
                   <ChevronRight className="w-4 h-4" />
                 </button>
               </div>
             </div>
 
             <div
-              className={`no-print px-4 py-2.5 rounded-xl text-xs font-bold flex items-center justify-between border border-[#D8C3A5] ${activeTimerPhase.color}`}
+              className={`no-print px-4 py-2.5 rounded-xl text-xs font-bold flex flex-wrap items-center justify-between gap-2 border border-[#A7CEBA] ${activeTimerPhase.color}`}
             >
               <span>{activeTimerPhase.label}</span>
-              <span>Alokasi Standar: 70 Menit (2 × 35 Menit)</span>
+              <span>Alokasi Harian: 70 Menit (2 JP × 35 Menit)</span>
             </div>
 
-            <div className="print-container bg-[#FFFDF9] rounded-3xl p-6 sm:p-10 shadow-sm border border-[#E5D5BE] space-y-6">
-              <div className="border-b-2 border-[#135D43] pb-4 text-center space-y-1">
-                <div className="text-xs font-extrabold uppercase tracking-widest text-[#2B634E]">
-                  Rencana Pelaksanaan Pembelajaran (RPP) Al-Qur'an
+            <div className="print-container bg-[#FFFDF9] rounded-3xl p-6 sm:p-10 shadow-sm border border-[#C6DFD2] space-y-6">
+              <div className="border-b-2 border-[#0A5C40] pb-4 text-center space-y-1">
+                <div className="text-xs font-extrabold uppercase tracking-widest text-[#134E3A]">
+                  Rencana Pelaksanaan Pembelajaran (RPP) Harian — Program Unggulan Al-Qur'an
                 </div>
-                <h2 className="text-xl sm:text-2xl font-extrabold text-[#092E21]">
-                  METODE AL-ISHLAH — JUZ 1 (UNIT {currentUnit.id} • {currentUnit.halaman.toUpperCase()})
+                <h2 className="text-xl sm:text-2xl font-extrabold text-[#062E20]">
+                  METODE AL-ISHLAH — JUZ {activeJuz} ({currentUnit.halaman.toUpperCase()})
                 </h2>
-                <p className="text-xs text-[#2B634E]">
-                  {activeInstName} . {activeInstSub} • {currentUnit.kelas} ({currentUnit.fase})
+                <p className="text-xs text-[#134E3A]">
+                  {activeInstName} • {currentUnit.tahap} ({currentPertemuanInfo.label})
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-[#FBF7F0] p-4 rounded-2xl border border-[#E5D5BE] text-xs sm:text-sm">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-[#F4FAF6] p-4 rounded-2xl border border-[#C6DFD2] text-xs sm:text-sm">
                 <div className="space-y-1.5">
-                  <div className="flex justify-between border-b border-[#E5D5BE] pb-1">
-                    <span className="text-[#2B634E]">Nama Mu'allim:</span>
-                    <span className="font-bold text-[#092E21]">
+                  <div className="flex justify-between border-b border-[#C6DFD2] pb-1">
+                    <span className="text-[#134E3A]">Nama Mu'allim:</span>
+                    <span className="font-bold text-[#062E20]">
                       {activeUser.name} ({activeUser.code})
                     </span>
                   </div>
-                  <div className="flex justify-between border-b border-[#E5D5BE] pb-1">
-                    <span className="text-[#2B634E]">Jenjang / Fase:</span>
-                    <span className="font-bold text-[#135D43]">
-                      {currentUnit.kelas} ({currentUnit.fase} • {currentUnit.semester})
+                  <div className="flex justify-between border-b border-[#C6DFD2] pb-1">
+                    <span className="text-[#134E3A]">Tahap / Pertemuan:</span>
+                    <span className="font-bold text-[#0A5C40]">
+                      {currentPertemuanInfo.label} ({currentPertemuanInfo.jumlah})
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-[#2B634E]">Kelas Mengajar / Tanggal:</span>
-                    <span className="font-semibold text-[#092E21]">
+                    <span className="text-[#134E3A]">Rombel / Halaqah:</span>
+                    <span className="font-semibold text-[#062E20]">
                       {activeClass} • {todayFormatted}
                     </span>
                   </div>
                 </div>
 
                 <div className="space-y-1.5">
-                  <div className="flex justify-between border-b border-[#E5D5BE] pb-1">
-                    <span className="text-[#2B634E]">Materi Pokok:</span>
-                    <span className="font-bold text-[#092E21]">{currentUnit.judul}</span>
+                  <div className="flex justify-between border-b border-[#C6DFD2] pb-1">
+                    <span className="text-[#134E3A]">Materi Pokok:</span>
+                    <span className="font-bold text-[#062E20]">{currentUnit.judul}</span>
                   </div>
-                  <div className="flex justify-between border-b border-[#E5D5BE] pb-1">
-                    <span className="text-[#2B634E]">Acuan Buku:</span>
-                    <span className="font-bold text-[#135D43]">
-                      Buku Ishlah Juz 1 ({currentUnit.halaman})
+                  <div className="flex justify-between border-b border-[#C6DFD2] pb-1">
+                    <span className="text-[#134E3A]">Acuan Buku:</span>
+                    <span className="font-bold text-[#0A5C40]">
+                      Buku Al-Ishlah Juz {activeJuz} ({currentUnit.halaman})
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-[#2B634E]">Alokasi Pertemuan:</span>
-                    <span className="font-semibold text-[#092E21]">
-                      2 JP × 35 Menit (70 Menit)
+                    <span className="text-[#134E3A]">Alokasi Pertemuan:</span>
+                    <span className="font-semibold text-[#062E20]">
+                      2 JP / Hari (35 Menit × 2 = 70 Menit)
                     </span>
                   </div>
                 </div>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="p-4 rounded-2xl border border-[#E5D5BE] bg-[#FBF7F0]">
-                  <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#135D43] mb-1.5">
+                <div className="p-4 rounded-2xl border border-[#C6DFD2] bg-[#F4FAF6]">
+                  <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#0A5C40] mb-1.5">
                     A. Tujuan Pembelajaran (TP)
                   </h3>
-                  <p className="text-xs sm:text-sm text-[#092E21] leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[#062E20] leading-relaxed">
                     {currentUnit.tujuan}
                   </p>
                 </div>
 
-                <div className="p-4 rounded-2xl border border-[#D8C3A5] bg-[#F3E9DA]/70">
-                  <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#0B3D2C] mb-1.5">
-                    B. Motto Penguat Kelas
+                <div className="p-4 rounded-2xl border border-[#A7CEBA] bg-[#E6F4EC]/70">
+                  <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#053525] mb-1.5">
+                    B. Motto Penguat Kefasihan Kelas
                   </h3>
-                  <p className="text-xs sm:text-sm font-bold text-[#092E21] italic leading-relaxed">
+                  <p className="text-xs sm:text-sm font-bold text-[#062E20] italic leading-relaxed">
                     "{currentUnit.motto}"
                   </p>
                 </div>
               </div>
 
               <div>
-                <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#0B3D2C] mb-3">
-                  C. Langkah-Langkah Pembelajaran Talaqqi & Klasikal (70 Menit)
+                <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#053525] mb-3">
+                  C. Langkah-Langkah Pembelajaran Harian 2 JP (35 Menit × 2 = 70 Menit)
                 </h3>
-                <div className="overflow-x-auto border border-[#E5D5BE] rounded-2xl">
+                <div className="overflow-x-auto border border-[#C6DFD2] rounded-2xl">
                   <table className="w-full text-left text-xs sm:text-sm">
-                    <thead className="bg-[#135D43] text-[#FFFDF9]">
+                    <thead className="bg-[#0A5C40] text-[#FFFDF9]">
                       <tr>
-                        <th className="py-3 px-4 font-bold w-40">Tahap & Durasi</th>
+                        <th className="py-3 px-4 font-bold w-52">Tahap & Alokasi Waktu</th>
                         <th className="py-3 px-4 font-bold">
                           Aktivitas Mu'allim & Peserta Didik
                         </th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#E5D5BE]">
+                    <tbody className="divide-y divide-[#C6DFD2]">
                       <tr>
-                        <td className="py-3.5 px-4 font-bold text-[#0B3D2C] bg-[#FBF7F0] align-top">
-                          1. Pembukaan & Muroja'ah
-                          <span className="block text-xs font-normal text-[#2B634E] mt-0.5">
-                            10 Menit
+                        <td className="py-3.5 px-4 font-bold text-[#053525] bg-[#F4FAF6] align-top">
+                          1. Pembukaan & Muroja'ah Klasikal
+                          <span className="block text-xs font-normal text-[#134E3A] mt-0.5">
+                            10 Menit (Menit 0–10)
                           </span>
                         </td>
-                        <td className="py-3.5 px-4 text-[#092E21] space-y-1">
+                        <td className="py-3.5 px-4 text-[#062E20] space-y-1">
                           <p>
-                            • Mu'allim membuka kelas dengan salam, doa pembuka majelis, dan
-                            muroja'ah halaman sebelumnya secara klasikal.
+                            • Mu'allim membuka majelis dengan salam, doa pembuka belajar Al-Qur'an,
+                            ikrar niat, dan <em>muroja'ah</em> halaman sebelumnya secara serempak.
                           </p>
                           <p>• Ringkasan Materi: {currentUnit.ringkasan}</p>
                         </td>
                       </tr>
                       <tr>
-                        <td className="py-3.5 px-4 font-bold text-[#0B3D2C] bg-[#F7EFE2]/60 align-top">
+                        <td className="py-3.5 px-4 font-bold text-[#053525] bg-[#ECF5F0]/70 align-top">
                           2. Talqin & Klasikal Tahqiq
-                          <span className="block text-xs font-normal text-[#2B634E] mt-0.5">
-                            15 Menit
+                          <span className="block text-xs font-normal text-[#134E3A] mt-0.5">
+                            15 Menit (Menit 10–25)
                           </span>
                         </td>
-                        <td className="py-3.5 px-4 text-[#092E21] space-y-1">
+                        <td className="py-3.5 px-4 text-[#062E20] space-y-1">
                           <p>
                             • Mu'allim menampilkan materi <strong>{currentUnit.halaman}</strong>{' '}
-                            dari Buku PDF Asli Al-Ishlah Juz 1 di proyektor.
+                            dari Modul Tertanam Juz {activeJuz} di proyektor.
                           </p>
                           <p>
                             • Mu'allim mencontohkan pelafalan tiap baris secara <em>tahqiq</em>{' '}
-                            dan jelas, lalu siswa menirukan secara serempak minimal 3 kali pengulangan.
+                            dengan suara lantang, lalu peserta menirukan bersama minimal 3 kali pengulangan.
                           </p>
-                          <p className="text-xs text-[#135D43] font-semibold">
-                            • Panduan Guru Mapel: {currentUnit.panduanSD}
+                          <p className="text-xs text-[#0A5C40] font-semibold">
+                            • Panduan Kefasihan Mu'allim: {currentUnit.panduanMuallim}
                           </p>
                         </td>
                       </tr>
                       <tr>
-                        <td className="py-3.5 px-4 font-bold text-[#0B3D2C] bg-[#FBF7F0] align-top">
+                        <td className="py-3.5 px-4 font-bold text-[#053525] bg-[#F4FAF6] align-top">
                           3. Talaqqi Privat (Satu per Satu)
-                          <span className="block text-xs font-normal text-[#2B634E] mt-0.5">
-                            35 Menit
+                          <span className="block text-xs font-normal text-[#134E3A] mt-0.5">
+                            30 Menit (Menit 25–55)
                           </span>
                         </td>
-                        <td className="py-3.5 px-4 text-[#092E21] space-y-1">
+                        <td className="py-3.5 px-4 text-[#062E20] space-y-1">
                           <p>
-                            • Setiap siswa maju berhadapan langsung dengan Mu'allim untuk
-                            menyetorkan bacaan <strong>{currentUnit.halaman}</strong>.
+                            • Setiap peserta maju berhadapan langsung dengan Mu'allim untuk
+                            menyetorkan bacaan <strong>{currentUnit.halaman}</strong> secara teliti.
                           </p>
                           <p>
-                            • Siswa yang menunggu giliran berlatih baca-simak berpasangan
-                            dengan teman sebangku.
+                            • Peserta yang menunggu giliran melakukan baca-simak berpasangan
+                            (<em>peer-drill</em>) agar lisan aktif berlatih sepanjang sesi.
                           </p>
                           <p>
                             • Mu'allim mencatat capaian (<em>Lancar/Naik</em> atau{' '}
@@ -2563,18 +3788,37 @@ export default function App() {
                         </td>
                       </tr>
                       <tr>
-                        <td className="py-3.5 px-4 font-bold text-[#0B3D2C] bg-[#F7EFE2]/60 align-top">
-                          4. Evaluasi & Penutup
-                          <span className="block text-xs font-normal text-[#2B634E] mt-0.5">
-                            10 Menit
+                        <td className="py-3.5 px-4 font-bold text-[#053525] bg-[#ECF5F0]/70 align-top">
+                          4. Pendalaman Makhroj & Doa
+                          <span className="block text-xs font-normal text-[#134E3A] mt-0.5">
+                            10 Menit (Menit 55–65)
                           </span>
                         </td>
-                        <td className="py-3.5 px-4 text-[#092E21] space-y-1">
+                        <td className="py-3.5 px-4 text-[#062E20] space-y-1">
                           <p>
-                            • Mu'allim mengulas makhroj atau panjang-pendek harokat yang paling
-                            sering keliru selama sesi talaqqi.
+                            • Latihan identifikasi hukum bacaan secara acak di kartu peraga/proyektor
+                            untuk memastikan pemahaman kaidah tajwid & makhraj.
                           </p>
-                          <p>• Pengisian laporan orang tua dan doa penutup majelis.</p>
+                          <p>
+                            • Pembiasaan hafalan doa harian atau ayat pilihan pada modul.
+                          </p>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td className="py-3.5 px-4 font-bold text-[#053525] bg-[#F4FAF6] align-top">
+                          5. Evaluasi & Penutup Majelis
+                          <span className="block text-xs font-normal text-[#134E3A] mt-0.5">
+                            5 Menit (Menit 65–70)
+                          </span>
+                        </td>
+                        <td className="py-3.5 px-4 text-[#062E20] space-y-1">
+                          <p>
+                            • Mu'allim mengulas makhroj atau kaidah yang paling sering keliru selama
+                            sesi talaqqi.
+                          </p>
+                          <p>
+                            • Pengiriman laporan WhatsApp kepada wali peserta dan doa penutup majelis.
+                          </p>
                         </td>
                       </tr>
                     </tbody>
@@ -2585,29 +3829,29 @@ export default function App() {
               <div className="pt-8 grid grid-cols-2 gap-8 text-center text-xs sm:text-sm">
                 <div className="space-y-16">
                   <div>
-                    <p className="text-[#2B634E]">Mengetahui,</p>
-                    <p className="font-bold text-[#092E21]">
-                      Kepala {activeInstName} / Koordinator
+                    <p className="text-[#134E3A]">Mengetahui,</p>
+                    <p className="font-bold text-[#062E20]">
+                      Kepala {activeInstName} / Koordinator Al-Qur'an
                     </p>
                   </div>
                   <div>
-                    <p className="font-bold underline text-[#092E21]">
+                    <p className="font-bold underline text-[#062E20]">
                       _____________________________
                     </p>
-                    <p className="text-xs text-[#2B634E]">NIP / NUPTK.</p>
+                    <p className="text-xs text-[#134E3A]">NIP / NUPTK / Kode Lembaga.</p>
                   </div>
                 </div>
 
                 <div className="space-y-16">
                   <div>
-                    <p className="text-[#2B634E]">{todayFormatted}</p>
-                    <p className="font-bold text-[#092E21]">
-                      Mu'allim Pengajar {activeClass}
+                    <p className="text-[#134E3A]">{todayFormatted}</p>
+                    <p className="font-bold text-[#062E20]">
+                      Mu'allim Pengampu {activeClass}
                     </p>
                   </div>
                   <div>
-                    <p className="font-bold underline text-[#092E21]">{activeUser.name}</p>
-                    <p className="text-xs text-[#2B634E]">
+                    <p className="font-bold underline text-[#062E20]">{activeUser.name}</p>
+                    <p className="text-xs text-[#134E3A]">
                       Kode Mu'allim: {activeUser.code}
                     </p>
                   </div>
@@ -2617,34 +3861,37 @@ export default function App() {
           </div>
         )}
 
-        {/* LANGKAH 3: MODUL PDF ASLI METODE AL-ISHLAH JUZ 1 */}
+        {/* LANGKAH 3: MODUL TERTANAM DI APLIKASI (PDF LOKAL & KARTU PERAGA DIGITAL) */}
         {activeStep === 'modul' && (
           <div className="space-y-5">
-            <div className="bg-[#FFFDF9] rounded-2xl p-4 shadow-sm border border-[#E5D5BE] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="bg-[#FFFDF9] rounded-2xl p-4 shadow-sm border border-[#C6DFD2] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="flex flex-wrap items-center gap-3">
                 <button
                   type="button"
                   onClick={() => setActiveStep('rpp')}
-                  className="px-3 py-2 rounded-xl bg-[#F3E9DA] hover:bg-[#E8D8C2] text-[#0B3D2C] text-xs font-bold flex items-center gap-1 cursor-pointer"
+                  className="px-3 py-2 rounded-xl bg-[#E6F4EC] hover:bg-[#D1FAE5] text-[#053525] text-xs font-bold flex items-center gap-1 cursor-pointer"
                 >
                   <ChevronLeft className="w-4 h-4" />
                   <span>Kembali ke RPP</span>
                 </button>
 
                 <div>
-                  <label className="block text-[10px] font-bold uppercase text-[#2B634E]">
-                    Unit & Acuan Halaman
+                  <label className="block text-[10px] font-bold uppercase text-[#134E3A]">
+                    Unit Pertemuan Juz {activeJuz} & Acuan Halaman
                   </label>
                   <select
                     value={selectedUnitId}
                     onChange={(e) => setSelectedUnitId(Number(e.target.value))}
-                    className="text-xs sm:text-sm font-extrabold text-[#0B3D2C] bg-[#FBF7F0] border border-[#D8C3A5] rounded-xl px-3 py-1.5 focus:outline-none cursor-pointer max-w-md"
+                    className="text-xs sm:text-sm font-extrabold text-[#053525] bg-[#F4FAF6] border border-[#A7CEBA] rounded-xl px-3 py-1.5 focus:outline-none cursor-pointer max-w-md"
                   >
-                    {KURIKULUM_ISHLAH_JUZ_1.map((u) => (
-                      <option key={u.id} value={u.id}>
-                        [Unit {u.id} • {u.kelas}] {u.halaman}: {u.judul}
-                      </option>
-                    ))}
+                    {activeCurriculum.map((u) => {
+                      const pInfo = formatPertemuanRange(u);
+                      return (
+                        <option key={u.id} value={u.id}>
+                          [Juz {u.juz} • {pInfo.label}] {u.halaman}: {u.judul}
+                        </option>
+                      );
+                    })}
                   </select>
                 </div>
               </div>
@@ -2652,132 +3899,139 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setActiveStep('kontrol')}
-                className="flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#135D43] hover:bg-[#0B3D2C] text-[#FFFDF9] text-xs font-bold transition-all cursor-pointer"
+                className="flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#0A5C40] hover:bg-[#053525] text-[#FFFDF9] text-xs font-bold transition-all cursor-pointer"
               >
                 <span>Lanjut ke Kontrol Talaqqi</span>
                 <ChevronRight className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="bg-gradient-to-r from-[#0B3D2C] to-[#135D43] text-[#FFFDF9] rounded-3xl p-5 sm:p-6 shadow-md flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-              <div className="space-y-2 max-w-2xl">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="px-3 py-1 rounded-lg bg-[#F7EFE2] text-[#0B3D2C] text-xs font-extrabold">
-                    Acuan Buku: {currentUnit.halaman}
-                  </span>
-                  <span className="px-2.5 py-1 rounded-lg bg-white/15 text-[#EADBC8] text-xs font-bold">
-                    Unit {currentUnit.id} • {currentUnit.kelas} • {currentUnit.semester}
-                  </span>
+            {/* Banner Kartu Peraga Digital Tertanam */}
+            <div className="bg-gradient-to-r from-[#053525] to-[#0A5C40] text-[#FFFDF9] rounded-3xl p-5 sm:p-6 shadow-md space-y-4">
+              <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div className="space-y-2 max-w-2xl">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="px-3 py-1 rounded-lg bg-[#ECF5F0] text-[#053525] text-xs font-extrabold">
+                      Juz {activeJuz} • Acuan Buku: {currentUnit.halaman}
+                    </span>
+                    <span className="px-2.5 py-1 rounded-lg bg-white/15 text-[#D1FAE5] text-xs font-bold">
+                      {currentPertemuanInfo.label} • {currentPertemuanInfo.jumlah}
+                    </span>
+                  </div>
+                  <h2 className="text-xl sm:text-2xl font-extrabold">{currentUnit.judul}</h2>
+                  <div className="flex items-start gap-2 text-xs sm:text-sm text-[#FDE68A] bg-black/20 p-3 rounded-xl border border-[#A7F3D0]/25">
+                    <Volume2 className="w-4 h-4 text-[#FDE68A] shrink-0 mt-0.5" />
+                    <span className="font-semibold">"{currentUnit.motto}"</span>
+                  </div>
                 </div>
-                <h2 className="text-xl sm:text-2xl font-extrabold">{currentUnit.judul}</h2>
-                <div className="flex items-start gap-2 text-xs sm:text-sm text-[#F3D8A8] bg-black/20 p-3 rounded-xl border border-[#E6CFA8]/25">
-                  <Volume2 className="w-4 h-4 text-[#F3D8A8] shrink-0 mt-0.5" />
-                  <span className="font-semibold">"{currentUnit.motto}"</span>
+
+                <div className="flex flex-col sm:flex-row lg:flex-col gap-2.5 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => setProjectorMode(true)}
+                    className="flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-[#FFFDF9] hover:bg-[#D1FAE5] text-[#053525] font-extrabold text-sm shadow-lg transition-all cursor-pointer"
+                  >
+                    <Maximize2 className="w-4 h-4" />
+                    <span>Mode Proyektor Layar Penuh</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => localPdfPickerRef.current?.click()}
+                    className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-white/15 hover:bg-white/25 text-[#FFFDF9] border border-white/25 font-bold text-xs transition-all cursor-pointer"
+                  >
+                    <FolderOpen className="w-4 h-4 text-[#FDE68A]" />
+                    <span>Pilih File PDF Lokal (.pdf)</span>
+                  </button>
+                  <input
+                    ref={localPdfPickerRef}
+                    type="file"
+                    accept="application/pdf"
+                    onChange={handleSelectLocalPdfFile}
+                    className="hidden"
+                  />
                 </div>
               </div>
 
-              <div className="flex flex-col sm:flex-row lg:flex-col gap-2.5 shrink-0">
-                <button
-                  type="button"
-                  onClick={() => setProjectorMode(true)}
-                  className="flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-[#FFFDF9] hover:bg-[#F3E9DA] text-[#0B3D2C] font-extrabold text-sm shadow-lg transition-all cursor-pointer"
+              {/* Kotak Contoh Lafadz Arab Tertanam untuk Latihan Klasikal */}
+              <div className="bg-black/25 border border-[#A7F3D0]/30 rounded-2xl p-4 space-y-1.5">
+                <div className="text-[11px] font-bold uppercase tracking-wider text-[#A7F3D0]">
+                  Peraga Contoh Bacaan & Latihan Klasikal ({currentUnit.halaman}):
+                </div>
+                <div
+                  dir="rtl"
+                  className="text-xl sm:text-2xl font-bold text-[#FFFDF9] leading-loose tracking-wide pt-1"
                 >
-                  <Maximize2 className="w-4 h-4" />
-                  <span>Mode Proyektor PDF</span>
-                </button>
+                  {currentUnit.contohBacaan}
+                </div>
               </div>
             </div>
 
-            {isAdmin && (
-              <div className="bg-[#FFFDF9] border border-[#E5D5BE] rounded-2xl p-4 sm:p-5 space-y-3">
-                <div>
-                  <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#0B3D2C]">
-                    Tautan Modul PDF Juz 1 (Khusus Pengaturan Admin)
-                  </h3>
-                  <p className="text-xs text-[#2B634E] mt-0.5">
-                    Tempel link berbagi file PDF Juz 1 dari Google Drive (pastikan akses{' '}
-                    <em>Siapa saja yang memiliki link</em>), lalu klik Simpan.
-                  </p>
-                </div>
-                <form onSubmit={handleSavePdfUrl} className="flex flex-col sm:flex-row gap-2">
-                  <input
-                    type="url"
-                    value={pdfInput}
-                    onChange={(e) => setPdfInput(e.target.value)}
-                    placeholder="/modul/modul-juz-1.pdf"
-                    className="flex-1 px-3.5 py-2 rounded-xl border border-[#D8C3A5] bg-[#FBF7F0] text-xs text-[#092E21] focus:outline-none focus:ring-2 focus:ring-[#135D43]"
-                  />
-                  <button
-                    type="submit"
-                    className="px-4 py-2 rounded-xl bg-[#135D43] hover:bg-[#0B3D2C] text-[#FFFDF9] text-xs font-bold cursor-pointer shrink-0"
-                  >
-                    Simpan & Muat PDF
-                  </button>
-                </form>
-              </div>
-            )}
-
-            <div className="bg-[#FFFDF9] rounded-3xl border border-[#E5D5BE] shadow-sm overflow-hidden">
-              <div className="bg-[#FBF7F0] border-b border-[#E5D5BE] px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            {/* Frame Buku PDF Lokal Tertanam (Folder /public) */}
+            <div className="bg-[#FFFDF9] rounded-3xl border border-[#C6DFD2] shadow-sm overflow-hidden">
+              <div className="bg-[#F4FAF6] border-b border-[#C6DFD2] px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
                 <div className="space-y-0.5">
                   <div className="flex items-center gap-2">
-                    <BookOpen className="w-4 h-4 text-[#135D43]" />
-                    <h3 className="font-extrabold text-sm sm:text-base text-[#092E21]">
-                      Buku Asli Metode Al-Ishlah — Juz 1 (Hal. 1–40)
+                    <BookOpen className="w-4 h-4 text-[#0A5C40]" />
+                    <h3 className="font-extrabold text-sm sm:text-base text-[#062E20]">
+                      Modul PDF Tertanam — Metode Al-Ishlah Juz {activeJuz} (
+                      {activeJuz === 1 ? 'Hal. 1–40' : 'Hal. 1–48'})
                     </h3>
                   </div>
-                  <p className="text-xs text-[#1E4D3B]">
-                    Gulir halaman buku di bawah ini ke{' '}
-                    <strong className="text-[#0B3D2C] bg-[#EFE3D0] px-1.5 py-0.5 rounded">
+                  <p className="text-xs text-[#134E3A]">
+                    Sumber file tertanam:{' '}
+                    <code className="bg-[#E6F4EC] text-[#053525] px-1.5 py-0.5 rounded font-bold">
+                      public/modul-al-ishlah-juz-{activeJuz}.pdf
+                    </code>{' '}
+                    • Gulir ke{' '}
+                    <strong className="text-[#053525] bg-[#D1FAE5] px-1.5 py-0.5 rounded">
                       {currentUnit.halaman}
-                    </strong>{' '}
-                    sesuai materi <strong>{currentUnit.kelas}</strong>.
+                    </strong>
                   </p>
                 </div>
 
-                {pdfUrl.startsWith('http') && !pdfUrl.includes('GANTI_DENGAN') && (
-                  <a
-                    href={pdfUrl.replace('/preview', '/view')}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#135D43] hover:bg-[#0B3D2C] text-[#FFFDF9] text-xs font-bold transition-all"
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => handleSwitchJuz(activeJuz === 1 ? 2 : 1)}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#0A5C40] hover:bg-[#053525] text-[#FFFDF9] text-xs font-bold transition-all cursor-pointer"
                   >
-                    <ExternalLink className="w-3.5 h-3.5" />
-                    <span>Buka di Tab Baru</span>
-                  </a>
-                )}
+                    <Layers className="w-3.5 h-3.5" />
+                    <span>Pindah ke Juz {activeJuz === 1 ? 2 : 1}</span>
+                  </button>
+                </div>
               </div>
 
-              <div className="w-full h-[72vh] min-h-[540px] sm:h-[760px] bg-[#F3E9DA]">
+              <div className="w-full h-[72vh] min-h-[540px] sm:h-[760px] bg-[#E6F4EC]">
                 <iframe
-                  src={pdfUrl}
+                  src={activePdfSrc}
                   className="w-full h-full border-0"
-                  allow="autoplay"
-                  title="Modul PDF Asli Metode Al-Ishlah Juz 1"
+                  title={`Modul PDF Tertanam Metode Al-Ishlah Juz ${activeJuz}`}
                 />
               </div>
             </div>
           </div>
         )}
 
-        {/* LANGKAH 4: BUKU KONTROL TALAQQI SISWA */}
+        {/* LANGKAH 4: BUKU KONTROL TALAQQI PESERTA (MENDUKUNG JUZ 1 & JUZ 2) */}
         {activeStep === 'kontrol' && (
           <div className="space-y-6">
-            <div className="bg-[#FFFDF9] rounded-2xl p-5 sm:p-6 shadow-sm border border-[#E5D5BE] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div className="bg-[#FFFDF9] rounded-2xl p-5 sm:p-6 shadow-sm border border-[#C6DFD2] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
               <div>
                 <div className="flex flex-wrap items-center gap-2 mb-1">
-                  <span className="px-2.5 py-0.5 rounded-md bg-[#135D43] text-[#FFFDF9] text-xs font-extrabold">
+                  <span className="px-2.5 py-0.5 rounded-md bg-[#0A5C40] text-[#FFFDF9] text-xs font-extrabold">
                     {activeClass}
                   </span>
-                  <span className="text-xs text-[#2B634E]">
+                  <span className="text-xs text-[#134E3A]">
                     Penyimak: <strong>{activeUser.name}</strong>
                   </span>
                 </div>
-                <h2 className="text-xl sm:text-2xl font-extrabold text-[#092E21]">
-                  Buku Kontrol Talaqqi & Laporan Orang Tua
+                <h2 className="text-xl sm:text-2xl font-extrabold text-[#062E20]">
+                  Buku Kontrol Talaqqi & Laporan Wali Peserta (Juz 1 & Juz 2)
                 </h2>
-                <p className="text-xs sm:text-sm text-[#1E4D3B] mt-0.5">
-                  Catat capaian halaman Juz 1 (1–40) dan hasil simakan setiap siswa pada rombel{' '}
+                <p className="text-xs sm:text-sm text-[#134E3A] mt-0.5">
+                  Catat jenjang buku (<strong>Juz 1 Hal. 1–40</strong> atau{' '}
+                  <strong>Juz 2 Hal. 1–48</strong>) dan hasil simakan harian pada{' '}
                   <strong>{activeClass}</strong>.
                 </p>
               </div>
@@ -2788,22 +4042,22 @@ export default function App() {
                     type="text"
                     value={newStudentName}
                     onChange={(e) => setNewStudentName(e.target.value)}
-                    placeholder={`Nama siswa baru ${activeClass}...`}
-                    className="px-3.5 py-2.5 rounded-xl border border-[#D8C3A5] bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#135D43] w-48 sm:w-60"
+                    placeholder={`Nama peserta baru ${activeClass}...`}
+                    className="px-3.5 py-2.5 rounded-xl border border-[#A7CEBA] bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#0A5C40] w-48 sm:w-60"
                   />
                   <button
                     type="submit"
-                    className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#135D43] hover:bg-[#0B3D2C] text-[#FFFDF9] text-xs sm:text-sm font-bold transition-all cursor-pointer shrink-0"
+                    className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#0A5C40] hover:bg-[#053525] text-[#FFFDF9] text-xs sm:text-sm font-bold transition-all cursor-pointer shrink-0"
                   >
                     <Plus className="w-4 h-4" />
-                    <span>Tambah Siswa</span>
+                    <span>Tambah Peserta</span>
                   </button>
                 </form>
               ) : (
-                <div className="flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-[#F3E9DA] border border-[#D8C3A5] text-[#0B3D2C] text-xs font-semibold">
-                  <Lock className="w-4 h-4 text-[#135D43] shrink-0" />
+                <div className="flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-[#E6F4EC] border border-[#A7CEBA] text-[#053525] text-xs font-semibold">
+                  <Lock className="w-4 h-4 text-[#0A5C40] shrink-0" />
                   <span>
-                    Mode Guru: Anda dapat menilai talaqqi siswa (penambahan/penghapusan siswa oleh Admin).
+                    Mode Guru: Anda dapat menilai talaqqi peserta (penambahan/penghapusan peserta oleh Admin).
                   </span>
                 </div>
               )}
@@ -2811,77 +4065,95 @@ export default function App() {
 
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="relative w-full sm:w-72">
-                <Search className="w-4 h-4 text-[#2B634E] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <Search className="w-4 h-4 text-[#134E3A] absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   value={searchStudent}
                   onChange={(e) => setSearchStudent(e.target.value)}
-                  placeholder="Cari nama siswa..."
-                  className="w-full pl-9 pr-4 py-2 rounded-xl bg-[#FFFDF9] border border-[#E5D5BE] text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#135D43]"
+                  placeholder="Cari nama peserta..."
+                  className="w-full pl-9 pr-4 py-2 rounded-xl bg-[#FFFDF9] border border-[#C6DFD2] text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#0A5C40]"
                 />
               </div>
 
-              <div className="text-xs text-[#1E4D3B]">
-                Total Santri/Siswa di <strong>{activeClass}</strong>:{' '}
-                <strong>{classStudents.length} Anak</strong>
+              <div className="text-xs text-[#134E3A]">
+                Total Peserta di <strong>{activeClass}</strong>:{' '}
+                <strong>{classStudents.length} Orang</strong>
               </div>
             </div>
 
-            <div className="bg-[#FFFDF9] rounded-3xl border border-[#E5D5BE] shadow-sm overflow-hidden">
+            <div className="bg-[#FFFDF9] rounded-3xl border border-[#C6DFD2] shadow-sm overflow-hidden">
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs sm:text-sm">
-                  <thead className="bg-[#135D43] text-[#FFFDF9]">
+                  <thead className="bg-[#0A5C40] text-[#FFFDF9]">
                     <tr>
-                      <th className="py-3.5 px-4 font-bold">Nama Siswa</th>
-                      <th className="py-3.5 px-4 font-bold w-24 text-center">
-                        Juz 1 Hal.
-                      </th>
+                      <th className="py-3.5 px-4 font-bold">Nama Peserta / Siswa</th>
+                      <th className="py-3.5 px-4 font-bold w-28 text-center">Buku Juz</th>
+                      <th className="py-3.5 px-4 font-bold w-24 text-center">Halaman</th>
                       <th className="py-3.5 px-4 font-bold w-40">Hasil Simakan</th>
                       <th className="py-3.5 px-4 font-bold">
-                        Catatan Makhroj / Harokat
+                        Catatan Tajwid / Makhroj
                       </th>
                       <th className="py-3.5 px-4 font-bold">Penyimak Terakhir</th>
                       <th className="py-3.5 px-4 font-bold text-center w-36">
-                        {isAdmin ? 'Aksi & Laporan' : 'Laporan Ortu'}
+                        {isAdmin ? 'Aksi & Laporan' : 'Laporan WA'}
                       </th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#E5D5BE]">
+                  <tbody className="divide-y divide-[#C6DFD2]">
                     {classStudents.length === 0 ? (
                       <tr>
-                        <td colSpan={6} className="py-8 text-center text-[#2B634E]">
-                          Belum ada data siswa di {activeClass}.{' '}
+                        <td colSpan={7} className="py-8 text-center text-[#134E3A]">
+                          Belum ada data peserta di {activeClass}.{' '}
                           {isAdmin
-                            ? 'Silakan tambahkan nama siswa di atas.'
-                            : 'Hubungi Admin Utama untuk menambahkan daftar siswa kelas ini.'}
+                            ? 'Silakan tambahkan nama peserta di atas.'
+                            : 'Hubungi Admin Utama untuk menambahkan daftar peserta rombel ini.'}
                         </td>
                       </tr>
                     ) : (
                       classStudents.map((student) => {
                         const isLancar = student.status === 'Lancar / Naik';
+                        const studentJuz = student.juz || 1;
+                        const maxHal = studentJuz === 1 ? 40 : 48;
                         return (
                           <tr
                             key={student.id}
-                            className="hover:bg-[#FBF7F0] transition-colors"
+                            className="hover:bg-[#F4FAF6] transition-colors"
                           >
-                            <td className="py-3.5 px-4 font-bold text-[#092E21]">
+                            <td className="py-3.5 px-4 font-bold text-[#062E20]">
                               {student.nama}
+                            </td>
+
+                            <td className="py-3.5 px-4 text-center">
+                              <select
+                                value={studentJuz}
+                                onChange={(e) =>
+                                  handleUpdateStudent(
+                                    student.id,
+                                    'juz',
+                                    Number(e.target.value)
+                                  )
+                                }
+                                className="font-extrabold text-xs text-[#053525] bg-[#E6F4EC] border border-[#A7CEBA] rounded-lg px-2 py-1.5 cursor-pointer focus:outline-none"
+                              >
+                                <option value={1}>Juz 1</option>
+                                <option value={2}>Juz 2</option>
+                              </select>
                             </td>
 
                             <td className="py-3.5 px-4 text-center">
                               <input
                                 type="number"
                                 min={1}
-                                max={40}
+                                max={maxHal}
                                 value={student.halaman}
                                 onChange={(e) =>
                                   handleUpdateStudent(
                                     student.id,
                                     'halaman',
-                                    Math.min(40, Math.max(1, Number(e.target.value)))
+                                    Math.min(maxHal, Math.max(1, Number(e.target.value)))
                                   )
                                 }
-                                className="w-16 text-center font-extrabold text-[#0B3D2C] bg-[#FBF7F0] border border-[#D8C3A5] rounded-lg py-1.5 focus:outline-none focus:ring-2 focus:ring-[#135D43]"
+                                className="w-16 text-center font-extrabold text-[#053525] bg-[#F4FAF6] border border-[#A7CEBA] rounded-lg py-1.5 focus:outline-none focus:ring-2 focus:ring-[#0A5C40]"
                               />
                             </td>
 
@@ -2893,8 +4165,8 @@ export default function App() {
                                 }
                                 className={`w-full font-bold text-xs px-2.5 py-1.5 rounded-lg border cursor-pointer focus:outline-none ${
                                   isLancar
-                                    ? 'bg-emerald-50 text-emerald-900 border-emerald-300'
-                                    : 'bg-[#F3E9DA] text-[#0B3D2C] border-[#D4AF7A]'
+                                    ? 'bg-emerald-100 text-emerald-950 border-emerald-400'
+                                    : 'bg-amber-50 text-amber-950 border-amber-300'
                                 }`}
                               >
                                 <option value="Lancar / Naik">Lancar / Naik</option>
@@ -2909,16 +4181,16 @@ export default function App() {
                                 onChange={(e) =>
                                   handleUpdateStudent(student.id, 'catatan', e.target.value)
                                 }
-                                placeholder="Catatan makhroj / harokat..."
-                                className="w-full min-w-[180px] px-3 py-1.5 rounded-lg border border-[#D8C3A5] bg-white text-xs text-[#092E21] focus:outline-none focus:ring-2 focus:ring-[#135D43]"
+                                placeholder="Catatan tajwid / makhroj..."
+                                className="w-full min-w-[180px] px-3 py-1.5 rounded-lg border border-[#A7CEBA] bg-white text-xs text-[#062E20] focus:outline-none focus:ring-2 focus:ring-[#0A5C40]"
                               />
                             </td>
 
                             <td className="py-3.5 px-4 text-xs">
-                              <div className="font-semibold text-[#092E21]">
+                              <div className="font-semibold text-[#062E20]">
                                 {student.penyimak}
                               </div>
-                              <div className="text-[11px] text-[#2B634E]">
+                              <div className="text-[11px] text-[#134E3A]">
                                 {student.tanggal}
                               </div>
                             </td>
@@ -2930,10 +4202,10 @@ export default function App() {
                                   onClick={() => handleCopyWA(student)}
                                   className={`inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                                     copiedId === student.id
-                                      ? 'bg-[#135D43] text-[#FFFDF9]'
-                                      : 'bg-[#F3E9DA] hover:bg-[#E8D8C2] text-[#0B3D2C] border border-[#D8C3A5]'
+                                      ? 'bg-[#0A5C40] text-[#FFFDF9]'
+                                      : 'bg-[#E6F4EC] hover:bg-[#D1FAE5] text-[#053525] border border-[#A7CEBA]'
                                   }`}
-                                  title="Salin Laporan WhatsApp Orang Tua"
+                                  title="Salin Laporan WhatsApp Wali Peserta"
                                 >
                                   {copiedId === student.id ? (
                                     <>
