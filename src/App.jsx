@@ -7,7 +7,6 @@ import {
   LogOut,
   CheckCircle2,
   Clock,
-  Circle,
   Play,
   Pause,
   RotateCcw,
@@ -26,10 +25,16 @@ import {
   Plus,
   Search,
   ShieldCheck,
-  Calendar,
   School,
-  AlertCircle
+  AlertCircle,
+  ExternalLink
 } from 'lucide-react';
+
+// ============================================================================
+// TAUTAN MODUL PDF ASLI METODE AL-ISHLAH JUZ 1 (GOOGLE DRIVE)
+// ============================================================================
+const PDF_JUZ_1_PREVIEW = 'https://drive.google.com/file/d/18ywzfYD5X0ZovFkA9XOSVx6jWMY0BWai/preview';
+const PDF_JUZ_1_VIEW = 'https://drive.google.com/file/d/18ywzfYD5X0ZovFkA9XOSVx6jWMY0BWai/view';
 
 // ============================================================================
 // DATABASE KURIKULUM METODE AL-ISHLAH JUZ 1 (HALAMAN 1 - 40)
@@ -48,27 +53,7 @@ const KURIKULUM_ISHLAH_JUZ_1 = [
     milestone: false,
     motto: 'KUATKAN NIAT UNTUK BISA MEMBACA AL-QUR\'AN DAN MENGAJARKAN KEPADA ORANG LAIN',
     tujuan: 'Peserta didik mampu mengenali bentuk huruf hijaiyah tunggal serta melafalkannya dengan harokat Fathah (ـَ) secara pendek, tegas, dan tidak memanjang.',
-    panduanSD: 'Gunakan gerakan tangan cepat ke bawah saat mengucapkan vokal "a" agar anak Kelas 1 tidak menyeret suara menjadi panjang. Tekankan membuka mulut dengan jelas.',
-    latihanModul: [
-      {
-        halaman: 'Hal. 1',
-        judul: 'Huruf Hijaiyah & Dasar Fathah (اَ - بَ)',
-        arab: ['اَ بَ تَ ثَ', 'بَبَبَ', 'اَبَ اَبَ', 'اَبَبَ', 'بَابَابَا'],
-        catatan: 'Bedakan bacaan pendek 1 ketukan (بَبَبَ) dengan contoh latihan dasar pada baris awal.'
-      },
-      {
-        halaman: 'Hal. 2–3',
-        judul: 'Huruf Bertitik & Tenggorokan Awal (تَ ثَ جَ حَ خَ)',
-        arab: ['تَتِتُ ثَثِثُ', 'جَجِجُ حَحِحُ خَخِخُ', 'اَبَتَثَ', 'بَجَحَخَ', 'تَثَجَحَ'],
-        catatan: 'Perhatikan perbedaan letak titik: Ba di bawah 1, Ta di atas 2, Tsa di atas 3. Ujung lidah menyentuh ujung gigi seri atas pada Tsa.'
-      },
-      {
-        halaman: 'Hal. 4',
-        judul: 'Huruf Dal & Dzal (دَ ذَ)',
-        arab: ['دَدِدُ ذَذِذُ', 'بَدَدَ حَدَثَ', 'جَدَخَ ذُبِحَ', 'أَخَذَ تَذَخَ'],
-        catatan: 'Suara harus lantang agar perbedaan Dzal (ujung lidah keluar sedikit) dan Dal terdengar jelas.'
-      }
-    ]
+    panduanSD: 'Gunakan gerakan tangan cepat ke bawah saat mengucapkan vokal "a" agar anak Kelas 1 tidak menyeret suara menjadi panjang. Tekankan membuka mulut dengan jelas.'
   },
   {
     id: 2,
@@ -83,27 +68,7 @@ const KURIKULUM_ISHLAH_JUZ_1 = [
     milestone: false,
     motto: 'PERHATIKAN PERBEDAAN TITIKNYA DAN KERASKAN SUARANYA, JANGAN TAKUT SALAH',
     tujuan: 'Peserta didik mampu melafalkan harokat Kasroh (ـِ) dengan posisi bibir tersenyum/menarik rahang bawah dan merangkai huruf ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن.',
-    panduanSD: 'Ajak siswa tersenyum lebar saat mengucapkan bunyi Kasroh ("i") agar bunyinya tidak miring menjadi "e".',
-    latihanModul: [
-      {
-        halaman: 'Hal. 5',
-        judul: 'Huruf Ro, Zay, Sin, Syin (ر ز س ش)',
-        arab: ['رَرِرُ زَزِزُ', 'خَرَجَ رُبِحَ', 'سَسِسُ شَشِشُ', 'دَرَسَ شَرَحَ'],
-        catatan: 'Bedakan desis tipis Sin (س) dengan sebaran angin Syin (ش) di tengah lidah.'
-      },
-      {
-        halaman: 'Hal. 6',
-        judul: 'Huruf Isti\'la / Tebal (ص ض ط ظ)',
-        arab: ['صَصِصُ ضَضِضُ', 'صَبَرَ ضَرَبَ', 'طَطِطُ ظَظِظُ', 'طَبَخَ بَسَطَ'],
-        catatan: 'Pangkal lidah diangkat ke langit-langit atas sehingga bunyi vokal terdengar bulat dan tebal.'
-      },
-      {
-        halaman: 'Hal. 7–8',
-        judul: 'Huruf Tenggorokan & Lisan (ع غ ف ق ك ل م ن)',
-        arab: ['عَعِعُ غَغِغُ', 'فَفِفُ قَقِقُ', 'كَكِكُ لَلِلُ', 'مَمِمُ نَنِنُ'],
-        catatan: 'Bedakan \'Ain (ع) dari tengah tenggorokan dengan Hamzah (أ). Bedakan Qof (ق) pangkal lidah dengan Kaf (ك).'
-      }
-    ]
+    panduanSD: 'Ajak siswa tersenyum lebar saat mengucapkan bunyi Kasroh ("i") agar bunyinya tidak miring menjadi "e".'
   },
   {
     id: 3,
@@ -118,21 +83,7 @@ const KURIKULUM_ISHLAH_JUZ_1 = [
     milestone: false,
     motto: 'MEMBACA ITU KETERAMPILAN, LATIHLAH TERUS DENGAN SUARA YANG LANTANG',
     tujuan: 'Peserta didik mampu melafalkan harokat Dhommah (ـُ) dengan memonyongkan kedua bibir sempurna serta membaca kata 3–4 huruf kombinasi Fathah–Kasroh–Dhommah secara lancar.',
-    panduanSD: 'Cek fisik bibir anak saat melafalkan Dhommah ("u"). Jika bibir tidak membulat maju, suara "u" akan terdengar seperti "o".',
-    latihanModul: [
-      {
-        halaman: 'Hal. 9',
-        judul: 'Huruf Wau, Ha, Hamzah, Ya (و هـ ء ي)',
-        arab: ['وَوِوُ هَهِهُ', 'أَأِئُ يَيِيُ', 'ذَهَبَ وَهَبَ', 'خَشِيَ رَضِيَ'],
-        catatan: 'Latih perpindahan cepat antara Fathah (a), Kasroh (i), dan Dhommah (u).'
-      },
-      {
-        halaman: 'Hal. 10–12',
-        judul: 'Latihan Kombinasi Seluruh Huruf Bersambung',
-        arab: ['بَجَحَخَ دَذَرَزَ', 'صُصِصَ طُطِطَ', 'قَلَمَكَ كَرَمَكَ', 'قُضِيَ هَزَمَكَ'],
-        catatan: 'Pastikan anak tidak mengeja huruf satu per satu, melainkan langsung membaca rangkaian suku kata.'
-      }
-    ]
+    panduanSD: 'Cek fisik bibir anak saat melafalkan Dhommah ("u"). Jika bibir tidak membulat maju, suara "u" akan terdengar seperti "o".'
   },
   {
     id: 4,
@@ -147,21 +98,7 @@ const KURIKULUM_ISHLAH_JUZ_1 = [
     milestone: false,
     motto: 'DENGAN SUARA KERAS MAKHROJNYA MENJADI JELAS — YAKIN BISA, PASTI BISA!',
     tujuan: 'Peserta didik mampu melafalkan huruf-huruf yang berdekatan makhroj dan sifatnya dengan metode Tahqiq (suara keras, mantap, dan tidak ragu-ragu).',
-    panduanSD: 'Buat suasana kelas ceria seperti lomba ketepatan suara. Pujian langsung saat anak berani bersuara lantang sangat efektif menghilangkan rasa malu.',
-    latihanModul: [
-      {
-        halaman: 'Hal. 13–14',
-        judul: 'Halaman Tahqiq: Uji Kemiripan Bunyi Huruf',
-        arab: ['جَجَجَ زَزَزَ', 'سَسَسَ شَشَشَ', 'حَهَاعَ عَحَاهَ', 'ذَثَظَ طَتَدَتَ'],
-        catatan: 'Perhatikan pasangan rawan tertukar: ج/ز, س/ش/ص, ح/هـ/ع, dan ذ/ث/ظ.'
-      },
-      {
-        halaman: 'Hal. 15–16',
-        judul: 'Latihan Kelancaran Rangkaian 4 Huruf',
-        arab: ['فَثَبَتَ فَخَرَجَ', 'فَغَفَرَ وَفُرِغَ', 'فَخَلَقَ فَجَمَعَ', 'فَنَجَحَ حَسُنَ'],
-        catatan: 'Target halaman 16: Membaca benar dan lancar tanpa jeda mengeja.'
-      }
-    ]
+    panduanSD: 'Buat suasana kelas ceria seperti lomba ketepatan suara. Pujian langsung saat anak berani bersuara lantang sangat efektif menghilangkan rasa malu.'
   },
   {
     id: 5,
@@ -176,21 +113,7 @@ const KURIKULUM_ISHLAH_JUZ_1 = [
     milestone: false,
     motto: 'BELAJAR AL-QUR\'AN ADALAH IBADAH, BERSEMANGATLAH DAN KERASKAN SUARANYA',
     tujuan: 'Peserta didik mampu mengenali bentuk Ta Marbuthoh (ة / ـة) dan membacanya seperti Ta berharokat saat berlanjut, serta membedakan Ha besar (ه) dan Ha pedas (ح).',
-    panduanSD: 'Tunjukkan bahwa Ta Marbuthoh (ة) adalah huruf Ta (ت) yang "diikat" menjadi bulat di akhir kata dan tetap berbunyi "ta/ti/tu" selama berharokat.',
-    latihanModul: [
-      {
-        halaman: 'Hal. 17',
-        judul: 'Ta Marbuthoh (تَ تِ تُ = ةَ ةِ ةُ)',
-        arab: ['هُمَزَةُ هُمَزَةِ هُمَزَةَ', 'حَسَنَةُ بَرَكَةُ', 'صَدَقَةُ بَقَرَةُ', 'دَرَجَةُ حَرَكَةُ'],
-        catatan: 'Latih ketelitian melihat dua titik di atas huruf bulat pada akhir kata.'
-      },
-      {
-        halaman: 'Hal. 18–20',
-        judul: 'Beda Ha (هـ) & Ha (ح) serta Pemantapan Makhroj',
-        arab: ['هَرَبَ نَهَرَ', 'قَلَمُهُ قَلَمِهِ قَلَمَهُ', 'فَثَبَتَ ضَحِكَ', 'صَدَقَ شَمِلَهُ'],
-        catatan: 'Ha (هـ) keluar dari pangkal tenggorokan (dada), sedangkan Ha (ح) bersih dari tengah tenggorokan.'
-      }
-    ]
+    panduanSD: 'Tunjukkan bahwa Ta Marbuthoh (ة) adalah huruf Ta (ت) yang "diikat" menjadi bulat di akhir kata dan tetap berbunyi "ta/ti/tu" selama berharokat.'
   },
   {
     id: 6,
@@ -205,21 +128,7 @@ const KURIKULUM_ISHLAH_JUZ_1 = [
     milestone: true,
     motto: 'TES KELULUSAN DASAR — BUKTIKAN KELANCARAN DAN KETEPATAN MAKHROJMU',
     tujuan: 'Peserta didik lulus evaluasi seluruh materi dasar huruf berharokat tunggal dan bersambung (Hal. 1–22) sebagai syarat melanjutkan materi Kelas 2.',
-    panduanSD: 'Lakukan tes secara privat satu per satu di meja guru. Berikan stiker bintang atau stempel lulus pada buku prestasi siswa yang tuntas.',
-    latihanModul: [
-      {
-        halaman: 'Hal. 21',
-        judul: 'Perhatikan Fathah, Kasroh, dan Dhommah',
-        arab: ['حَمِدَ زَبِيَ رَجِمَ', 'مَلَكَ بَيِنَ عُبِدَ', 'سَمِعَ بَصَرَ رَفَضَ', 'فُتِحَ جَرَمَ غَنِيَ'],
-        catatan: 'Fokus pada perubahan harokat di tengah dan akhir kata.'
-      },
-      {
-        halaman: 'Hal. 22',
-        judul: 'Halaman Ujian: Tes Kelulusan Dasar',
-        arab: ['حَفَظَةُ وَكَلَةِ نَظَرَةِ وَرُفِعَتِ', 'فَقَرَأَ وَكَتَبَ', 'حَسُنَ وَصَلَحَ', 'أَكَلَ وَشَرِبَ'],
-        catatan: 'Syarat lulus: Lancar tanpa mengeja, harokat 1 ketukan tepat, dan makhroj huruf mirip tidak tertukar.'
-      }
-    ]
+    panduanSD: 'Lakukan tes secara privat satu per satu di meja guru. Berikan stiker bintang atau stempel lulus pada buku prestasi siswa yang tuntas.'
   },
   {
     id: 7,
@@ -234,21 +143,7 @@ const KURIKULUM_ISHLAH_JUZ_1 = [
     milestone: false,
     motto: 'KENALI TANDA BACA TANWIN DENGAN SUARA JELAS DAN PENDEK',
     tujuan: 'Peserta didik mampu melafalkan bunyi Tanwin (ـً = an, ـٍ = in, ـٌ = un) secara jelas dan pendek pada akhir kata maupun pada Ta Marbuthoh.',
-    panduanSD: 'Ingatkan anak bahwa Fathatain (ـً) biasanya ditemani huruf Alif di belakangnya, tetapi tetap dibaca pendek 1 ketukan ("ban", bukan "baan").',
-    latihanModul: [
-      {
-        halaman: 'Hal. 23',
-        judul: 'Pengenalan Fathatain, Kasrotain, Dhommatain',
-        arab: ['بًا بٍ بٌ', 'ثَابِتٌ ثَابِتٍ ثَابِتًا', 'ةً ةٍ ةٌ', 'عَبَسًا عَطَشٍ حَرَضٌ'],
-        catatan: 'Latih suara "an - in - un" secara berirama.'
-      },
-      {
-        halaman: 'Hal. 24–25',
-        judul: 'Latihan Tanwin pada Kata & Alif Maqshurah',
-        arab: ['وَمَلَكٌ وَبَرَكًا', 'هُمَزَةٌ لُمَزَةً', 'عَدَدًا عَجَبًا', 'وَهُدًا = وَهُدًى'],
-        catatan: 'Perhatikan halaman 25 baris tengah: وَهُدًا dan وَهُدًى dibaca sama persis ("wahudan").'
-      }
-    ]
+    panduanSD: 'Ingatkan anak bahwa Fathatain (ـً) biasanya ditemani huruf Alif di belakangnya, tetapi tetap dibaca pendek 1 ketukan ("ban", bukan "baan").'
   },
   {
     id: 8,
@@ -263,15 +158,7 @@ const KURIKULUM_ISHLAH_JUZ_1 = [
     milestone: false,
     motto: 'TAHAN DENGUNG GHUNNAH 2 HAROKAT DENGAN MERDU DAN JELAS',
     tujuan: 'Peserta didik mampu mematikan huruf bersukun, menekan huruf bertasydid dengan tepat, serta mendengungkan huruf Nun dan Mim bertasydid (Ghunnah) selama 2 harokat.',
-    panduanSD: 'Gunakan ketukan 2 jari untuk menahan dengung di hidung saat bertemu نّ dan مّ.',
-    latihanModul: [
-      {
-        halaman: 'Hal. 26',
-        judul: 'Sukun (ـْ), Tasydid (ـّ), dan Ghunnah (نّ / مّ)',
-        arab: ['اَبْ اِبْ اُبْ', 'بَتَّ بِتِّ بُتُّ', 'جَدَّدَ يُجَدِّدُ', 'أَنَّ إِنَّ أُنَّ — أَمَّ إِمِّ أُمَّ'],
-        catatan: 'Bedakan tekanan tasydid biasa dengan dengung merdu 2 ketukan pada Nun/Mim tasydid.'
-      }
-    ]
+    panduanSD: 'Gunakan ketukan 2 jari untuk menahan dengung di hidung saat bertemu نّ dan مّ.'
   },
   {
     id: 9,
@@ -286,21 +173,7 @@ const KURIKULUM_ISHLAH_JUZ_1 = [
     milestone: false,
     motto: 'BACALAH DENGAN SUARA KERAS DAN JELAS, JANGAN MALU DAN JANGAN TAKUT SALAH',
     tujuan: 'Peserta didik mampu memantulkan 5 huruf Qolqolah sukun, membaca lembut bunyi Layyin, serta membedakan bacaan Al-Qomariyah dan Al-Syamsiyah.',
-    panduanSD: 'Gunakan jembatan keledai "BA-JU-DI-TO-KO" (ب ج د ط ق) untuk memudahkan anak menghafal 5 huruf pantul Qolqolah.',
-    latihanModul: [
-      {
-        halaman: 'Hal. 27',
-        judul: '5 Huruf Qolqolah & Al-Qomariyah',
-        arab: ['اَبْ اَجْ اَدْ اَطْ اَقْ', 'اَبْغَضَ اَجْمَعَ اَدْبَرَ', 'اَلْحَمْدُ اَلْخَلْقُ', 'اَلْفَلَقُ اَلْعَلَقُ'],
-        catatan: 'Huruf Lam pada Al-Qomariyah bertanda sukun dan dibaca jelas ("Al").'
-      },
-      {
-        halaman: 'Hal. 28–29',
-        judul: 'Bacaan Layyin, Al-Syamsiyah & Latihan Gabungan',
-        arab: ['خَيْرٌ غَيْبٌ لَيْلٌ', 'خَوْفٌ مَوْتٌ يَوْمٌ', 'اَلشَّمْسُ اَلصَّمَدُ', 'اِذَا الشَّمْسُ كُوِّرَتْ'],
-        catatan: 'Pada Al-Syamsiyah, huruf Lam dileburkan langsung ke huruf bertasydid setelahnya ("Asy-Syamsu").'
-      }
-    ]
+    panduanSD: 'Gunakan jembatan keledai "BA-JU-DI-TO-KO" (ب ج د ط ق) untuk memudahkan anak menghafal 5 huruf pantul Qolqolah.'
   },
   {
     id: 10,
@@ -315,27 +188,7 @@ const KURIKULUM_ISHLAH_JUZ_1 = [
     milestone: false,
     motto: 'JAGA KESTABILAN PANJANG MAD THOBI\'I TEPAT 2 HAROKAT (KETUKAN)',
     tujuan: 'Peserta didik mampu memanjangkan bacaan tepat 2 harokat pada Mad Thobi\'i (Fathah+Alif, Kasroh+Ya sukun, Dhommah+Wau sukun, dan harokat berdiri) serta membedakannya dari bunyi Layyin.',
-    panduanSD: 'Latih anak mengayunkan telunjuk 2 ketukan teratur. Pastikan bacaan Layyin (Baina / Qou) tetap dibaca pendek, bukan dipanjangkan.',
-    latihanModul: [
-      {
-        halaman: 'Hal. 30–31',
-        judul: 'Pengenalan Mad Thobi\'i & Fathah Sebelum Alif',
-        arab: ['بَا بِيْ بُوْ', 'اَبَاكَ اَبِيْكَ اَبُوْكَ', 'مُسْلِمُوْنَ مُسْلِمِيْنَ', 'فَاتِحَةٌ عَامِلَةٍ'],
-        catatan: 'Semua bacaan Mad Thobi\'i diayunkan tepat 2 harokat.'
-      },
-      {
-        halaman: 'Hal. 32–34',
-        judul: 'Kasroh + Ya Sukun, Beda Layyin vs Mad & Al-Syamsiyah',
-        arab: ['اَبِيْ اُمِّيْ اَخِيْ', 'عَيْنٌ — عِيْنٌ', 'خَيْرٌ — خَبِيْرٌ', 'وَهُوَ الرَّحْمٰنُ الرَّحِيْمُ'],
-        catatan: 'Bandingkan dengan teliti: عَيْنٌ (pendek/lunak) vs عِيْنٌ (panjang 2 ketukan).'
-      },
-      {
-        halaman: 'Hal. 35–37',
-        judul: 'Dhommah + Wau Sukun, Beda Qou vs Quu & Harokat Maddah',
-        arab: ['قُوْ قُوْ قُوْ', 'قَوْلًا — قُوْلُوْا', 'هٰذَا ذٰلِكَ حَتّٰى', 'رَبُّهُ رَافِقُهُ'],
-        catatan: 'Harokat fathah berdiri (ـٰ), kasroh berdiri (ـٖ), dan dhommah terbalik (ـٗ) dibaca panjang 2 harokat.'
-      }
-    ]
+    panduanSD: 'Latih anak mengayunkan telunjuk 2 ketukan teratur. Pastikan bacaan Layyin (Baina / Qou) tetap dibaca pendek, bukan dipanjangkan.'
   },
   {
     id: 11,
@@ -350,21 +203,7 @@ const KURIKULUM_ISHLAH_JUZ_1 = [
     milestone: false,
     motto: 'BEDAKAN TEBAL DAN TIPIS LAFDZUL JALALAH SERTA HENTAKAN HAMZAH SUKUN',
     tujuan: 'Peserta didik mampu membedakan bunyi Hamzah sukun (تَأْكُلُوْنَ) dan \'Ain sukun (يَعْلَمُوْنَ), serta membaca lafadz Allah (الله) tebal (Tafkhim) atau tipis (Tarqiq).',
-    panduanSD: 'Ajarkan rumus mudah: Jika sebelum "Allah" berbunyi "a" atau "u", baca tebal ("Allooh"). Jika berbunyi "i", baca tipis ("Allaah").',
-    latihanModul: [
-      {
-        halaman: 'Hal. 38',
-        judul: 'Hamzah Sukun (ءْ) vs \'Ain Sukun (عْ) & Niat Sholat',
-        arab: ['اَلْمُؤْمِنُ مُؤْمِنُوْنَ', 'تَأْكُلُوْنَ يَأْخُذُوْنَ', 'يَعْلَمُوْنَ يَعْمَلُوْنَ', 'مَأْمُوْمًا — اِمَامًا'],
-        catatan: 'Hamzah sukun ditutup rapat di pangkal tenggorokan; \'Ain sukun dialirkan lembut dari tengah tenggorokan.'
-      },
-      {
-        halaman: 'Hal. 39',
-        judul: 'Lafdzul Jalalah (Tebal/Tipis) & Bacaan Gerakan Sholat',
-        arab: ['اَللهُ اَكْبَرُ كَبِيْرًا', 'وَالْحَمْدُ لِلّٰهِ كَثِيْرًا', 'سُبْحَانَ رَبِّيَ الْعَظِيْمِ وَبِحَمْدِهِ', 'سُبْحَانَ رَبِّيَ الْاَعْلٰى وَبِحَمْدِهِ'],
-        catatan: 'Praktikkan langsung bacaan Iftitah, Ruku\', I\'tidal, Sujud, dan Duduk di antara dua sujud.'
-      }
-    ]
+    panduanSD: 'Ajarkan rumus mudah: Jika sebelum "Allah" berbunyi "a" atau "u", baca tebal ("Allooh"). Jika berbunyi "i", baca tipis ("Allaah").'
   },
   {
     id: 12,
@@ -379,20 +218,7 @@ const KURIKULUM_ISHLAH_JUZ_1 = [
     milestone: true,
     motto: 'HENTAKKAN DENGAN SUARA HALUS PADA SETIAP HURUF YANG BERTASYDID',
     tujuan: 'Peserta didik mampu membaca dan menghafal bacaan Tasyahud Akhir, Sholawat Ibrahimiyah, doa berlindung dari 4 fitnah, serta lulus Munaqosyah Juz 1.',
-    panduanSD: 'Bimbing anak mengulang potongan Tasyahud per baris secara klasikal setiap pembukaan kelas selama 2 pekan sebelum ujian munaqosyah.',
-    latihanModul: [
-      {
-        halaman: 'Hal. 40',
-        judul: 'Bacaan Tasyahud Akhir, Sholawat & Salam',
-        arab: [
-          'اَلتَّحِيَّاتُ الْمُبَارَكَاتُ الصَّلَوَاتُ الطَّيِّبَاتُ لِلّٰهِ',
-          'اَلسَّلَامُ عَلَيْكَ اَيُّهَا النَّبِيُّ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ',
-          'اَشْهَدُ اَنْ لَّا اِلٰهَ اِلَّا اللهُ وَاَشْهَدُ اَنَّ مُحَمَّدًا رَّسُوْلُ اللهِ',
-          'فِي الْعَالَمِيْنَ اِنَّكَ حَمِيْدٌ مَّجِيْدٌ'
-        ],
-        catatan: 'Evaluasi akhir Juz 1: Perhatikan tekanan tasydid pada التَّحِيَّاتُ, الطَّيِّبَاتُ, النَّبِيُّ, serta panjang mad.'
-      }
-    ]
+    panduanSD: 'Bimbing anak mengulang potongan Tasyahud per baris secara klasikal setiap pembukaan kelas selama 2 pekan sebelum ujian munaqosyah.'
   }
 ];
 
@@ -402,9 +228,9 @@ const KURIKULUM_ISHLAH_JUZ_1 = [
 const INITIAL_TEACHERS = [
   {
     id: 'g-1',
-    name: 'Ust. Hasan Basri, S.Pd.I',
+    name: 'Ust. Muhammad Usman',
     code: 'MLM-001',
-    email: 'hasan@ishlah.sch.id',
+    email: 'muhammad@ishlah.sch.id',
     password: '123',
     defaultClass: 'Kelas 1A',
     role: 'Guru Utama'
@@ -420,9 +246,9 @@ const INITIAL_TEACHERS = [
   },
   {
     id: 'g-3',
-    name: 'Ust. Ahmad Fauzi, M.Pd',
+    name: 'Ust. Husen, M.Pd',
     code: 'MLM-003',
-    email: 'fauzi@ishlah.sch.id',
+    email: 'husen@ishlah.sch.id',
     password: '123',
     defaultClass: 'Kelas 2A',
     role: 'Koordinator Al-Qur\'an'
@@ -450,15 +276,13 @@ const DAFTAR_KELAS = ['Kelas 1A', 'Kelas 1B', 'Kelas 2A', 'Kelas 2B'];
 // KOMPONEN UTAMA APLIKASI
 // ============================================================================
 export default function App() {
-  // Inject Google Fonts (Plus Jakarta Sans & Amiri untuk font Mushaf Arab)
   useEffect(() => {
     const link = document.createElement('link');
-    link.href = 'https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap';
+    link.href = 'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap';
     link.rel = 'stylesheet';
     document.head.appendChild(link);
   }, []);
 
-  // State Akun Guru & Autentikasi
   const [teachers, setTeachers] = useState(() => {
     try {
       const saved = localStorage.getItem('ishlah_teachers_v1');
@@ -481,26 +305,22 @@ export default function App() {
     return localStorage.getItem('ishlah_active_class_v1') || 'Kelas 1A';
   });
 
-  // State Auth Form
-  const [authTab, setAuthTab] = useState('login'); // 'login' | 'register'
+  const [authTab, setAuthTab] = useState('login');
   const [loginEmail, setLoginEmail] = useState('hasan@ishlah.sch.id');
   const [loginPassword, setLoginPassword] = useState('123');
   const [loginClass, setLoginClass] = useState('Kelas 1A');
   const [authError, setAuthError] = useState('');
 
-  // State Register Form
   const [regName, setRegName] = useState('');
   const [regCode, setRegCode] = useState('');
   const [regEmail, setRegEmail] = useState('');
   const [regPassword, setRegPassword] = useState('');
   const [regClass, setRegClass] = useState('Kelas 1A');
 
-  // State Navigasi Utama: 'silabus' | 'rpp' | 'modul' | 'kontrol'
   const [activeStep, setActiveStep] = useState('silabus');
   const [selectedUnitId, setSelectedUnitId] = useState(4);
   const [kelasFilter, setKelasFilter] = useState('Semua');
 
-  // State Progres Silabus per Kelas
   const [unitProgress, setUnitProgress] = useState(() => {
     try {
       const saved = localStorage.getItem('ishlah_unit_progress_v1');
@@ -524,7 +344,6 @@ export default function App() {
     };
   });
 
-  // State Siswa Kontrol Talaqqi
   const [students, setStudents] = useState(() => {
     try {
       const saved = localStorage.getItem('ishlah_students_v1');
@@ -537,18 +356,12 @@ export default function App() {
   const [searchStudent, setSearchStudent] = useState('');
   const [copiedId, setCopiedId] = useState(null);
 
-  // State Live Teaching Timer (70 Menit = 4200 detik)
   const [secondsLeft, setSecondsLeft] = useState(70 * 60);
   const [isTimerRunning, setIsTimerRunning] = useState(false);
 
-  // State Mode Proyektor Kelas (Fullscreen Contrast)
   const [projectorMode, setProjectorMode] = useState(false);
-  const [projectorSlideIdx, setProjectorSlideIdx] = useState(0);
-
-  // State Notifikasi Toast
   const [toastMsg, setToastMsg] = useState('');
 
-  // Simpan ke localStorage
   useEffect(() => {
     localStorage.setItem('ishlah_teachers_v1', JSON.stringify(teachers));
   }, [teachers]);
@@ -573,7 +386,6 @@ export default function App() {
     localStorage.setItem('ishlah_students_v1', JSON.stringify(students));
   }, [students]);
 
-  // Efek Timer 70 Menit
   useEffect(() => {
     if (!isTimerRunning) return;
     const interval = setInterval(() => {
@@ -587,7 +399,6 @@ export default function App() {
     setTimeout(() => setToastMsg(''), 3200);
   };
 
-  // Format Tanggal Indonesia
   const todayFormatted = useMemo(() => {
     try {
       return new Intl.DateTimeFormat('id-ID', {
@@ -613,12 +424,10 @@ export default function App() {
     }
   }, []);
 
-  // Unit Terpilih Saat Ini
   const currentUnit = useMemo(() => {
     return KURIKULUM_ISHLAH_JUZ_1.find((u) => u.id === selectedUnitId) || KURIKULUM_ISHLAH_JUZ_1[0];
   }, [selectedUnitId]);
 
-  // Handler Login Biasa
   const handleLoginSubmit = (e) => {
     e.preventDefault();
     setAuthError('');
@@ -639,7 +448,6 @@ export default function App() {
     showToast(`Ahlan wa Sahlan, ${found.name} (${loginClass})`);
   };
 
-  // Handler Quick Login Simulasi Multi-Guru
   const handleQuickLogin = (teacherId, targetClass) => {
     const found = teachers.find((t) => t.id === teacherId);
     if (found) {
@@ -650,7 +458,6 @@ export default function App() {
     }
   };
 
-  // Handler Registrasi Guru Baru
   const handleRegisterSubmit = (e) => {
     e.preventDefault();
     setAuthError('');
@@ -678,7 +485,6 @@ export default function App() {
     showToast(`Akun Mu'allim ${newTeacher.name} berhasil didaftarkan!`);
   };
 
-  // Update Status Unit Silabus
   const handleStatusChange = (unitId, newStatus) => {
     setUnitProgress((prev) => ({
       ...prev,
@@ -694,7 +500,6 @@ export default function App() {
     showToast(`Status Unit ${unitId} (${activeClass}) diubah menjadi "${newStatus}"`);
   };
 
-  // Hitung Progres Kelas Aktif
   const classStats = useMemo(() => {
     const classMap = unitProgress[activeClass] || {};
     let tuntas = 0;
@@ -708,20 +513,17 @@ export default function App() {
     return { tuntas, berjalan, total: KURIKULUM_ISHLAH_JUZ_1.length, percent };
   }, [unitProgress, activeClass]);
 
-  // Filter Silabus
   const filteredUnits = useMemo(() => {
     if (kelasFilter === 'Semua') return KURIKULUM_ISHLAH_JUZ_1;
     return KURIKULUM_ISHLAH_JUZ_1.filter((u) => u.kelas === kelasFilter);
   }, [kelasFilter]);
 
-  // Siswa pada Kelas Aktif
   const classStudents = useMemo(() => {
     return students
       .filter((s) => s.kelas === activeClass)
       .filter((s) => s.nama.toLowerCase().includes(searchStudent.toLowerCase()));
   }, [students, activeClass, searchStudent]);
 
-  // Tambah Siswa Baru
   const handleAddStudent = (e) => {
     e.preventDefault();
     if (!newStudentName.trim()) return;
@@ -741,7 +543,6 @@ export default function App() {
     showToast(`Siswa "${newStudent.nama}" ditambahkan ke ${activeClass}`);
   };
 
-  // Update Data Talaqqi Siswa
   const handleUpdateStudent = (studentId, field, value) => {
     setStudents((prev) =>
       prev.map((s) => {
@@ -756,7 +557,6 @@ export default function App() {
     );
   };
 
-  // Salin Laporan WhatsApp untuk Orang Tua
   const handleCopyWA = (student) => {
     const textWA = `*LAPORAN TALAQQI AL-QUR'AN (METODE AL-ISHLAH)*\nAssalamu'alaikum Wr. Wb. Ayah/Bunda dari ananda *${student.nama}* (${student.kelas}).\n\nBerikut catatan capaian belajar mengaji hari ini (${student.tanggal}):\n• *Capaian Buku:* Juz 1 Halaman ${student.halaman}\n• *Hasil Simakan:* ${student.status}\n• *Catatan Mu'allim:* ${student.catatan || 'Alhamdulillah lancar, pertahankan suara lantang dan jelas.'}\n• *Guru Penyimak:* ${student.penyimak}\n\nMohon pendampingan muroja'ah di rumah selama 5–10 menit agar bacaan semakin lancar. Jazakumullahu Khairan.`;
 
@@ -770,14 +570,12 @@ export default function App() {
     }
   };
 
-  // Format Timer MM:SS
   const formatTimer = (totalSec) => {
     const mins = Math.floor(totalSec / 60);
     const secs = totalSec % 60;
     return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
   };
 
-  // Tahap Aktif Timer (70 Menit)
   const activeTimerPhase = useMemo(() => {
     const elapsedMin = Math.floor((70 * 60 - secondsLeft) / 60);
     if (elapsedMin < 10) return { label: 'Tahap 1: Pembukaan & Muroja\'ah (Menit 0–10)', color: 'text-amber-700 bg-amber-100' };
@@ -795,7 +593,6 @@ export default function App() {
         className="min-h-screen bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-900 flex flex-col justify-between p-4 sm:p-6 lg:p-10"
         style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
       >
-        {/* Header Atas */}
         <div className="max-w-6xl w-full mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-white/90">
           <div className="flex items-center gap-3">
             <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400 to-amber-500 text-emerald-950 flex items-center justify-center shadow-lg shadow-amber-500/20 font-extrabold text-xl">
@@ -816,9 +613,7 @@ export default function App() {
           </div>
         </div>
 
-        {/* Konten Utama Login / Register */}
         <div className="max-w-6xl w-full mx-auto my-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          {/* Kolom Kiri: Info & Simulasi Cepat Multi-Guru */}
           <div className="lg:col-span-6 text-white space-y-6">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-400/15 border border-amber-400/30 text-amber-300 text-xs font-semibold">
               <Sparkles className="w-3.5 h-3.5" />
@@ -830,10 +625,9 @@ export default function App() {
             </h2>
 
             <p className="text-emerald-100/85 text-sm sm:text-base leading-relaxed">
-              Dirancang agar guru utama maupun guru pengganti dapat langsung melanjutkan pembelajaran di kelas mana pun dengan alur terstruktur: <strong>Silabus → RPP → Modul Proyektor → Kontrol Talaqqi Siswa</strong>.
+              Dirancang agar guru utama maupun guru pengganti dapat langsung melanjutkan pembelajaran di kelas mana pun dengan alur terstruktur: <strong>Silabus → RPP → Modul PDF Asli → Kontrol Talaqqi Siswa</strong>.
             </p>
 
-            {/* Panel Akses Cepat Simulasi Multi-Guru */}
             <div className="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold uppercase tracking-wider text-amber-300">
@@ -876,10 +670,8 @@ export default function App() {
             </div>
           </div>
 
-          {/* Kolom Kanan: Kartu Form Login & Daftar Guru */}
           <div className="lg:col-span-6">
             <div className="bg-white rounded-3xl shadow-2xl overflow-hidden border border-emerald-100">
-              {/* Tab Header */}
               <div className="grid grid-cols-2 bg-slate-100 p-1.5 m-4 rounded-2xl">
                 <button
                   type="button"
@@ -1067,7 +859,6 @@ export default function App() {
           </div>
         </div>
 
-        {/* Footer */}
         <div className="max-w-6xl w-full mx-auto text-center text-xs text-emerald-200/70">
           Metode Al-Ishlah Juz 1 • Pengentasan Buta Aksara Al-Qur'an & Pembiasaan Ibadah Sholat SD Fase A
         </div>
@@ -1076,104 +867,58 @@ export default function App() {
   }
 
   // ==========================================================================
-  // MODE PROYEKTOR KELAS LAYAR PENUH (HIGH CONTRAST UNTUK TV / PROYEKTOR)
+  // MODE PROYEKTOR KELAS LAYAR PENUH (MENAMPILKAN PDF ASLI AL-ISHLAH JUZ 1)
   // ==========================================================================
   if (projectorMode) {
-    const slides = currentUnit.latihanModul;
-    const activeSlide = slides[projectorSlideIdx] || slides[0];
-
     return (
       <div
-        className="fixed inset-0 z-50 bg-slate-950 text-white flex flex-col justify-between p-4 sm:p-8 select-none"
+        className="fixed inset-0 z-50 bg-slate-950 text-white flex flex-col"
         style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
       >
-        {/* Top Bar Proyektor */}
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-4">
-          <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-3 bg-slate-900 border-b border-slate-800">
+          <div className="flex flex-wrap items-center gap-3">
             <span className="px-3 py-1 rounded-lg bg-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm">
-              {activeClass} • {currentUnit.unit}
+              {activeClass} • {currentUnit.unit} ({currentUnit.halaman})
             </span>
             <div>
-              <h2 className="font-bold text-base sm:text-xl text-amber-300">
-                {activeSlide.judul} ({activeSlide.halaman})
+              <h2 className="font-bold text-sm sm:text-base text-white">
+                Buku Asli Al-Ishlah Juz 1 — {currentUnit.judul}
               </h2>
-              <p className="text-xs text-slate-400">
-                Mu'allim: {currentUser.name} • Baca dengan suara lantang & jelas!
+              <p className="text-[11px] text-slate-400">
+                Mu'allim: {currentUser.name} • Gulir PDF ke <strong className="text-amber-300">{currentUnit.halaman}</strong>
               </p>
             </div>
           </div>
-
-          <button
-            type="button"
-            onClick={() => setProjectorMode(false)}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs sm:text-sm transition-all cursor-pointer"
-          >
-            <Minimize2 className="w-4 h-4" />
-            <span>Keluar Mode Proyektor</span>
-          </button>
-        </div>
-
-        {/* Area Lafadz Arab Raksasa */}
-        <div className="flex-1 flex flex-col items-center justify-center my-4 overflow-y-auto">
-          <div className="w-full max-w-5xl bg-slate-900/90 border-2 border-amber-400/40 rounded-3xl p-6 sm:p-10 shadow-2xl">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6" dir="rtl">
-              {activeSlide.arab.map((lafadz, idx) => (
-                <div
-                  key={idx}
-                  className="bg-slate-950/90 border border-slate-800 hover:border-amber-400 rounded-2xl p-6 sm:p-8 flex items-center justify-center text-center transition-all"
-                >
-                  <span
-                    className="text-4xl sm:text-5xl md:text-6xl text-amber-300 leading-relaxed tracking-wide"
-                    style={{ fontFamily: "'Amiri', serif" }}
-                  >
-                    {lafadz}
-                  </span>
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-6 p-4 rounded-2xl bg-emerald-950/70 border border-emerald-700/50 text-center">
-              <p className="text-sm sm:text-lg text-emerald-200 font-medium">
-                <strong className="text-amber-300">Catatan Makhroj:</strong> {activeSlide.catatan}
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* Kontrol Navigasi Slide Proyektor */}
-        <div className="flex items-center justify-between border-t border-slate-800 pt-4">
-          <button
-            type="button"
-            disabled={projectorSlideIdx === 0}
-            onClick={() => setProjectorSlideIdx((p) => Math.max(0, p - 1))}
-            className="flex items-center gap-2 px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-40 font-bold text-sm cursor-pointer"
-          >
-            <ChevronLeft className="w-5 h-5" />
-            <span>Halaman Sebelumnya</span>
-          </button>
 
           <div className="flex items-center gap-2">
-            {slides.map((_, i) => (
-              <button
-                key={i}
-                type="button"
-                onClick={() => setProjectorSlideIdx(i)}
-                className={`w-3.5 h-3.5 rounded-full transition-all cursor-pointer ${
-                  i === projectorSlideIdx ? 'bg-amber-400 scale-125' : 'bg-slate-700'
-                }`}
-              />
-            ))}
-          </div>
+            <a
+              href={PDF_JUZ_1_VIEW}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-300 font-bold text-xs transition-all"
+            >
+              <ExternalLink className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">Buka di Google Drive</span>
+            </a>
 
-          <button
-            type="button"
-            disabled={projectorSlideIdx === slides.length - 1}
-            onClick={() => setProjectorSlideIdx((p) => Math.min(slides.length - 1, p + 1))}
-            className="flex items-center gap-2 px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 disabled:opacity-40 font-extrabold text-sm cursor-pointer"
-          >
-            <span>Halaman Berikutnya</span>
-            <ChevronRight className="w-5 h-5" />
-          </button>
+            <button
+              type="button"
+              onClick={() => setProjectorMode(false)}
+              className="flex items-center gap-2 px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs sm:text-sm transition-all cursor-pointer"
+            >
+              <Minimize2 className="w-4 h-4" />
+              <span>Keluar Layar Penuh</span>
+            </button>
+          </div>
+        </div>
+
+        <div className="flex-1 w-full bg-slate-900 p-2 sm:p-3">
+          <iframe
+            src={PDF_JUZ_1_PREVIEW}
+            className="w-full h-full rounded-xl bg-white"
+            allow="autoplay"
+            title="Proyektor Buku Asli Al-Ishlah Juz 1"
+          />
         </div>
       </div>
     );
@@ -1187,7 +932,6 @@ export default function App() {
       className="min-h-screen bg-slate-50 text-slate-800 flex flex-col"
       style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
     >
-      {/* CSS Khusus Cetak PDF RPP */}
       <style>{`
         @media print {
           .no-print { display: none !important; }
@@ -1197,7 +941,6 @@ export default function App() {
         }
       `}</style>
 
-      {/* Toast Notification */}
       {toastMsg && (
         <div className="no-print fixed bottom-5 right-5 z-50 bg-emerald-900 text-white px-4 py-3 rounded-2xl shadow-xl border border-amber-400/50 flex items-center gap-2.5 text-xs sm:text-sm font-semibold animate-bounce">
           <CheckCircle2 className="w-4 h-4 text-amber-300 shrink-0" />
@@ -1205,12 +948,8 @@ export default function App() {
         </div>
       )}
 
-      {/* ==================================================================== */}
-      {/* TOP HEADER IDENTITAS GURU & PEMILIH KELAS AKTIF                      */}
-      {/* ==================================================================== */}
       <header className="no-print bg-gradient-to-r from-emerald-900 via-emerald-800 to-teal-900 text-white shadow-lg sticky top-0 z-30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3">
-          {/* Brand */}
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-amber-400 text-emerald-950 flex items-center justify-center font-extrabold text-xl shadow">
               اِ
@@ -1225,9 +964,7 @@ export default function App() {
             </div>
           </div>
 
-          {/* Kontrol Kelas Aktif & Info Mu'allim */}
           <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
-            {/* Switcher Kelas Aktif */}
             <div className="flex items-center gap-2 bg-emerald-950/60 border border-emerald-600/50 px-3 py-1.5 rounded-xl">
               <School className="w-4 h-4 text-amber-300" />
               <span className="text-xs text-emerald-200 hidden sm:inline">Kelas Aktif:</span>
@@ -1244,7 +981,6 @@ export default function App() {
               </select>
             </div>
 
-            {/* Badge Profil Mu'allim */}
             <div className="flex items-center gap-2.5 bg-white/10 px-3 py-1.5 rounded-xl border border-white/15">
               <div className="w-7 h-7 rounded-full bg-amber-400/20 border border-amber-300 text-amber-300 flex items-center justify-center text-xs font-bold">
                 {currentUser.name.charAt(0)}
@@ -1257,7 +993,6 @@ export default function App() {
               </div>
             </div>
 
-            {/* Tombol Ganti Guru / Keluar */}
             <button
               type="button"
               onClick={() => {
@@ -1273,16 +1008,13 @@ export default function App() {
           </div>
         </div>
 
-        {/* ================================================================== */}
-        {/* STEPPER NAVIGASI ALUR BERPOLA: 1. SILABUS -> 2. RPP -> 3. MODUL -> 4. KONTROL */}
-        {/* ================================================================== */}
         <div className="bg-emerald-950/50 border-t border-emerald-700/50">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 overflow-x-auto">
             <nav className="flex items-center justify-between min-w-[600px] gap-2">
               {[
                 { id: 'silabus', step: '1', label: 'Silabus Juz 1', sub: 'Peta 12 Unit', icon: BookOpen },
                 { id: 'rpp', step: '2', label: 'RPP & Mengajar', sub: `${currentUnit.unit} (${currentUnit.halaman})`, icon: FileText },
-                { id: 'modul', step: '3', label: 'Modul & Peraga', sub: 'Lafadz & Proyektor', icon: Presentation },
+                { id: 'modul', step: '3', label: 'Modul PDF Asli', sub: `Buku Juz 1 (${currentUnit.halaman})`, icon: Presentation },
                 { id: 'kontrol', step: '4', label: 'Kontrol Talaqqi', sub: `Siswa ${activeClass}`, icon: Users }
               ].map((nav, idx, arr) => {
                 const Icon = nav.icon;
@@ -1326,16 +1058,10 @@ export default function App() {
         </div>
       </header>
 
-      {/* ==================================================================== */}
-      {/* MAIN CONTENT AREA                                                    */}
-      {/* ==================================================================== */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
-        {/* ================================================================== */}
-        {/* LANGKAH 1: SILABUS INTERAKTIF                                      */}
-        {/* ================================================================== */}
+        {/* LANGKAH 1: SILABUS INTERAKTIF */}
         {activeStep === 'silabus' && (
           <div className="space-y-6">
-            {/* Banner Progres Kelas & Filter */}
             <div className="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
               <div className="space-y-1.5">
                 <div className="flex items-center gap-2">
@@ -1352,7 +1078,6 @@ export default function App() {
                 </p>
               </div>
 
-              {/* Kartu Persentase Ketuntasan */}
               <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 min-w-[260px]">
                 <div className="flex items-center justify-between text-xs font-bold text-emerald-900 mb-1.5">
                   <span>Progres Silabus {activeClass}</span>
@@ -1371,7 +1096,6 @@ export default function App() {
               </div>
             </div>
 
-            {/* Filter Jenjang Kelas */}
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2 bg-white p-1.5 rounded-xl border border-slate-200 shadow-sm">
                 {['Semua', 'Kelas 1', 'Kelas 2'].map((filter) => (
@@ -1396,7 +1120,6 @@ export default function App() {
               </div>
             </div>
 
-            {/* Grid Kartu Unit Silabus */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
               {filteredUnits.map((unit) => {
                 const prog = unitProgress[activeClass]?.[unit.id] || {
@@ -1421,7 +1144,6 @@ export default function App() {
                     }`}
                   >
                     <div>
-                      {/* Header Unit */}
                       <div className="flex items-start justify-between gap-2 mb-3">
                         <div className="flex flex-wrap items-center gap-1.5">
                           <span className="px-2.5 py-0.5 rounded-md bg-emerald-800 text-white text-[11px] font-bold">
@@ -1436,7 +1158,6 @@ export default function App() {
                         </span>
                       </div>
 
-                      {/* Badge Milestone Khusus */}
                       {unit.milestone && (
                         <div className="mb-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-gradient-to-r from-amber-500 to-amber-400 text-emerald-950 text-[11px] font-extrabold">
                           <Award className="w-3.5 h-3.5" />
@@ -1458,7 +1179,6 @@ export default function App() {
                     </div>
 
                     <div className="space-y-3 pt-3 border-t border-slate-100">
-                      {/* Pemilih Status Unit */}
                       <div className="flex items-center justify-between gap-2">
                         <label className="text-[11px] font-bold text-slate-500">Status:</label>
                         <select
@@ -1474,7 +1194,6 @@ export default function App() {
                         </select>
                       </div>
 
-                      {/* Jejak Audit Multi-Guru */}
                       <div className="text-[11px] text-slate-500 bg-slate-50 px-3 py-1.5 rounded-lg flex items-center justify-between">
                         <span className="truncate">
                           Update: <strong className="text-slate-700">{prog.updatedBy}</strong>
@@ -1482,7 +1201,6 @@ export default function App() {
                         <span className="shrink-0 ml-2">{prog.updatedAt}</span>
                       </div>
 
-                      {/* Tombol Aksi Pola: RPP & Modul */}
                       <div className="grid grid-cols-2 gap-2 pt-1">
                         <button
                           type="button"
@@ -1500,7 +1218,6 @@ export default function App() {
                           type="button"
                           onClick={() => {
                             setSelectedUnitId(unit.id);
-                            setProjectorSlideIdx(0);
                             setActiveStep('modul');
                           }}
                           className="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 text-xs font-bold transition-all cursor-pointer"
@@ -1517,12 +1234,9 @@ export default function App() {
           </div>
         )}
 
-        {/* ================================================================== */}
-        {/* LANGKAH 2: RPP DIGITAL & LIVE TEACHING TIMER                       */}
-        {/* ================================================================== */}
+        {/* LANGKAH 2: RPP DIGITAL & LIVE TEACHING TIMER */}
         {activeStep === 'rpp' && (
           <div className="space-y-6">
-            {/* Bar Kontrol Atas RPP (Tidak ikut tercetak) */}
             <div className="no-print bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
               <div className="flex flex-wrap items-center gap-3">
                 <button
@@ -1552,7 +1266,6 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Live Teaching Timer 70 Menit */}
               <div className="flex flex-wrap items-center gap-3 bg-slate-900 text-white px-4 py-2.5 rounded-2xl">
                 <div className="flex items-center gap-2">
                   <Clock className="w-4 h-4 text-amber-400" />
@@ -1590,7 +1303,6 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Tombol Cetak PDF & Lanjut Modul */}
               <div className="flex items-center gap-2">
                 <button
                   type="button"
@@ -1603,27 +1315,21 @@ export default function App() {
 
                 <button
                   type="button"
-                  onClick={() => {
-                    setProjectorSlideIdx(0);
-                    setActiveStep('modul');
-                  }}
+                  onClick={() => setActiveStep('modul')}
                   className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-emerald-950 text-xs font-extrabold transition-all cursor-pointer"
                 >
-                  <span>Lanjut ke Modul</span>
+                  <span>Buka Modul PDF</span>
                   <ChevronRight className="w-4 h-4" />
                 </button>
               </div>
             </div>
 
-            {/* Indikator Fase Waktu Berjalan */}
             <div className={`no-print px-4 py-2.5 rounded-xl text-xs font-bold flex items-center justify-between ${activeTimerPhase.color}`}>
               <span>{activeTimerPhase.label}</span>
               <span>Alokasi Standar: 70 Menit (2 × 35 Menit)</span>
             </div>
 
-            {/* Dokumen RPP Siap Cetak */}
             <div className="print-container bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-200 space-y-6">
-              {/* Kop RPP */}
               <div className="border-b-2 border-emerald-800 pb-4 text-center space-y-1">
                 <div className="text-xs font-extrabold uppercase tracking-widest text-emerald-700">
                   Rencana Pelaksanaan Pembelajaran (RPP) Al-Qur'an
@@ -1636,7 +1342,6 @@ export default function App() {
                 </p>
               </div>
 
-              {/* Tabel Identitas Otomatis Multi-Mu'allim */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 p-4 rounded-2xl border border-slate-200 text-xs sm:text-sm">
                 <div className="space-y-1.5">
                   <div className="flex justify-between border-b border-slate-200 pb-1">
@@ -1669,7 +1374,6 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Tujuan Pembelajaran & Motto */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="p-4 rounded-2xl border border-emerald-200 bg-emerald-50/50">
                   <h3 className="text-xs font-extrabold uppercase tracking-wider text-emerald-800 mb-1.5">
@@ -1690,7 +1394,6 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Langkah-Langkah Kegiatan Pembelajaran 70 Menit */}
               <div>
                 <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-800 mb-3">
                   C. Langkah-Langkah Pembelajaran Talaqqi & Klasikal (70 Menit)
@@ -1720,7 +1423,7 @@ export default function App() {
                           <span className="block text-xs font-normal text-slate-500 mt-0.5">15 Menit</span>
                         </td>
                         <td className="py-3.5 px-4 text-slate-700 space-y-1">
-                          <p>• Mu'allim menampilkan materi <strong>{currentUnit.halaman}</strong> di papan tulis / layar proyektor.</p>
+                          <p>• Mu'allim menampilkan materi <strong>{currentUnit.halaman}</strong> dari Buku PDF Asli Al-Ishlah Juz 1 di papan tulis / layar proyektor.</p>
                           <p>• Mu'allim mencontohkan pelafalan tiap baris secara <em>tahqiq</em> (jelas dan bertenaga), lalu siswa menirukan secara serempak minimal 3 kali pengulangan tanpa rasa malu.</p>
                           <p className="text-xs text-emerald-700 font-semibold">• Tips SD: {currentUnit.panduanSD}</p>
                         </td>
@@ -1751,7 +1454,6 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Blok Tanda Tangan Administrasi Sekolah */}
               <div className="pt-8 grid grid-cols-2 gap-8 text-center text-xs sm:text-sm">
                 <div className="space-y-16">
                   <div>
@@ -1779,20 +1481,56 @@ export default function App() {
           </div>
         )}
 
-        {/* ================================================================== */}
-        {/* LANGKAH 3: MODUL AJAR & PAPAN PERAGA PROYEKTOR                     */}
-        {/* ================================================================== */}
+        {/* LANGKAH 3: MODUL PDF ASLI METODE AL-ISHLAH JUZ 1 */}
         {activeStep === 'modul' && (
-          <div className="space-y-6">
-            {/* Header Modul & Tombol Mode Proyektor */}
-            <div className="bg-gradient-to-r from-emerald-900 to-teal-800 text-white rounded-3xl p-6 shadow-md flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+          <div className="space-y-5">
+            <div className="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => setActiveStep('rpp')}
+                  className="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center gap-1 cursor-pointer"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                  <span>Kembali ke RPP</span>
+                </button>
+
+                <div>
+                  <label className="block text-[10px] font-bold uppercase text-slate-400">
+                    Unit Acuan Halaman
+                  </label>
+                  <select
+                    value={selectedUnitId}
+                    onChange={(e) => setSelectedUnitId(Number(e.target.value))}
+                    className="text-xs sm:text-sm font-extrabold text-emerald-900 bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-1.5 focus:outline-none cursor-pointer"
+                  >
+                    {KURIKULUM_ISHLAH_JUZ_1.map((u) => (
+                      <option key={u.id} value={u.id}>
+                        {u.unit} ({u.halaman}): {u.judul}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setActiveStep('kontrol')}
+                className="flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition-all cursor-pointer"
+              >
+                <span>Lanjut ke Kontrol Talaqqi</span>
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="bg-gradient-to-r from-emerald-900 to-teal-800 text-white rounded-3xl p-5 sm:p-6 shadow-md flex flex-col lg:flex-row lg:items-center justify-between gap-5">
               <div className="space-y-2 max-w-2xl">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="px-3 py-1 rounded-lg bg-amber-400 text-emerald-950 text-xs font-extrabold">
-                    {currentUnit.unit} • {currentUnit.halaman}
+                    Acuan Buku: {currentUnit.halaman}
                   </span>
-                  <span className="text-xs text-emerald-200 font-semibold">
-                    {currentUnit.kelas} ({currentUnit.semester})
+                  <span className="px-2.5 py-1 rounded-lg bg-white/15 text-emerald-100 text-xs font-bold">
+                    {currentUnit.unit} • {currentUnit.kelas} ({currentUnit.semester})
                   </span>
                 </div>
                 <h2 className="text-xl sm:text-2xl font-extrabold">{currentUnit.judul}</h2>
@@ -1806,24 +1544,24 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setProjectorMode(true)}
-                  className="flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-extrabold text-sm shadow-lg shadow-amber-500/20 transition-all cursor-pointer"
+                  className="flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-extrabold text-sm shadow-lg shadow-amber-500/20 transition-all cursor-pointer"
                 >
                   <Maximize2 className="w-4 h-4" />
-                  <span>Mode Proyektor Kelas</span>
+                  <span>Mode Proyektor PDF</span>
                 </button>
 
-                <button
-                  type="button"
-                  onClick={() => setActiveStep('kontrol')}
-                  className="flex items-center justify-center gap-2 px-5 py-2.5 rounded-2xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs transition-all cursor-pointer"
+                <a
+                  href={PDF_JUZ_1_VIEW}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-2 px-5 py-2.5 rounded-2xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs transition-all"
                 >
-                  <span>Lanjut ke Kontrol Talaqqi</span>
-                  <ChevronRight className="w-4 h-4" />
-                </button>
+                  <ExternalLink className="w-4 h-4" />
+                  <span>Buka Layar Penuh (Google Drive)</span>
+                </a>
               </div>
             </div>
 
-            {/* Panduan Pedagogis Khusus Anak SD */}
             <div className="bg-amber-50 border border-amber-200 rounded-2xl p-4 sm:p-5 flex items-start gap-3.5">
               <div className="w-9 h-9 rounded-xl bg-amber-400/30 text-amber-800 flex items-center justify-center shrink-0 font-bold">
                 💡
@@ -1838,71 +1576,46 @@ export default function App() {
               </div>
             </div>
 
-            {/* Kartu Latihan Per Halaman Buku Ishlah */}
-            <div className="space-y-5">
-              {currentUnit.latihanModul.map((blok, idx) => (
-                <div
-                  key={idx}
-                  className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden"
-                >
-                  <div className="bg-slate-50 border-b border-slate-200 px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex items-center gap-2.5">
-                      <span className="px-2.5 py-1 rounded-lg bg-emerald-700 text-white text-xs font-extrabold">
-                        {blok.halaman}
-                      </span>
-                      <h3 className="font-extrabold text-sm sm:text-base text-slate-900">
-                        {blok.judul}
-                      </h3>
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setProjectorSlideIdx(idx);
-                        setProjectorMode(true);
-                      }}
-                      className="text-xs font-bold text-emerald-700 hover:text-emerald-900 flex items-center gap-1 cursor-pointer"
-                    >
-                      <Maximize2 className="w-3.5 h-3.5" />
-                      <span>Tampilkan Layar Besar</span>
-                    </button>
+            <div className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+              <div className="bg-slate-50 border-b border-slate-200 px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
+                <div className="space-y-0.5">
+                  <div className="flex items-center gap-2">
+                    <BookOpen className="w-4 h-4 text-emerald-700" />
+                    <h3 className="font-extrabold text-sm sm:text-base text-slate-900">
+                      Buku Asli Metode Al-Ishlah — Juz 1 (Utuh)
+                    </h3>
                   </div>
-
-                  <div className="p-5 sm:p-6 space-y-4">
-                    {/* Grid Lafadz Arab */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" dir="rtl">
-                      {blok.arab.map((kata, kIdx) => (
-                        <div
-                          key={kIdx}
-                          className="p-5 rounded-2xl bg-emerald-50/40 border border-emerald-200/80 flex items-center justify-center text-center hover:border-emerald-500 transition-all"
-                        >
-                          <span
-                            className="text-3xl sm:text-4xl text-slate-900 leading-loose"
-                            style={{ fontFamily: "'Amiri', serif" }}
-                          >
-                            {kata}
-                          </span>
-                        </div>
-                      ))}
-                    </div>
-
-                    {/* Catatan Makhroj Mu'allim */}
-                    <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700">
-                      <strong className="text-emerald-800">Catatan Makhroj & Ketukan:</strong> {blok.catatan}
-                    </div>
-                  </div>
+                  <p className="text-xs text-slate-600">
+                    Gulir halaman buku di bawah ini ke <strong className="text-emerald-800 bg-emerald-100 px-1.5 py-0.5 rounded">{currentUnit.halaman}</strong> sesuai materi <strong>{currentUnit.unit}</strong>.
+                  </p>
                 </div>
-              ))}
+
+                <a
+                  href={PDF_JUZ_1_VIEW}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition-all"
+                >
+                  <ExternalLink className="w-3.5 h-3.5" />
+                  <span>Buka di Tab Baru</span>
+                </a>
+              </div>
+
+              <div className="w-full h-[72vh] min-h-[540px] sm:h-[760px] bg-slate-100">
+                <iframe
+                  src={PDF_JUZ_1_PREVIEW}
+                  className="w-full h-full border-0"
+                  allow="autoplay"
+                  title="Modul PDF Asli Metode Al-Ishlah Juz 1"
+                />
+              </div>
             </div>
           </div>
         )}
 
-        {/* ================================================================== */}
-        {/* LANGKAH 4: BUKU KONTROL TALAQQI SISWA                              */}
-        {/* ================================================================== */}
+        {/* LANGKAH 4: BUKU KONTROL TALAQQI SISWA */}
         {activeStep === 'kontrol' && (
           <div className="space-y-6">
-            {/* Header Kontrol Talaqqi */}
             <div className="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
               <div>
                 <div className="flex items-center gap-2 mb-1">
@@ -1921,7 +1634,6 @@ export default function App() {
                 </p>
               </div>
 
-              {/* Form Tambah Siswa */}
               <form onSubmit={handleAddStudent} className="flex items-center gap-2">
                 <input
                   type="text"
@@ -1940,7 +1652,6 @@ export default function App() {
               </form>
             </div>
 
-            {/* Pencarian Siswa */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="relative w-full sm:w-72">
                 <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -1958,7 +1669,6 @@ export default function App() {
               </div>
             </div>
 
-            {/* Tabel Rekap Talaqqi */}
             <div className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs sm:text-sm">
@@ -1988,7 +1698,6 @@ export default function App() {
                               {student.nama}
                             </td>
 
-                            {/* Input Halaman 1 - 40 */}
                             <td className="py-3.5 px-4 text-center">
                               <input
                                 type="number"
@@ -2006,7 +1715,6 @@ export default function App() {
                               />
                             </td>
 
-                            {/* Select Status */}
                             <td className="py-3.5 px-4">
                               <select
                                 value={student.status}
@@ -2022,7 +1730,6 @@ export default function App() {
                               </select>
                             </td>
 
-                            {/* Input Catatan Huruf */}
                             <td className="py-3.5 px-4">
                               <input
                                 type="text"
@@ -2033,13 +1740,11 @@ export default function App() {
                               />
                             </td>
 
-                            {/* Info Mu'allim Penyimak */}
                             <td className="py-3.5 px-4 text-xs">
                               <div className="font-semibold text-slate-800">{student.penyimak}</div>
                               <div className="text-[11px] text-slate-400">{student.tanggal}</div>
                             </td>
 
-                            {/* Tombol Salin WA */}
                             <td className="py-3.5 px-4 text-center">
                               <button
                                 type="button"
