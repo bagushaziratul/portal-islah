@@ -41,7 +41,9 @@ import {
   Eye,
   Calendar,
   FolderOpen,
-  Layers
+  Layers,
+  Target,
+  Zap
 } from 'lucide-react';
 
 // ============================================================================
@@ -54,7 +56,7 @@ const EMBEDDED_PDF_PATHS = {
 
 // ============================================================================
 // DATABASE KURIKULUM METODE AL-ISHLAH JUZ 1 (HALAMAN 1–40 • 20 UNIT)
-// Standar Program Unggulan: 180 Pertemuan Juz 1 (2 JP × 35 Menit = 70 Menit/Hari)
+// Standar Program Unggulan Level 3 (Lancar & Fasih): 80 Pertemuan Juz 1
 // ============================================================================
 const KURIKULUM_ISHLAH_JUZ_1 = [
   // -------------------- TAHAP 1: HURUF HIJAIYAH BERHARAKAT (HAL. 1–12) --------------------
@@ -63,71 +65,67 @@ const KURIKULUM_ISHLAH_JUZ_1 = [
     juz: 1,
     tahap: 'Tahap 1 • Huruf Hijaiyah Berharakat',
     pertemuanMulai: 1,
-    pertemuanSelesai: 9,
-    jumlahPertemuan: 9,
+    pertemuanSelesai: 4,
     halaman: 'Hal. 1–2',
     judul: 'Huruf Hijaiyah Fathah Dasar (اَ – ذَ)',
     milestone: false,
     motto: 'BUKA MULUT DENGAN JELAS DAN SUARA LANTANG SAAT MELAFALKAN HARAKAT FATHAH',
     tujuan:
-      'Peserta didik mampu mengenali bentuk serta melafalkan huruf اَ sampai ذَ berharakat Fathah secara tepat dan tidak memanjangkan bunyi pendek.',
+      'Peserta didik mencapai Level 3 (Lancar & Fasih) dalam mengenali bentuk serta melafalkan huruf اَ sampai ذَ berharakat Fathah secara pendek (1 ketukan) dan tepat makhrajnya.',
     ringkasan:
-      'Pengenalan huruf dasar اَ بَ تَ ثَ جَ حَ خَ دَ ذَ berharakat Fathah dengan penekanan pada perbedaan jumlah dan letak titik (ب - ت - ث dan ج - ح - خ) serta bacaan pendek 1 ketukan.',
+      'Pengenalan huruf dasar اَ بَ تَ ثَ جَ حَ خَ دَ ذَ berharakat Fathah dengan penekanan pada ketelitian letak titik (ب - ت - ث dan ج - ح - خ) serta hentakan suara pendek.',
     contohBacaan: 'اَ بَ تَ ثَ • جَ حَ خَ • دَ ذَ • بَ تَ ثَ جَ • دَ ذَ حَ خَ',
     panduanMuallim:
-      'Gunakan ketukan 1 jari tegas agar peserta tidak menyeret suara menjadi panjang dan terbiasa membedakan titik satu, dua, dan tiga.'
+      'Gunakan ketukan 1 jari tegas agar peserta tidak menyeret suara menjadi panjang dan terbiasa membedakan ujung lidah pada ثَ dan ذَ.'
   },
   {
     id: 102,
     juz: 1,
     tahap: 'Tahap 1 • Huruf Hijaiyah Berharakat',
-    pertemuanMulai: 10,
-    pertemuanSelesai: 18,
-    jumlahPertemuan: 9,
+    pertemuanMulai: 5,
+    pertemuanSelesai: 8,
     halaman: 'Hal. 3–4',
     judul: 'Lanjutan Huruf Hijaiyah Fathah (رَ – غَ)',
     milestone: false,
     motto: 'BEDAKAN HURUF TIPIS DAN TEBAL SERTA JAGA KETELITIAN TITIK HURUF',
     tujuan:
-      'Peserta didik mampu melafalkan huruf رَ sampai غَ berharakat Fathah serta membedakan pasangan huruf mirip bentuk (ر-ز، س-ش، ص-ض، ط-ظ، ع-غ).',
+      'Peserta didik mampu melafalkan huruf رَ sampai غَ berharakat Fathah secara fasih serta membedakan pasangan huruf mirip bentuk (ر-ز، س-ش، ص-ض، ط-ظ، ع-غ).',
     ringkasan:
-      'Latihan pelafalan rangkaian huruf رَ زَ سَ شَ صَ ضَ طَ ظَ عَ غَ dengan suara lantang dan fokus pada ketebalan huruf Ithbaq (ص ض ط ظ).',
+      'Latihan pelafalan rangkaian huruf رَ زَ سَ شَ صَ ضَ طَ ظَ عَ غَ dengan suara lantang dan fokus pada ketebalan pangkal lidah pada huruf Ithbaq (ص ض ط ظ).',
     contohBacaan: 'رَ زَ سَ شَ • صَ ضَ طَ ظَ • عَ غَ • سَ صَ شَ ضَ • طَ ظَ عَ غَ',
     panduanMuallim:
-      'Latih pengucapan huruf غَ dan عَ dari tenggorokan secara bersih agar tidak tertukar dengan bunyi "ng" atau "a" biasa.'
+      'Latih pengucapan huruf غَ dan عَ dari tenggorokan secara bersih agar tidak tertukar dengan bunyi "ng" atau vokal "a" biasa.'
   },
   {
     id: 103,
     juz: 1,
     tahap: 'Tahap 1 • Huruf Hijaiyah Berharakat',
-    pertemuanMulai: 19,
-    pertemuanSelesai: 27,
-    jumlahPertemuan: 9,
+    pertemuanMulai: 9,
+    pertemuanSelesai: 12,
     halaman: 'Hal. 5–6',
     judul: 'Penyempurnaan Huruf Fathah (فَ – يَ) & Evaluasi Huruf Terpisah',
     milestone: true,
     motto: 'KUASAI SELURUH 29 HURUF HIJAIYAH FATHAH DENGAN CEPAT, TEPAT, DAN LANTANG',
     tujuan:
-      'Peserta didik mampu melafalkan huruf فَ sampai يَ serta membaca acak seluruh 29 huruf Hijaiyah berharakat Fathah secara lancar.',
+      'Peserta didik mampu melafalkan huruf فَ sampai يَ serta lulus tes acak 29 huruf Hijaiyah Fathah pada kriteria Level 3 (Lancar & Fasih).',
     ringkasan:
       'Penuntasan huruf فَ قَ كَ لَ مَ نَ وَ هـَ ءَ يَ diikuti latihan acak 29 huruf Hijaiyah Fathah sebagai evaluasi penguasaan huruf tunggal.',
     contohBacaan: 'فَ قَ كَ لَ • مَ نَ وَ هـَ • ءَ يَ • قَ كَ فَ وَ • هـَ ءَ يَ',
     panduanMuallim:
-      'Uji peserta secara acak dari bawah ke atas dan kanan ke kiri untuk memastikan peserta benar-benar hafal bentuk huruf, bukan urutan hafalan.'
+      'Uji peserta secara acak dari bawah ke atas dan kanan ke kiri untuk memastikan peserta benar-benar hafal bentuk huruf, bukan sekadar menghafal urutan baris.'
   },
   {
     id: 104,
     juz: 1,
     tahap: 'Tahap 1 • Huruf Hijaiyah Berharakat',
-    pertemuanMulai: 28,
-    pertemuanSelesai: 36,
-    jumlahPertemuan: 9,
+    pertemuanMulai: 13,
+    pertemuanSelesai: 16,
     halaman: 'Hal. 7–8',
     judul: 'Harakat Kasrah (اِ – يِ) & Kombinasi Fathah–Kasrah',
     milestone: false,
     motto: 'TURUNKAN RAHANG BAWAH DENGAN JELAS SAAT MELAFALKAN HARAKAT KASRAH (I)',
     tujuan:
-      'Peserta didik mampu melafalkan seluruh huruf berharakat Kasrah (بِ تِ ثِ) dan mengombinasikannya dengan harakat Fathah secara lancar.',
+      'Peserta didik mampu melafalkan seluruh huruf berharakat Kasrah (بِ تِ ثِ) dengan vokal "i" jernih dan mengombinasikannya dengan harakat Fathah secara fasih.',
     ringkasan:
       'Pengenalan tanda vokal bawah Kasrah (ـِ) yang berbunyi "i" jernih (tidak miring ke "e"), dilanjutkan latihan rangkaian kata 2–3 huruf Fathah dan Kasrah.',
     contohBacaan: 'اِ بِ تِ ثِ • جِ حِ خِ • عَلِمَ • سَمِعَ • شَهِدَ • حَمِدَ',
@@ -138,15 +136,14 @@ const KURIKULUM_ISHLAH_JUZ_1 = [
     id: 105,
     juz: 1,
     tahap: 'Tahap 1 • Huruf Hijaiyah Berharakat',
-    pertemuanMulai: 37,
-    pertemuanSelesai: 45,
-    jumlahPertemuan: 9,
+    pertemuanMulai: 17,
+    pertemuanSelesai: 20,
     halaman: 'Hal. 9–10',
     judul: 'Harakat Dhommah (اُ – يُ) & Kombinasi Tiga Harakat Dasar',
     milestone: false,
     motto: 'MONYONGKAN KEDUA BIBIR SEMPURNA SAAT MELAFALKAN HARAKAT DHOMMAH (U)',
     tujuan:
-      'Peserta didik mampu melafalkan huruf berharakat Dhommah (بُ تُ ثُ) dengan bunyi "u" jernih serta membaca rangkaian Fathah–Kasrah–Dhommah.',
+      'Peserta didik mampu melafalkan huruf berharakat Dhommah (بُ تُ ثُ) dengan bunyi "u" jernih serta membaca rangkaian Fathah–Kasrah–Dhommah secara lancar dan fasih.',
     ringkasan:
       'Pengenalan tanda Dhommah (ـُ) berbunyi "u" (tidak miring ke "o"), disertai latihan kata 3 huruf berharakat lengkap Fathah, Kasrah, dan Dhommah.',
     contohBacaan: 'اُ بُ تُ ثُ • كُتِبَ • خُلِقَ • رُزِقَ • حُسِنَ • جُمِعَ',
@@ -157,20 +154,19 @@ const KURIKULUM_ISHLAH_JUZ_1 = [
     id: 106,
     juz: 1,
     tahap: 'Tahap 1 • Huruf Hijaiyah Berharakat',
-    pertemuanMulai: 46,
-    pertemuanSelesai: 54,
-    jumlahPertemuan: 9,
+    pertemuanMulai: 21,
+    pertemuanSelesai: 24,
     halaman: 'Hal. 11–12',
     judul: 'Huruf Sambung (Awal, Tengah, Akhir) & Evaluasi Tahap 1',
     milestone: true,
     motto: 'KENALI PERUBAHAN BENTUK HURUF SAAT DISAMBUNG DI AWAL, TENGAH, DAN AKHIR',
     tujuan:
-      'Peserta didik mampu membaca kata-kata bersambung 3–4 huruf berharakat dasar serta lulus Evaluasi Ketuntasan Tahap 1 Juz 1.',
+      'Peserta didik mampu membaca kata-kata bersambung 3–4 huruf berharakat dasar tanpa mengeja serta lulus Evaluasi Ketuntasan Level 3 Tahap 1 Juz 1.',
     ringkasan:
-      'Latihan membaca perubahan bentuk huruf sambung serta 6 huruf yang tidak bisa disambung ke kiri (ا د ذ ر ز و), ditutup uji kelancaran Tahap 1.',
+      'Latihan membaca perubahan bentuk huruf sambung serta 6 huruf yang tidak bisa disambung ke kiri (ا د ذ ر ز و), ditutup uji kelancaran dan kefasihan Tahap 1.',
     contohBacaan: 'كَتَبَ • جَعَلَ • نَصَرَ • فَتَحَ • يَعْلَمُ • يَكْتُبُ',
     panduanMuallim:
-      'Lakukan simakan individual Hal. 11–12 untuk memastikan peserta tidak mengeja per huruf, melainkan langsung membaca sambung.'
+      'Lakukan simakan individual Hal. 11–12; peserta hanya dinyatakan naik apabila tidak mengeja dan makhraj seluruh hurufnya bersih.'
   },
 
   // -------------------- TAHAP 2: HALAMAN TAHQIQ MAKHRAJ & HURUF KHUSUS (HAL. 13–22) --------------------
@@ -178,15 +174,14 @@ const KURIKULUM_ISHLAH_JUZ_1 = [
     id: 107,
     juz: 1,
     tahap: 'Tahap 2 • Halaman Tahqiq Makhraj',
-    pertemuanMulai: 55,
-    pertemuanSelesai: 63,
-    jumlahPertemuan: 9,
+    pertemuanMulai: 25,
+    pertemuanSelesai: 28,
     halaman: 'Hal. 13–14',
     judul: 'Halaman Tahqiq 1 — Pembedaan Makhraj (ز-ج، س-ش، ث-ذ-ظ)',
     milestone: false,
     motto: 'LATIH KETELITIAN UJUNG LIDAH AGAR SETIAP HURUF KELUAR DARI MAKHRAJ ASLINYA',
     tujuan:
-      'Peserta didik mampu membedakan secara tegas bunyi huruf yang berdekatan makhrajnya: ز dengan ج, س dengan ش, serta ث، ذ، ظ.',
+      'Peserta didik mampu membedakan secara tegas dan fasih bunyi huruf berdekatan makhraj: ز dengan ج, س dengan ش, serta ث، ذ، ظ.',
     ringkasan:
       'Latihan khusus Halaman Tahqiq untuk meluruskan kekeliruan umum pelafalan huruf ujung lidah dan desis dalam rangkaian kata berharakat.',
     contohBacaan: 'زَرَعَ - جَعَلَ • سَأَلَ - شَكَرَ • ثَبَتَ - ذَكَرَ - ظَهَرَ',
@@ -197,15 +192,14 @@ const KURIKULUM_ISHLAH_JUZ_1 = [
     id: 108,
     juz: 1,
     tahap: 'Tahap 2 • Halaman Tahqiq Makhraj',
-    pertemuanMulai: 64,
-    pertemuanSelesai: 72,
-    jumlahPertemuan: 9,
+    pertemuanMulai: 29,
+    pertemuanSelesai: 32,
     halaman: 'Hal. 15–16',
     judul: 'Halaman Tahqiq 2 — Huruf Tenggorokan & Pangkal Lidah (ع-أ، خ-غ-ق، ح-ه)',
     milestone: false,
     motto: 'JERNIHKAN SUARA TENGGOROKAN PADA HURUF AIN, HA, KHA, GHAIN, DAN QAF',
     tujuan:
-      'Peserta didik mampu membedakan pelafalan ع dengan أ, ح dengan هـ, serta خ، غ، dan ق secara jernih dan tidak tertukar.',
+      'Peserta didik mampu membedakan pelafalan ع dengan أ, ح dengan هـ, serta خ، غ، dan ق secara jernih, fasih, dan tidak tertukar.',
     ringkasan:
       'Latihan pasangan kata berdekatan makhraj tenggorokan (Halq) dan pangkal lidah (Qaf–Kaf) agar tidak mengubah makna ayat Al-Qur\'an.',
     contohBacaan: 'أَلَمَ - عَلِمَ • حَمِدَ - هَدَى • خَلَقَ - غَفَرَ - قَدَرَ',
@@ -216,15 +210,14 @@ const KURIKULUM_ISHLAH_JUZ_1 = [
     id: 109,
     juz: 1,
     tahap: 'Tahap 2 • Halaman Tahqiq Makhraj',
-    pertemuanMulai: 73,
-    pertemuanSelesai: 81,
-    jumlahPertemuan: 9,
+    pertemuanMulai: 33,
+    pertemuanSelesai: 36,
     halaman: 'Hal. 17–18',
     judul: 'Halaman Tahqiq 3 — Huruf Tebal Ithbaq (ص-ض-ط-ظ) vs. Tipis',
     milestone: false,
     motto: 'TEBALKAN PANGKAL LIDAH SAAT MELAFALKAN SHAD, DHAD, THA, DAN ZHA',
     tujuan:
-      'Peserta didik mampu membedakan pelafalan huruf tebal (ص ض ط ظ) dengan pasangannya yang tipis (س د ت ذ).',
+      'Peserta didik mampu membedakan pelafalan huruf tebal (ص ض ط ظ) dengan pasangannya yang tipis (س د ت ذ) secara konsisten.',
     ringkasan:
       'Perbandingan langsung kata-kata yang mengandung huruf Isti\'la/Ithbaq melawan huruf Istifal dalam rangkaian bacaan berharakat.',
     contohBacaan: 'سَبَرَ - صَبَرَ • دَرَبَ - ضَرَبَ • تَلَبَ - طَلَبَ • ذَلَمَ - ظَلَمَ',
@@ -235,15 +228,14 @@ const KURIKULUM_ISHLAH_JUZ_1 = [
     id: 110,
     juz: 1,
     tahap: 'Tahap 2 • Halaman Tahqiq Makhraj',
-    pertemuanMulai: 82,
-    pertemuanSelesai: 90,
-    jumlahPertemuan: 9,
+    pertemuanMulai: 37,
+    pertemuanSelesai: 40,
     halaman: 'Hal. 19–20',
     judul: 'Ta Marbuthah (ة) & Ha Dhamir (هـ) dalam Rangkaian Kata',
     milestone: false,
     motto: 'BEDAKAN BUNYI TA MARBUTHAH BERHARAKAT DENGAN HA DHAMIR DI AKHIR KATA',
     tujuan:
-      'Peserta didik mampu mengenali dan melafalkan Ta Marbuthah (ـة / ة) serta Ha Dhamir (ـه / ه) dalam berbagai posisi harakat.',
+      'Peserta didik mampu mengenali dan melafalkan Ta Marbuthah (ـة / ة) serta Ha Dhamir (ـه / ه) dalam berbagai posisi harakat dengan fasih.',
     ringkasan:
       'Pengenalan bentuk Ta Marbuthah bertitik dua di atas yang berbunyi "ta/ti/tu" saat berharakat, serta perbedaannya dengan Ha Dhamir tanpa titik.',
     contohBacaan: 'رَحْمَةُ • نِعْمَةُ • جَنَّةُ • لَهُ • بِهِ • كِتَابُهُ • رَسُولُهُ',
@@ -254,20 +246,19 @@ const KURIKULUM_ISHLAH_JUZ_1 = [
     id: 111,
     juz: 1,
     tahap: 'Tahap 2 • Halaman Tahqiq Makhraj',
-    pertemuanMulai: 91,
-    pertemuanSelesai: 99,
-    jumlahPertemuan: 9,
+    pertemuanMulai: 41,
+    pertemuanSelesai: 44,
     halaman: 'Hal. 21–22',
     judul: 'Evaluasi Tahqiq Makhraj & Tes Kelulusan Dasar Juz 1',
     milestone: true,
-    motto: 'PASTIKAN MAKHRAJ SUDAH BERSIH DAN LANCAR SEBELUM MEMASUKI TANDA TANWIN & SUKUN',
+    motto: 'PASTIKAN MAKHRAJ SUDAH BERSIH DAN FASIH SEBELUM MEMASUKI TANWIN & SUKUN',
     tujuan:
       'Peserta didik mampu membaca rangkaian kalimat berharakat campuran dengan makhraj fasih serta lulus Evaluasi Tahap 2 Juz 1.',
     ringkasan:
       'Uji komprehensif seluruh huruf berharakat dasar dan Halaman Tahqiq (Hal. 1–22) sebagai syarat kenaikan ke Tahap 3.',
     contohBacaan: 'خَلَقَ الْاِنْسَانَ • وَعَلَّمَهُ الْبَيَانَ • فَبِاَيِّ اٰلَاۤءِ رَبِّكُمَا',
     panduanMuallim:
-      'Catat peserta yang masih tertukar huruf pada kartu kontrol untuk diberikan pendampingan khusus sebelum lanjut ke Hal. 23.'
+      'Peserta yang bacaannya masih Level 2 (lancar tapi makhraj masih tertukar) wajib mengulang halaman tahqiq terkait sebelum lanjut ke Hal. 23.'
   },
 
   // -------------------- TAHAP 3: TANWIN, SUKUN, TASYDID & AL-TA'RIF (HAL. 23–30) --------------------
@@ -275,9 +266,8 @@ const KURIKULUM_ISHLAH_JUZ_1 = [
     id: 112,
     juz: 1,
     tahap: 'Tahap 3 • Tanwin, Sukun & Tasydid',
-    pertemuanMulai: 100,
-    pertemuanSelesai: 108,
-    jumlahPertemuan: 9,
+    pertemuanMulai: 45,
+    pertemuanSelesai: 48,
     halaman: 'Hal. 23–24',
     judul: 'Harakat Tanwin (ـً ـٍ ـٌ) — Fathatain, Kasratain, Dhommatain',
     milestone: false,
@@ -294,15 +284,14 @@ const KURIKULUM_ISHLAH_JUZ_1 = [
     id: 113,
     juz: 1,
     tahap: 'Tahap 3 • Tanwin, Sukun & Tasydid',
-    pertemuanMulai: 109,
-    pertemuanSelesai: 117,
-    jumlahPertemuan: 9,
+    pertemuanMulai: 49,
+    pertemuanSelesai: 52,
     halaman: 'Hal. 25–26',
     judul: 'Tanda Sukun (ـْ) & Huruf Lin (وْ / يْ)',
     milestone: false,
     motto: 'MATIKAN HURUF BERSUKUN DENGAN TEPAT TANPA MEMANTULKAN HURUF NON-QOLQOLAH',
     tujuan:
-      'Peserta didik mampu membaca huruf mati bertanda Sukun (ـْ) serta melafalkan Huruf Lin (وْ dan يْ didahului Fathah) secara lembut.',
+      'Peserta didik mampu membaca huruf mati bertanda Sukun (ـْ) secara bersih (tidak tawallud/memantul) serta melafalkan Huruf Lin (وْ dan يْ) secara lembut.',
     ringkasan:
       'Latihan konsonan mati pada huruf مْ، نْ، لْ، رْ، سْ، حْ، عْ serta pelafalan lembut pada huruf Lin (خَوْفٌ، بَيْتٌ، يَوْمٌ، قُرَيْشٍ).',
     contohBacaan: 'اَلْحَمْدُ • يَعْلَمُونَ • اَنْعَمْتَ • خَوْفٌ • بَيْتٌ • يَوْمَئِذٍ',
@@ -313,15 +302,14 @@ const KURIKULUM_ISHLAH_JUZ_1 = [
     id: 114,
     juz: 1,
     tahap: 'Tahap 3 • Tanwin, Sukun & Tasydid',
-    pertemuanMulai: 118,
-    pertemuanSelesai: 126,
-    jumlahPertemuan: 9,
+    pertemuanMulai: 53,
+    pertemuanSelesai: 56,
     halaman: 'Hal. 27–28',
     judul: 'Tanda Tasydid (ـّ), Ghunnah Dasar & Pantulan Qalqalah',
     milestone: false,
     motto: 'TEKAN HURUF BERTASYDID DENGAN MANTAP DAN PANTULKAN HURUF QOLQOLAH (ق ط ب ج د)',
     tujuan:
-      'Peserta didik mampu melafalkan penekanan huruf bertasydid (ـّ), mendengungkan نّ/مّ, serta memantulkan 5 huruf Qolqolah saat sukun.',
+      'Peserta didik mampu melafalkan penekanan huruf bertasydid (ـّ), mendengungkan نّ/مّ 2 harokat, serta memantulkan 5 huruf Qolqolah saat sukun.',
     ringkasan:
       'Pengenalan tanda kepala huruf Sin kecil (Tasydid) sebagai tanda huruf ganda, dengung Ghunnah awal, serta 5 huruf Qolqolah (قُطْبُ جَدٍّ).',
     contohBacaan: 'رَبَّنَا • إِيَّاكَ • إِنَّ • ثُمَّ • يَقْطَعُونَ • يَدْخُلُونَ • اَبْصَارُهُمْ',
@@ -332,15 +320,14 @@ const KURIKULUM_ISHLAH_JUZ_1 = [
     id: 115,
     juz: 1,
     tahap: 'Tahap 3 • Tanwin, Sukun & Tasydid',
-    pertemuanMulai: 127,
-    pertemuanSelesai: 135,
-    jumlahPertemuan: 9,
+    pertemuanMulai: 57,
+    pertemuanSelesai: 60,
     halaman: 'Hal. 29–30',
     judul: 'Perbandingan Al-Qamariyah & Al-Syamsiyah (Evaluasi Tahap 3)',
     milestone: true,
     motto: 'BACA JELAS LAM SUKUN PADA AL-QAMARIYAH DAN LEBURKAN PADA AL-SYAMSIYAH',
     tujuan:
-      'Peserta didik mampu membedakan bacaan Al-Qamariyah (اَلْقَمَرُ) dan Al-Syamsiyah (اَلشَّمْسُ) serta lulus Evaluasi Tahap 3 Juz 1.',
+      'Peserta didik mampu membedakan bacaan Al-Qamariyah (اَلْقَمَرُ) dan Al-Syamsiyah (اَلشَّمْسُ) serta lulus Evaluasi Level 3 Tahap 3 Juz 1.',
     ringkasan:
       'Perbandingan langsung kata berawalan ال yang dibaca jelas huruf Lam-nya (14 huruf Qamariyah) dan yang langsung masuk ke huruf bertasydid (14 huruf Syamsiyah).',
     contohBacaan: 'اَلْحَمْدُ - اَلرَّحْمٰنِ • اَلْقَمَرُ - اَلشَّمْسُ • اَلْيَوْمُ - اَلدِّينِ',
@@ -353,15 +340,14 @@ const KURIKULUM_ISHLAH_JUZ_1 = [
     id: 116,
     juz: 1,
     tahap: 'Tahap 4 • Mad Thabi\'i & Bacaan Sholat',
-    pertemuanMulai: 136,
-    pertemuanSelesai: 144,
-    jumlahPertemuan: 9,
+    pertemuanMulai: 61,
+    pertemuanSelesai: 64,
     halaman: 'Hal. 31–32',
     judul: 'Mad Thabi\'i (ا ، وْ ، يْ — 2 Harakat) & Harakat Tegak',
     milestone: false,
     motto: 'AYUNKAN BACAAN MAD THABI\'I PAS 2 HAROKAT — JANGAN KURANG DAN JANGAN LEBIH',
     tujuan:
-      'Peserta didik mampu melafalkan Mad Thabi\'i (Alif setelah Fathah, Wau sukun setelah Dhommah, Ya sukun setelah Kasrah) serta Fathah/Kasrah/Dhommah tegak sepanjang 2 harokat.',
+      'Peserta didik mampu melafalkan Mad Thabi\'i (Alif setelah Fathah, Wau sukun setelah Dhommah, Ya sukun setelah Kasrah) serta harakat tegak tepat 2 harokat.',
     ringkasan:
       'Pengenalan hukum panjang dasar 2 harokat dalam Al-Qur\'an beserta tanda harakat berdiri/terbalik pada mushaf standar.',
     contohBacaan: 'قَالَ - يَقُولُ - قِيلَ • نُوحِيهَا • مٰلِكِ • اٰمَنَ • رَسُولِهِ',
@@ -372,9 +358,8 @@ const KURIKULUM_ISHLAH_JUZ_1 = [
     id: 117,
     juz: 1,
     tahap: 'Tahap 4 • Mad Thabi\'i & Bacaan Sholat',
-    pertemuanMulai: 145,
-    pertemuanSelesai: 153,
-    jumlahPertemuan: 9,
+    pertemuanMulai: 65,
+    pertemuanSelesai: 68,
     halaman: 'Hal. 33–34',
     judul: 'Mad Badal & Pembedaan Hamzah Sukun (أْ) vs. \'Ain Sukun (عْ)',
     milestone: false,
@@ -391,15 +376,14 @@ const KURIKULUM_ISHLAH_JUZ_1 = [
     id: 118,
     juz: 1,
     tahap: 'Tahap 4 • Mad Thabi\'i & Bacaan Sholat',
-    pertemuanMulai: 154,
-    pertemuanSelesai: 162,
-    jumlahPertemuan: 9,
+    pertemuanMulai: 69,
+    pertemuanSelesai: 72,
     halaman: 'Hal. 35–36',
     judul: 'Lafzul Jalalah (اللّٰه) Tafkhim (Tebal) & Tarqiq (Tipis)',
     milestone: false,
     motto: 'TEBALKAN LAFZUL JALALAH SETELAH FATHAH/DHOMMAH DAN TIPISKAN SETELAH KASRAH',
     tujuan:
-      'Peserta didik mampu membedakan pelafalan lafadz اللّٰه tebal (Tafkhim) dan tipis (Tarqiq) dalam berbagai ayat Al-Qur\'an.',
+      'Peserta didik mampu membedakan pelafalan lafadz اللّٰه tebal (Tafkhim) dan tipis (Tarqiq) dalam berbagai ayat Al-Qur\'an secara fasih.',
     ringkasan:
       'Kaidah pelafalan nama Allah: dibaca tebal (Llooh) jika didahului Fathah/Dhommah (مِنَ اللّٰهِ، رَسُولُ اللّٰهِ) dan tipis (Llaah) jika didahului Kasrah (بِسْمِ اللّٰهِ، لِلّٰهِ).',
     contohBacaan: 'قُلْ هُوَ اللّٰهُ • عَبْدُ اللّٰهِ • بِسْمِ اللّٰهِ • اَلْحَمْدُ لِلّٰهِ',
@@ -410,9 +394,8 @@ const KURIKULUM_ISHLAH_JUZ_1 = [
     id: 119,
     juz: 1,
     tahap: 'Tahap 4 • Mad Thabi\'i & Bacaan Sholat',
-    pertemuanMulai: 163,
-    pertemuanSelesai: 171,
-    jumlahPertemuan: 9,
+    pertemuanMulai: 73,
+    pertemuanSelesai: 76,
     halaman: 'Hal. 37–38',
     judul: 'Praktik Bacaan Sholat Wajib (Takbiratul Ihram, Iftitah, Ruku\' & Sujud)',
     milestone: false,
@@ -429,26 +412,25 @@ const KURIKULUM_ISHLAH_JUZ_1 = [
     id: 120,
     juz: 1,
     tahap: 'Tahap 4 • Mad Thabi\'i & Bacaan Sholat',
-    pertemuanMulai: 172,
-    pertemuanSelesai: 180,
-    jumlahPertemuan: 9,
+    pertemuanMulai: 77,
+    pertemuanSelesai: 80,
     halaman: 'Hal. 39–40',
     judul: 'Tasyahud, Shalawat Ibrahimiyah & Munaqosyah Khatam Juz 1',
     milestone: true,
-    motto: 'LULUS JUZ 1 DENGAN BACAAN LANCAR, TARTIL, DAN SIAP MELANGKAH KE JUZ 2',
+    motto: 'LULUS JUZ 1 DENGAN BACAAN LANCAR, FASIH, DAN SIAP MELANGKAH KE JUZ 2',
     tujuan:
-      'Peserta didik mampu membaca Tasyahud Akhir, Shalawat Ibrahimiyah, dan Salam dengan fasih serta lulus Munaqosyah Akhir Metode Al-Ishlah Juz 1.',
+      'Peserta didik mampu membaca Tasyahud Akhir, Shalawat Ibrahimiyah, dan Salam dengan fasih serta lulus Munaqosyah Akhir Level 3 Metode Al-Ishlah Juz 1.',
     ringkasan:
       'Penuntasan bacaan tasyahud akhir dan doa sebelum salam, dilanjutkan evaluasi kelulusan Juz 1 (Hal. 1–40) sebelum naik ke buku Juz 2.',
     contohBacaan: 'اَلتَّحِيَّاتُ الْمُبَارَكَاتُ الصَّلَوَاتُ الطَّيِّبَاتُ لِلّٰهِ • اَللّٰهُمَّ صَلِّ عَلَى مُحَمَّدٍ',
     panduanMuallim:
-      'Halaman 40 merupakan puncak evaluasi Munaqosyah Juz 1; peserta yang lulus berhak naik ke Al-Ishlah Juz 2 Halaman 1.'
+      'Halaman 40 merupakan puncak evaluasi Munaqosyah Juz 1; hanya peserta yang mencapai Level 3 (Lancar & Fasih) yang diluluskan ke Al-Ishlah Juz 2 Halaman 1.'
   }
 ];
 
 // ============================================================================
 // DATABASE KURIKULUM METODE AL-ISHLAH JUZ 2 (HALAMAN 1–48 • 46 UNIT)
-// Standar Program Unggulan: 180 Pertemuan Juz 2 (2 JP × 35 Menit = 70 Menit/Hari)
+// Standar Program Unggulan Level 3 (Lancar & Fasih): 96 Pertemuan Juz 2
 // ============================================================================
 const KURIKULUM_ISHLAH_JUZ_2 = [
   // -------------------- TAHAP 1: KAIDAH NUN & MIM SUKUN (HAL. 1–12) --------------------
@@ -457,8 +439,7 @@ const KURIKULUM_ISHLAH_JUZ_2 = [
     juz: 2,
     tahap: 'Tahap 1 • Kaidah Nun & Mim Sukun',
     pertemuanMulai: 1,
-    pertemuanSelesai: 4,
-    jumlahPertemuan: 4,
+    pertemuanSelesai: 2,
     halaman: 'Hal. 1',
     judul: 'Ghunnah (الْغُنَّةُ)',
     milestone: false,
@@ -475,9 +456,8 @@ const KURIKULUM_ISHLAH_JUZ_2 = [
     id: 2,
     juz: 2,
     tahap: 'Tahap 1 • Kaidah Nun & Mim Sukun',
-    pertemuanMulai: 5,
-    pertemuanSelesai: 8,
-    jumlahPertemuan: 4,
+    pertemuanMulai: 3,
+    pertemuanSelesai: 4,
     halaman: 'Hal. 2',
     judul: 'Peta 4 Hukum Nun Sukun (نْ) dan Tanwin',
     milestone: false,
@@ -494,9 +474,8 @@ const KURIKULUM_ISHLAH_JUZ_2 = [
     id: 3,
     juz: 2,
     tahap: 'Tahap 1 • Kaidah Nun & Mim Sukun',
-    pertemuanMulai: 9,
-    pertemuanSelesai: 12,
-    jumlahPertemuan: 4,
+    pertemuanMulai: 5,
+    pertemuanSelesai: 6,
     halaman: 'Hal. 3',
     judul: 'Idzhar (إِظْهَارٌ)',
     milestone: false,
@@ -513,9 +492,8 @@ const KURIKULUM_ISHLAH_JUZ_2 = [
     id: 4,
     juz: 2,
     tahap: 'Tahap 1 • Kaidah Nun & Mim Sukun',
-    pertemuanMulai: 13,
-    pertemuanSelesai: 16,
-    jumlahPertemuan: 4,
+    pertemuanMulai: 7,
+    pertemuanSelesai: 8,
     halaman: 'Hal. 4',
     judul: 'Idgham & Pengecualian (Idzhar Mutlaq)',
     milestone: false,
@@ -532,9 +510,8 @@ const KURIKULUM_ISHLAH_JUZ_2 = [
     id: 5,
     juz: 2,
     tahap: 'Tahap 1 • Kaidah Nun & Mim Sukun',
-    pertemuanMulai: 17,
-    pertemuanSelesai: 20,
-    jumlahPertemuan: 4,
+    pertemuanMulai: 9,
+    pertemuanSelesai: 10,
     halaman: 'Hal. 5',
     judul: 'Idgham Bighunnah vs. Idgham Bilaghunnah',
     milestone: false,
@@ -551,9 +528,8 @@ const KURIKULUM_ISHLAH_JUZ_2 = [
     id: 6,
     juz: 2,
     tahap: 'Tahap 1 • Kaidah Nun & Mim Sukun',
-    pertemuanMulai: 21,
-    pertemuanSelesai: 24,
-    jumlahPertemuan: 4,
+    pertemuanMulai: 11,
+    pertemuanSelesai: 12,
     halaman: 'Hal. 6',
     judul: 'Iqlab (إِقْلَابٌ) & Evaluasi Hukum Nun Sukun Dasar',
     milestone: true,
@@ -570,9 +546,8 @@ const KURIKULUM_ISHLAH_JUZ_2 = [
     id: 7,
     juz: 2,
     tahap: 'Tahap 1 • Kaidah Nun & Mim Sukun',
-    pertemuanMulai: 25,
-    pertemuanSelesai: 28,
-    jumlahPertemuan: 4,
+    pertemuanMulai: 13,
+    pertemuanSelesai: 14,
     halaman: 'Hal. 7',
     judul: 'Ikhfa (Bagian 1 — 11 Huruf)',
     milestone: false,
@@ -589,9 +564,8 @@ const KURIKULUM_ISHLAH_JUZ_2 = [
     id: 8,
     juz: 2,
     tahap: 'Tahap 1 • Kaidah Nun & Mim Sukun',
-    pertemuanMulai: 29,
-    pertemuanSelesai: 32,
-    jumlahPertemuan: 4,
+    pertemuanMulai: 15,
+    pertemuanSelesai: 16,
     halaman: 'Hal. 8',
     judul: 'Ikhfa (Bagian 2 — 4 Huruf & Latihan Campuran)',
     milestone: false,
@@ -608,9 +582,8 @@ const KURIKULUM_ISHLAH_JUZ_2 = [
     id: 9,
     juz: 2,
     tahap: 'Tahap 1 • Kaidah Nun & Mim Sukun',
-    pertemuanMulai: 33,
-    pertemuanSelesai: 36,
-    jumlahPertemuan: 4,
+    pertemuanMulai: 17,
+    pertemuanSelesai: 18,
     halaman: 'Hal. 9',
     judul: '3 Hukum Bacaan Mim Sukun (مْ)',
     milestone: false,
@@ -627,9 +600,8 @@ const KURIKULUM_ISHLAH_JUZ_2 = [
     id: 10,
     juz: 2,
     tahap: 'Tahap 1 • Kaidah Nun & Mim Sukun',
-    pertemuanMulai: 37,
-    pertemuanSelesai: 40,
-    jumlahPertemuan: 4,
+    pertemuanMulai: 19,
+    pertemuanSelesai: 20,
     halaman: 'Hal. 10',
     judul: 'Latihan Perbandingan Mim Sukun',
     milestone: false,
@@ -646,9 +618,8 @@ const KURIKULUM_ISHLAH_JUZ_2 = [
     id: 11,
     juz: 2,
     tahap: 'Tahap 1 • Kaidah Nun & Mim Sukun',
-    pertemuanMulai: 41,
-    pertemuanSelesai: 44,
-    jumlahPertemuan: 4,
+    pertemuanMulai: 21,
+    pertemuanSelesai: 22,
     halaman: 'Hal. 11',
     judul: 'Idgham Mutamatsilain (إِدْغَامُ الْمُتَمَاثِلَيْنِ)',
     milestone: false,
@@ -665,15 +636,14 @@ const KURIKULUM_ISHLAH_JUZ_2 = [
     id: 12,
     juz: 2,
     tahap: 'Tahap 1 • Kaidah Nun & Mim Sukun',
-    pertemuanMulai: 45,
-    pertemuanSelesai: 48,
-    jumlahPertemuan: 4,
+    pertemuanMulai: 23,
+    pertemuanSelesai: 24,
     halaman: 'Hal. 12',
     judul: 'Idgham Mutajanisain & Mutaqaribain (Evaluasi Tahap 1)',
     milestone: true,
     motto: 'HURUF PERTAMA DIANGGAP TIDAK ADA DAN LANGSUNG MASUK KE BUNYI HURUF KEDUA',
     tujuan:
-      'Peserta didik mampu menerapkan Idgham Mutajanisain dan Idgham Mutaqaribain serta lulus Evaluasi Ketuntasan Tahap 1 (Hal. 1–12).',
+      'Peserta didik mampu menerapkan Idgham Mutajanisain dan Idgham Mutaqaribain serta lulus Evaluasi Ketuntasan Level 3 Tahap 1 (Hal. 1–12).',
     ringkasan:
       'Idgham Mutajanisain (ت→ط، ت→د، ط→ت، د→ت، ث→ذ، ذ→ظ) dan Idgham Mutaqaribain (ق→ك، ب→م، ل→ر) dengan kaidah huruf pertama dilebur ke huruf kedua.',
     contohBacaan: 'قَدْ تَبَيَّنَ • أَثْقَلَتْ دَعَوَا • اِرْكَبْ مَعَنَا • أَلَمْ نَخْلُقْكُمْ • قُلْ رَبِّ',
@@ -686,9 +656,8 @@ const KURIKULUM_ISHLAH_JUZ_2 = [
     id: 13,
     juz: 2,
     tahap: 'Tahap 2 • Waqof, Muqotho\'ah & Tasydid',
-    pertemuanMulai: 49,
-    pertemuanSelesai: 52,
-    jumlahPertemuan: 4,
+    pertemuanMulai: 25,
+    pertemuanSelesai: 26,
     halaman: 'Hal. 13',
     judul: "Mad 'Aridh Lissukun",
     milestone: false,
@@ -705,9 +674,8 @@ const KURIKULUM_ISHLAH_JUZ_2 = [
     id: 14,
     juz: 2,
     tahap: 'Tahap 2 • Waqof, Muqotho\'ah & Tasydid',
-    pertemuanMulai: 53,
-    pertemuanSelesai: 56,
-    jumlahPertemuan: 4,
+    pertemuanMulai: 27,
+    pertemuanSelesai: 28,
     halaman: 'Hal. 14',
     judul: "Mad 'Iwad",
     milestone: false,
@@ -724,9 +692,8 @@ const KURIKULUM_ISHLAH_JUZ_2 = [
     id: 15,
     juz: 2,
     tahap: 'Tahap 2 • Waqof, Muqotho\'ah & Tasydid',
-    pertemuanMulai: 57,
-    pertemuanSelesai: 60,
-    jumlahPertemuan: 4,
+    pertemuanMulai: 29,
+    pertemuanSelesai: 30,
     halaman: 'Hal. 15',
     judul: "Mad Layyin vs. Mad 'Aridh Lissukun",
     milestone: false,
@@ -743,9 +710,8 @@ const KURIKULUM_ISHLAH_JUZ_2 = [
     id: 16,
     juz: 2,
     tahap: 'Tahap 2 • Waqof, Muqotho\'ah & Tasydid',
-    pertemuanMulai: 61,
-    pertemuanSelesai: 64,
-    jumlahPertemuan: 4,
+    pertemuanMulai: 31,
+    pertemuanSelesai: 32,
     halaman: 'Hal. 16',
     judul: 'Doa Qunut (دُعَاءُ الْقُنُوتِ)',
     milestone: false,
@@ -762,9 +728,8 @@ const KURIKULUM_ISHLAH_JUZ_2 = [
     id: 17,
     juz: 2,
     tahap: 'Tahap 2 • Waqof, Muqotho\'ah & Tasydid',
-    pertemuanMulai: 65,
-    pertemuanSelesai: 68,
-    jumlahPertemuan: 4,
+    pertemuanMulai: 33,
+    pertemuanSelesai: 34,
     halaman: 'Hal. 17',
     judul: 'Waqof Pendek & Pantulan Qolqolah',
     milestone: false,
@@ -781,9 +746,8 @@ const KURIKULUM_ISHLAH_JUZ_2 = [
     id: 18,
     juz: 2,
     tahap: 'Tahap 2 • Waqof, Muqotho\'ah & Tasydid',
-    pertemuanMulai: 69,
-    pertemuanSelesai: 72,
-    jumlahPertemuan: 4,
+    pertemuanMulai: 35,
+    pertemuanSelesai: 36,
     halaman: 'Hal. 18',
     judul: 'Waqof Sukun Tipis (Tidak Dihentakkan)',
     milestone: false,
@@ -800,9 +764,8 @@ const KURIKULUM_ISHLAH_JUZ_2 = [
     id: 19,
     juz: 2,
     tahap: 'Tahap 2 • Waqof, Muqotho\'ah & Tasydid',
-    pertemuanMulai: 73,
-    pertemuanSelesai: 76,
-    jumlahPertemuan: 4,
+    pertemuanMulai: 37,
+    pertemuanSelesai: 38,
     halaman: 'Hal. 19',
     judul: 'Ta Marbuthoh (ة → هْ) & Ro Bertasydid di Akhir Ayat',
     milestone: true,
@@ -819,9 +782,8 @@ const KURIKULUM_ISHLAH_JUZ_2 = [
     id: 20,
     juz: 2,
     tahap: 'Tahap 2 • Waqof, Muqotho\'ah & Tasydid',
-    pertemuanMulai: 77,
-    pertemuanSelesai: 80,
-    jumlahPertemuan: 4,
+    pertemuanMulai: 39,
+    pertemuanSelesai: 40,
     halaman: 'Hal. 20',
     judul: "14 Huruf Muqotho'ah (Pembuka Surat)",
     milestone: false,
@@ -838,9 +800,8 @@ const KURIKULUM_ISHLAH_JUZ_2 = [
     id: 21,
     juz: 2,
     tahap: 'Tahap 2 • Waqof, Muqotho\'ah & Tasydid',
-    pertemuanMulai: 81,
-    pertemuanSelesai: 84,
-    jumlahPertemuan: 4,
+    pertemuanMulai: 41,
+    pertemuanSelesai: 42,
     halaman: 'Hal. 21',
     judul: "Latihan Huruf Muqotho'ah",
     milestone: false,
@@ -857,9 +818,8 @@ const KURIKULUM_ISHLAH_JUZ_2 = [
     id: 22,
     juz: 2,
     tahap: 'Tahap 2 • Waqof, Muqotho\'ah & Tasydid',
-    pertemuanMulai: 85,
-    pertemuanSelesai: 88,
-    jumlahPertemuan: 4,
+    pertemuanMulai: 43,
+    pertemuanSelesai: 44,
     halaman: 'Hal. 22',
     judul: 'Tasydid (Syiddah) & Makhraj (Bagian 1)',
     milestone: false,
@@ -876,9 +836,8 @@ const KURIKULUM_ISHLAH_JUZ_2 = [
     id: 23,
     juz: 2,
     tahap: 'Tahap 2 • Waqof, Muqotho\'ah & Tasydid',
-    pertemuanMulai: 89,
-    pertemuanSelesai: 92,
-    jumlahPertemuan: 4,
+    pertemuanMulai: 45,
+    pertemuanSelesai: 46,
     halaman: 'Hal. 23',
     judul: 'Tasydid & Makhraj (Bagian 2 — 14 Huruf)',
     milestone: false,
@@ -895,9 +854,8 @@ const KURIKULUM_ISHLAH_JUZ_2 = [
     id: 24,
     juz: 2,
     tahap: 'Tahap 2 • Waqof, Muqotho\'ah & Tasydid',
-    pertemuanMulai: 93,
-    pertemuanSelesai: 96,
-    jumlahPertemuan: 4,
+    pertemuanMulai: 47,
+    pertemuanSelesai: 48,
     halaman: 'Hal. 24',
     judul: 'Tasydid & Makhraj (Bagian 3) & Doa Orang Tua',
     milestone: false,
@@ -914,9 +872,8 @@ const KURIKULUM_ISHLAH_JUZ_2 = [
     id: 25,
     juz: 2,
     tahap: 'Tahap 2 • Waqof, Muqotho\'ah & Tasydid',
-    pertemuanMulai: 97,
-    pertemuanSelesai: 100,
-    jumlahPertemuan: 4,
+    pertemuanMulai: 49,
+    pertemuanSelesai: 50,
     halaman: 'Hal. 25',
     judul: 'Tanda Waqof dalam Al-Qur\'an',
     milestone: false,
@@ -933,15 +890,14 @@ const KURIKULUM_ISHLAH_JUZ_2 = [
     id: 26,
     juz: 2,
     tahap: 'Tahap 2 • Waqof, Muqotho\'ah & Tasydid',
-    pertemuanMulai: 101,
-    pertemuanSelesai: 104,
-    jumlahPertemuan: 4,
+    pertemuanMulai: 51,
+    pertemuanSelesai: 52,
     halaman: 'Hal. 26',
     judul: 'Tanda Waqof Muroqobah (Evaluasi Tahap 2)',
     milestone: true,
     motto: 'BERHENTI DI SALAH SATU TANDA TITIK TIGA — JANGAN BERHENTI DI KEDUANYA',
     tujuan:
-      'Peserta didik mampu menerapkan kaidah Waqof Muroqobah (titik tiga) serta lulus Evaluasi Ketuntasan Tahap 2 (Hal. 13–26).',
+      'Peserta didik mampu menerapkan kaidah Waqof Muroqobah (titik tiga) serta lulus Evaluasi Ketuntasan Level 3 Tahap 2 (Hal. 13–26).',
     ringkasan:
       'Kaidah berhenti di salah satu dari dua tanda titik tiga (contoh pada QS. Al-Baqarah: 2). Latihan: QS. Al-Baqarah: 1–5.',
     contohBacaan: 'ذٰلِكَ الْكِتَابُ لَا رَيْبَ ۛ فِيهِ ۛ هُدًى لِلْمُتَّقِينَ',
@@ -954,9 +910,8 @@ const KURIKULUM_ISHLAH_JUZ_2 = [
     id: 27,
     juz: 2,
     tahap: 'Tahap 3 • Ghorib, Qolqolah, Ro & Mad',
-    pertemuanMulai: 105,
-    pertemuanSelesai: 108,
-    jumlahPertemuan: 4,
+    pertemuanMulai: 53,
+    pertemuanSelesai: 54,
     halaman: 'Hal. 27',
     judul: 'Bacaan Ayat-Ayat Ghoribah (6 Bacaan Khusus)',
     milestone: false,
@@ -973,9 +928,8 @@ const KURIKULUM_ISHLAH_JUZ_2 = [
     id: 28,
     juz: 2,
     tahap: 'Tahap 3 • Ghorib, Qolqolah, Ro & Mad',
-    pertemuanMulai: 109,
-    pertemuanSelesai: 112,
-    jumlahPertemuan: 4,
+    pertemuanMulai: 55,
+    pertemuanSelesai: 56,
     halaman: 'Hal. 28',
     judul: 'Badal Shod menjadi Sin & Kata "Ana" (أَنَا)',
     milestone: false,
@@ -992,9 +946,8 @@ const KURIKULUM_ISHLAH_JUZ_2 = [
     id: 29,
     juz: 2,
     tahap: 'Tahap 3 • Ghorib, Qolqolah, Ro & Mad',
-    pertemuanMulai: 113,
-    pertemuanSelesai: 116,
-    jumlahPertemuan: 4,
+    pertemuanMulai: 57,
+    pertemuanSelesai: 58,
     halaman: 'Hal. 29',
     judul: 'Nun Wiqoyah (نُونُ الْوِقَايَةِ)',
     milestone: false,
@@ -1011,9 +964,8 @@ const KURIKULUM_ISHLAH_JUZ_2 = [
     id: 30,
     juz: 2,
     tahap: 'Tahap 3 • Ghorib, Qolqolah, Ro & Mad',
-    pertemuanMulai: 117,
-    pertemuanSelesai: 120,
-    jumlahPertemuan: 4,
+    pertemuanMulai: 59,
+    pertemuanSelesai: 60,
     halaman: 'Hal. 30',
     judul: 'Hamzah Washol & Tulisan Panjang Dibaca Pendek',
     milestone: false,
@@ -1030,9 +982,8 @@ const KURIKULUM_ISHLAH_JUZ_2 = [
     id: 31,
     juz: 2,
     tahap: 'Tahap 3 • Ghorib, Qolqolah, Ro & Mad',
-    pertemuanMulai: 121,
-    pertemuanSelesai: 124,
-    jumlahPertemuan: 4,
+    pertemuanMulai: 61,
+    pertemuanSelesai: 62,
     halaman: 'Hal. 31',
     judul: 'Qolqolah Shughro & Qolqolah Kubro',
     milestone: false,
@@ -1049,9 +1000,8 @@ const KURIKULUM_ISHLAH_JUZ_2 = [
     id: 32,
     juz: 2,
     tahap: 'Tahap 3 • Ghorib, Qolqolah, Ro & Mad',
-    pertemuanMulai: 125,
-    pertemuanSelesai: 128,
-    jumlahPertemuan: 4,
+    pertemuanMulai: 63,
+    pertemuanSelesai: 64,
     halaman: 'Hal. 32',
     judul: 'Hukum Huruf Ro (Tafkhim & Tarqiq)',
     milestone: false,
@@ -1068,15 +1018,14 @@ const KURIKULUM_ISHLAH_JUZ_2 = [
     id: 33,
     juz: 2,
     tahap: 'Tahap 3 • Ghorib, Qolqolah, Ro & Mad',
-    pertemuanMulai: 129,
-    pertemuanSelesai: 132,
-    jumlahPertemuan: 4,
+    pertemuanMulai: 65,
+    pertemuanSelesai: 66,
     halaman: 'Hal. 33',
     judul: 'Latihan Tartil & Merdu (Evaluasi Ghorib, Ro & Qolqolah)',
     milestone: true,
     motto: 'BACALAH DENGAN TARTIL, TENANG, DAN PERHATIKAN SETIAP HUKUM TAJWID',
     tujuan:
-      'Peserta didik mampu membaca ayat panjang QS. Al-Ahzab: 35 secara tartil dan merdu sebagai evaluasi ketuntasan Hal. 27–33.',
+      'Peserta didik mampu membaca ayat panjang QS. Al-Ahzab: 35 secara tartil dan merdu sebagai evaluasi ketuntasan Level 3 Hal. 27–33.',
     ringkasan:
       'Teks QS. Al-Ahzab: 35 beserta latihan mengidentifikasi hukum bacaan yang terdapat di dalamnya.',
     contohBacaan: 'إِنَّ الْمُسْلِمِينَ وَالْمُسْلِمَاتِ وَالْمُؤْمِنِينَ وَالْمُؤْمِنَاتِ... (QS. Al-Ahzab: 35)',
@@ -1087,9 +1036,8 @@ const KURIKULUM_ISHLAH_JUZ_2 = [
     id: 34,
     juz: 2,
     tahap: 'Tahap 3 • Ghorib, Qolqolah, Ro & Mad',
-    pertemuanMulai: 133,
-    pertemuanSelesai: 136,
-    jumlahPertemuan: 4,
+    pertemuanMulai: 67,
+    pertemuanSelesai: 68,
     halaman: 'Hal. 34',
     judul: 'Mad Wajib Muttashil',
     milestone: false,
@@ -1106,9 +1054,8 @@ const KURIKULUM_ISHLAH_JUZ_2 = [
     id: 35,
     juz: 2,
     tahap: 'Tahap 3 • Ghorib, Qolqolah, Ro & Mad',
-    pertemuanMulai: 137,
-    pertemuanSelesai: 140,
-    jumlahPertemuan: 4,
+    pertemuanMulai: 69,
+    pertemuanSelesai: 70,
     halaman: 'Hal. 35',
     judul: 'Mad Jaiz Munfashil',
     milestone: false,
@@ -1125,9 +1072,8 @@ const KURIKULUM_ISHLAH_JUZ_2 = [
     id: 36,
     juz: 2,
     tahap: 'Tahap 3 • Ghorib, Qolqolah, Ro & Mad',
-    pertemuanMulai: 141,
-    pertemuanSelesai: 144,
-    jumlahPertemuan: 4,
+    pertemuanMulai: 71,
+    pertemuanSelesai: 72,
     halaman: 'Hal. 36',
     judul: 'Mad Lazim Mutsaqqol Kilmi',
     milestone: false,
@@ -1144,9 +1090,8 @@ const KURIKULUM_ISHLAH_JUZ_2 = [
     id: 37,
     juz: 2,
     tahap: 'Tahap 3 • Ghorib, Qolqolah, Ro & Mad',
-    pertemuanMulai: 145,
-    pertemuanSelesai: 147,
-    jumlahPertemuan: 3,
+    pertemuanMulai: 73,
+    pertemuanSelesai: 74,
     halaman: 'Hal. 37',
     judul: 'Tanda Panjang & Penerapan Mad (QS. An-Nasr & Al-Kafirun)',
     milestone: false,
@@ -1163,9 +1108,8 @@ const KURIKULUM_ISHLAH_JUZ_2 = [
     id: 38,
     juz: 2,
     tahap: 'Tahap 3 • Ghorib, Qolqolah, Ro & Mad',
-    pertemuanMulai: 148,
-    pertemuanSelesai: 151,
-    jumlahPertemuan: 4,
+    pertemuanMulai: 75,
+    pertemuanSelesai: 76,
     halaman: 'Hal. 38',
     judul: 'Mad Shilah Qoshiroh & Shilah Thowilah (Ayat Kursi)',
     milestone: false,
@@ -1182,15 +1126,14 @@ const KURIKULUM_ISHLAH_JUZ_2 = [
     id: 39,
     juz: 2,
     tahap: 'Tahap 3 • Ghorib, Qolqolah, Ro & Mad',
-    pertemuanMulai: 152,
-    pertemuanSelesai: 154,
-    jumlahPertemuan: 3,
+    pertemuanMulai: 77,
+    pertemuanSelesai: 78,
     halaman: 'Hal. 39',
     judul: 'Mad Farqi (Evaluasi Tahap 3)',
     milestone: true,
     motto: 'MAD FARQI HANYA TERDAPAT PADA 4 AYAT KHUSUS DI DALAM AL-QUR\'AN',
     tujuan:
-      'Peserta didik mampu melafalkan Mad Farqi (2–6 harokat) pada 4 tempat khusus dalam Al-Qur\'an serta lulus Evaluasi Ketuntasan Tahap 3 (Hal. 27–39).',
+      'Peserta didik mampu melafalkan Mad Farqi (2–6 harokat) pada 4 tempat khusus dalam Al-Qur\'an serta lulus Evaluasi Ketuntasan Level 3 Tahap 3 (Hal. 27–39).',
     ringkasan:
       'Dibaca panjang 2–6 harokat dan terdapat pada 4 ayat di dalam Al-Qur\'an: الذَّكَرَيْنِ (QS. 6:143 & 144) serta آللَّهُ (QS. 10:59 & 27:59).',
     contohBacaan: 'قُلْ آللّٰهُ أَذِنَ لَكُمْ • قُلْ آلذَّكَرَيْنِ حَرَّمَ أَمِ الْأُنْثَيَيْنِ',
@@ -1203,9 +1146,8 @@ const KURIKULUM_ISHLAH_JUZ_2 = [
     id: 40,
     juz: 2,
     tahap: 'Tahap 4 • Aplikasi Tartil & Munaqosyah',
-    pertemuanMulai: 155,
-    pertemuanSelesai: 157,
-    jumlahPertemuan: 3,
+    pertemuanMulai: 79,
+    pertemuanSelesai: 80,
     halaman: 'Hal. 40',
     judul: '7 Ayat Penguat Hati (Bagian 1 — 6 Ayat Pertama)',
     milestone: false,
@@ -1222,9 +1164,8 @@ const KURIKULUM_ISHLAH_JUZ_2 = [
     id: 41,
     juz: 2,
     tahap: 'Tahap 4 • Aplikasi Tartil & Munaqosyah',
-    pertemuanMulai: 158,
-    pertemuanSelesai: 161,
-    jumlahPertemuan: 4,
+    pertemuanMulai: 81,
+    pertemuanSelesai: 82,
     halaman: 'Hal. 41',
     judul: '7 Ayat Penguat Hati (Bagian 2) & Sayyidul Istighfar',
     milestone: false,
@@ -1241,9 +1182,8 @@ const KURIKULUM_ISHLAH_JUZ_2 = [
     id: 42,
     juz: 2,
     tahap: 'Tahap 4 • Aplikasi Tartil & Munaqosyah',
-    pertemuanMulai: 162,
-    pertemuanSelesai: 164,
-    jumlahPertemuan: 3,
+    pertemuanMulai: 83,
+    pertemuanSelesai: 84,
     halaman: 'Hal. 42',
     judul: 'Cara Membaca Doa & Adab Berdoa',
     milestone: false,
@@ -1260,9 +1200,8 @@ const KURIKULUM_ISHLAH_JUZ_2 = [
     id: 43,
     juz: 2,
     tahap: 'Tahap 4 • Aplikasi Tartil & Munaqosyah',
-    pertemuanMulai: 165,
-    pertemuanSelesai: 168,
-    jumlahPertemuan: 4,
+    pertemuanMulai: 85,
+    pertemuanSelesai: 86,
     halaman: 'Hal. 43',
     judul: 'Doa Perbaikan Segala Urusan & Doa Keselamatan',
     milestone: false,
@@ -1279,15 +1218,14 @@ const KURIKULUM_ISHLAH_JUZ_2 = [
     id: 44,
     juz: 2,
     tahap: 'Tahap 4 • Aplikasi Tartil & Munaqosyah',
-    pertemuanMulai: 169,
-    pertemuanSelesai: 172,
-    jumlahPertemuan: 4,
+    pertemuanMulai: 87,
+    pertemuanSelesai: 88,
     halaman: 'Hal. 44',
     judul: 'Evaluasi Tartil Ayat Panjang (QS. Al-Baqarah: 285–286)',
     milestone: true,
     motto: 'ULANGI BACAAN AMANAR-RASULU HINGGA LANCAR, TARTIL, DAN HAFAL',
     tujuan:
-      'Peserta didik mampu membaca dan menghafal dua ayat terakhir Surat Al-Baqarah (QS. Al-Baqarah: 285–286) sebagai uji kelancaran ayat panjang.',
+      'Peserta didik mampu membaca dan menghafal dua ayat terakhir Surat Al-Baqarah (QS. Al-Baqarah: 285–286) sebagai uji kelancaran dan kefasihan ayat panjang.',
     ringkasan:
       'Teks QS. Al-Baqarah: 285–286 untuk dibaca berulang-ulang sampai lancar dan hafal.',
     contohBacaan: 'آمَنَ الرَّسُولُ بِمَا أُنْزِلَ إِلَيْهِ مِنْ رَبِّهِ وَالْمُؤْمِنُونَ...',
@@ -1298,15 +1236,14 @@ const KURIKULUM_ISHLAH_JUZ_2 = [
     id: 45,
     juz: 2,
     tahap: 'Tahap 4 • Aplikasi Tartil & Munaqosyah',
-    pertemuanMulai: 173,
-    pertemuanSelesai: 176,
-    jumlahPertemuan: 4,
+    pertemuanMulai: 89,
+    pertemuanSelesai: 94,
     halaman: 'Hal. 45–47',
     judul: 'Latihan Surat Utuh (QS. Al-Mulk — 30 Ayat)',
     milestone: false,
     motto: 'JAGA KONSISTENSI TAJWID, MAD, DAN WAQOF DARI AWAL HINGGA AKHIR SURAT',
     tujuan:
-      'Peserta didik mampu membaca satu surat panjang secara utuh (QS. Al-Mulk, 30 Ayat) dengan tartil dan menerapkan seluruh kaidah Juz 1 & Juz 2.',
+      'Peserta didik mampu membaca satu surat panjang secara utuh (QS. Al-Mulk, 30 Ayat) dengan tartil dan menerapkan seluruh kaidah Juz 1 & Juz 2 pada Level 3.',
     ringkasan:
       'Teks lengkap Surat Al-Mulk (Surat ke-67, Juz 29, Makkiyah, 30 Ayat) sebagai praktik membaca surat panjang secara utuh.',
     contohBacaan: 'تَبَارَكَ الَّذِي بِيَدِهِ الْمُلْكُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ (QS. Al-Mulk: 1–30)',
@@ -1317,46 +1254,45 @@ const KURIKULUM_ISHLAH_JUZ_2 = [
     id: 46,
     juz: 2,
     tahap: 'Tahap 4 • Aplikasi Tartil & Munaqosyah',
-    pertemuanMulai: 177,
-    pertemuanSelesai: 180,
-    jumlahPertemuan: 4,
+    pertemuanMulai: 95,
+    pertemuanSelesai: 96,
     halaman: 'Hal. 48',
     judul: 'Daftar Surat, Doa Khotmil Qur\'an & Munaqosyah Juz 2',
     milestone: true,
     motto: 'NIATKAN KHATAM AL-QUR\'AN MINIMAL SETAHUN SEKALI DAN MULIAKAN MU\'ALLIM',
     tujuan:
-      'Peserta didik mengenal urutan surat 101–114, membaca Doa Khotmil Qur\'an dengan fasih, serta lulus Munaqosyah Akhir Metode Al-Ishlah Juz 2.',
+      'Peserta didik mengenal urutan surat 101–114, membaca Doa Khotmil Qur\'an dengan fasih, serta lulus Munaqosyah Akhir Level 3 Metode Al-Ishlah Juz 2.',
     ringkasan:
       'Tabel nama surat ke-101 sampai ke-114, dilanjutkan Doa Khotmil Qur\'an serta pesan penutup memuliakan mu\'allim Al-Qur\'an.',
     contohBacaan: 'اَللّٰهُمَّ ارْحَمْنِي بِالْقُرْآنِ وَاجْعَلْهُ لِي إِمَامًا وَنُورًا وَهُدًى وَرَحْمَةً...',
     panduanMuallim:
-      'Halaman 48 merupakan puncak evaluasi Munaqosyah Khatam Metode Al-Ishlah Juz 2 sebelum peserta lulus ke tahap tadarus mushaf 30 juz.'
+      'Halaman 48 merupakan puncak evaluasi Munaqosyah Khatam Level 3 Metode Al-Ishlah Juz 2 sebelum peserta lulus ke tahap tadarus mushaf 30 juz & tahfidz.'
   }
 ];
 
 // ============================================================================
-// KONFIGURASI JALUR PROGRAM UNGGULAN (1 TAHUN, 2 TAHUN, MAKSIMAL 3 TAHUN)
+// KONFIGURASI JALUR RITME PROGRAM UNGGULAN (BERORIENTASI TARGET LEVEL 3)
 // ============================================================================
 const JALUR_PROGRAM = {
-  standar2Tahun: {
-    id: 'standar2Tahun',
-    label: 'Standar 2 Tahun',
-    judulLengkap: 'Standar 2 Tahun (Program Unggulan)',
-    ringkas: '360 Pertemuan Total (180 Juz 1 + 180 Juz 2) • 2 JP/Hari (70 Menit)',
+  unggulan1Tahun: {
+    id: 'unggulan1Tahun',
+    label: 'Standar Unggulan 1 Tahun',
+    judulLengkap: 'Standar Unggulan 1 Tahun (Rekomendasi Utama)',
+    ringkas: '176 Pertemuan Total (Juz 1: 80 • Juz 2: 96) • 2 Pertemuan/Hal. • Tahun ke-2 & 3 Fokus Mushaf + Tahfidz',
     faktor: 1
   },
-  akselerasi1Tahun: {
-    id: 'akselerasi1Tahun',
-    label: 'Akselerasi 1 Tahun',
-    judulLengkap: 'Akselerasi 1 Tahun (Intensif)',
-    ringkas: '180 Pertemuan Total (90 Juz 1 + 90 Juz 2) • 2 JP/Hari (70 Menit)',
+  akselerasi1Semester: {
+    id: 'akselerasi1Semester',
+    label: 'Akselerasi 1 Semester',
+    judulLengkap: 'Akselerasi 1 Semester (Intensif Cepat)',
+    ringkas: '88 Pertemuan Total (Juz 1: 40 • Juz 2: 48) • 1 Pertemuan/Hal. • Semester 2 Langsung Mushaf 30 Juz',
     faktor: 0.5
   },
-  pendalaman3Tahun: {
-    id: 'pendalaman3Tahun',
-    label: 'Pendalaman 3 Tahun',
-    judulLengkap: 'Pendalaman 3 Tahun (+ Tahfidz)',
-    ringkas: '540 Pertemuan Total (270 Juz 1 + 270 Juz 2) • 2 JP/Hari (70 Menit)',
+  pendalaman15Tahun: {
+    id: 'pendalaman15Tahun',
+    label: 'Pendalaman 1,5 Tahun',
+    judulLengkap: 'Pendalaman 1,5 Tahun (Usia Dini / Pemula)',
+    ringkas: '264 Pertemuan Total (Juz 1: 120 • Juz 2: 144) • 3 Pertemuan/Hal. • Penguatan Makhraj Bertahap',
     faktor: 1.5
   }
 };
@@ -1396,8 +1332,8 @@ const SANDBOX_STUDENTS = [
     kelas: 'Halaqah 1 (Juz 1 • Dasar)',
     juz: 1,
     halaman: 14,
-    status: 'Lancar / Naik',
-    catatan: 'Sudah lancar membedakan makhraj ز-ج dan س-ش pada Halaman Tahqiq',
+    status: 'Level 3: Lancar & Fasih (Naik)',
+    catatan: 'Makhraj ujung lidah ث-ذ-ظ dan desis ز-ج sudah bersih dan lantang',
     penyimak: 'Ust. Ahmad Fauzi (Simulasi)',
     tanggal: '02 Des 2026'
   },
@@ -1407,8 +1343,8 @@ const SANDBOX_STUDENTS = [
     kelas: 'Halaqah 1 (Juz 1 • Dasar)',
     juz: 1,
     halaman: 26,
-    status: 'Lancar / Naik',
-    catatan: 'Huruf Lin dan Sukun sudah bersih tanpa memantul',
+    status: 'Level 2: Lancar, Belum Fasih (Ulang)',
+    catatan: 'Bacaan sudah lancar tetapi huruf Lam sukun masih sedikit memantul; dimantapkan 1 pertemuan lagi',
     penyimak: 'Ust. Ahmad Fauzi (Simulasi)',
     tanggal: '02 Des 2026'
   },
@@ -1418,8 +1354,8 @@ const SANDBOX_STUDENTS = [
     kelas: 'Halaqah 3 (Juz 2 • Lanjutan)',
     juz: 2,
     halaman: 6,
-    status: 'Lancar / Naik',
-    catatan: 'Dengung Iqlab dan 4 pengecualian Idzhar Mutlaq sudah dikuasai',
+    status: 'Level 3: Lancar & Fasih (Naik)',
+    catatan: 'Dengung Iqlab 2 harokat stabil dan 4 pengecualian Idzhar Mutlaq dikuasai',
     penyimak: 'Ust. Hasan Basri (Simulasi)',
     tanggal: '02 Des 2026'
   },
@@ -1429,8 +1365,8 @@ const SANDBOX_STUDENTS = [
     kelas: 'Halaqah 3 (Juz 2 • Lanjutan)',
     juz: 2,
     halaman: 15,
-    status: 'Mengulang',
-    catatan: 'Perlu memperjelas perbedaan Mad Layyin dan Mad Aridh Lissukun',
+    status: 'Level 1: Masih Terbata-bata (Ulang)',
+    catatan: 'Perlu pendampingan tutor sebaya untuk membedakan Mad Layyin dan Mad Aridh Lissukun',
     penyimak: 'Ust. Hasan Basri (Simulasi)',
     tanggal: '02 Des 2026'
   }
@@ -1472,34 +1408,34 @@ export default function App() {
   }, []);
 
   // --------------------------------------------------------------------------
-  // STATE DATA ASLI (TERSIMPAN DI LOCALSTORAGE v10)
+  // STATE DATA ASLI (TERSIMPAN DI LOCALSTORAGE v11)
   // --------------------------------------------------------------------------
   const [usageMode, setUsageMode] = useState(() => {
-    return localStorage.getItem('ishlah_terpadu_mode_v10') || 'lembaga';
+    return localStorage.getItem('ishlah_terpadu_mode_v11') || 'lembaga';
   });
 
   const [institutionName, setInstitutionName] = useState(() => {
-    return localStorage.getItem('ishlah_terpadu_institution_v10') || 'LPQQ INDONESIA';
+    return localStorage.getItem('ishlah_terpadu_institution_v11') || 'LPQQ INDONESIA';
   });
   const [institutionSubtitle, setInstitutionSubtitle] = useState(() => {
     return (
-      localStorage.getItem('ishlah_terpadu_inst_sub_v10') ||
-      'PROGRAM UNGGULAN AL-QUR\'AN • 2 JP/HARI (35 MENIT × 2)'
+      localStorage.getItem('ishlah_terpadu_inst_sub_v11') ||
+      'PROGRAM UNGGULAN LEVEL 3 (KHATAM • LANCAR • FASIH) • 2 JP/HARI (35m × 2)'
     );
   });
 
   const [programTrack, setProgramTrack] = useState(() => {
-    return localStorage.getItem('ishlah_terpadu_track_v10') || 'standar2Tahun';
+    return localStorage.getItem('ishlah_terpadu_track_v11') || 'unggulan1Tahun';
   });
 
   const [activeJuz, setActiveJuz] = useState(() => {
-    const saved = Number(localStorage.getItem('ishlah_terpadu_juz_v10'));
+    const saved = Number(localStorage.getItem('ishlah_terpadu_juz_v11'));
     return saved === 2 ? 2 : 1;
   });
 
   const [teachers, setTeachers] = useState(() => {
     try {
-      const saved = localStorage.getItem('ishlah_terpadu_teachers_v10');
+      const saved = localStorage.getItem('ishlah_terpadu_teachers_v11');
       return saved ? JSON.parse(saved) : [];
     } catch {
       return [];
@@ -1508,7 +1444,7 @@ export default function App() {
 
   const [currentUser, setCurrentUser] = useState(() => {
     try {
-      const saved = localStorage.getItem('ishlah_terpadu_user_v10');
+      const saved = localStorage.getItem('ishlah_terpadu_user_v11');
       return saved ? JSON.parse(saved) : null;
     } catch {
       return null;
@@ -1517,7 +1453,7 @@ export default function App() {
 
   const [unitProgress, setUnitProgress] = useState(() => {
     try {
-      const saved = localStorage.getItem('ishlah_terpadu_progress_v10');
+      const saved = localStorage.getItem('ishlah_terpadu_progress_v11');
       return saved ? JSON.parse(saved) : {};
     } catch {
       return {};
@@ -1526,7 +1462,7 @@ export default function App() {
 
   const [students, setStudents] = useState(() => {
     try {
-      const saved = localStorage.getItem('ishlah_terpadu_students_v10');
+      const saved = localStorage.getItem('ishlah_terpadu_students_v11');
       return saved ? JSON.parse(saved) : [];
     } catch {
       return [];
@@ -1540,7 +1476,7 @@ export default function App() {
   const [demoRole, setDemoRole] = useState('admin');
   const [demoInstName, setDemoInstName] = useState('LPQQ INDONESIA (Mode Simulasi)');
   const [demoInstSub, setDemoInstSub] = useState(
-    'PROGRAM UNGGULAN AL-QUR\'AN • 2 JP/HARI (35 MENIT × 2)'
+    'PROGRAM UNGGULAN LEVEL 3 (KHATAM • LANCAR • FASIH) • 2 JP/HARI (35m × 2)'
   );
   const [demoTeachers, setDemoTeachers] = useState(SANDBOX_TEACHERS);
   const [demoStudents, setDemoStudents] = useState(SANDBOX_STUDENTS);
@@ -1550,7 +1486,7 @@ export default function App() {
   // STATE NAVIGASI, MODUL PDF LOKAL & FORMULIR
   // --------------------------------------------------------------------------
   const [activeClass, setActiveClass] = useState(() => {
-    return localStorage.getItem('ishlah_terpadu_class_v10') || 'Halaqah 1 (Juz 1 • Dasar)';
+    return localStorage.getItem('ishlah_terpadu_class_v11') || 'Halaqah 1 (Juz 1 • Dasar)';
   });
 
   const hasAdmin = useMemo(() => {
@@ -1609,7 +1545,7 @@ export default function App() {
     return activeJuz === 1 ? KURIKULUM_ISHLAH_JUZ_1 : KURIKULUM_ISHLAH_JUZ_2;
   }, [activeJuz]);
 
-  const activeTrackInfo = JALUR_PROGRAM[programTrack] || JALUR_PROGRAM.standar2Tahun;
+  const activeTrackInfo = JALUR_PROGRAM[programTrack] || JALUR_PROGRAM.unggulan1Tahun;
 
   const formatPertemuanRange = (unit) => {
     const faktor = activeTrackInfo.faktor;
@@ -1618,7 +1554,8 @@ export default function App() {
     const count = end - start + 1;
     return {
       label: start === end ? `Pertemuan ke-${start}` : `Pertemuan ${start}–${end}`,
-      jumlah: `${count} Pertemuan (${count * 2} JP)`
+      jumlah: `${count} Pertemuan (${count * 2} JP)`,
+      count
     };
   };
 
@@ -1666,47 +1603,47 @@ export default function App() {
   }, [activeTeachers]);
 
   useEffect(() => {
-    localStorage.setItem('ishlah_terpadu_mode_v10', usageMode);
+    localStorage.setItem('ishlah_terpadu_mode_v11', usageMode);
   }, [usageMode]);
 
   useEffect(() => {
-    localStorage.setItem('ishlah_terpadu_institution_v10', institutionName);
+    localStorage.setItem('ishlah_terpadu_institution_v11', institutionName);
   }, [institutionName]);
 
   useEffect(() => {
-    localStorage.setItem('ishlah_terpadu_inst_sub_v10', institutionSubtitle);
+    localStorage.setItem('ishlah_terpadu_inst_sub_v11', institutionSubtitle);
   }, [institutionSubtitle]);
 
   useEffect(() => {
-    localStorage.setItem('ishlah_terpadu_track_v10', programTrack);
+    localStorage.setItem('ishlah_terpadu_track_v11', programTrack);
   }, [programTrack]);
 
   useEffect(() => {
-    localStorage.setItem('ishlah_terpadu_juz_v10', String(activeJuz));
+    localStorage.setItem('ishlah_terpadu_juz_v11', String(activeJuz));
   }, [activeJuz]);
 
   useEffect(() => {
-    localStorage.setItem('ishlah_terpadu_teachers_v10', JSON.stringify(teachers));
+    localStorage.setItem('ishlah_terpadu_teachers_v11', JSON.stringify(teachers));
   }, [teachers]);
 
   useEffect(() => {
     if (currentUser) {
-      localStorage.setItem('ishlah_terpadu_user_v10', JSON.stringify(currentUser));
+      localStorage.setItem('ishlah_terpadu_user_v11', JSON.stringify(currentUser));
     } else {
-      localStorage.removeItem('ishlah_terpadu_user_v10');
+      localStorage.removeItem('ishlah_terpadu_user_v11');
     }
   }, [currentUser]);
 
   useEffect(() => {
-    localStorage.setItem('ishlah_terpadu_class_v10', activeClass);
+    localStorage.setItem('ishlah_terpadu_class_v11', activeClass);
   }, [activeClass]);
 
   useEffect(() => {
-    localStorage.setItem('ishlah_terpadu_progress_v10', JSON.stringify(unitProgress));
+    localStorage.setItem('ishlah_terpadu_progress_v11', JSON.stringify(unitProgress));
   }, [unitProgress]);
 
   useEffect(() => {
-    localStorage.setItem('ishlah_terpadu_students_v10', JSON.stringify(students));
+    localStorage.setItem('ishlah_terpadu_students_v11', JSON.stringify(students));
   }, [students]);
 
   useEffect(() => {
@@ -1767,11 +1704,12 @@ export default function App() {
     }
   };
 
-  // Masuk ke Mode Simulasi / Tutorial (Tanpa Mendaftar Admin)
   const handleStartDemoTutorial = () => {
     setDemoRole('admin');
     setDemoInstName('LPQQ INDONESIA (Mode Simulasi)');
-    setDemoInstSub('PROGRAM UNGGULAN AL-QUR\'AN • 2 JP/HARI (35 MENIT × 2)');
+    setDemoInstSub(
+      'PROGRAM UNGGULAN LEVEL 3 (KHATAM • LANCAR • FASIH) • 2 JP/HARI (35m × 2)'
+    );
     setDemoTeachers(SANDBOX_TEACHERS);
     setDemoStudents(SANDBOX_STUDENTS);
     setDemoProgress(SANDBOX_PROGRESS);
@@ -1782,7 +1720,7 @@ export default function App() {
     setActiveStep('silabus');
     setIsDemoMode(true);
     showToast(
-      'Mode Simulasi aktif! Anda bebas mencoba seluruh fitur Juz 1 & Juz 2 tanpa mengunci pendaftaran Admin.'
+      'Mode Simulasi aktif! Silakan jelajahi Silabus Unggulan 1 Tahun, RPP Anti-Jenuh 70 Menit & Kontrol Level 3.'
     );
   };
 
@@ -1857,8 +1795,8 @@ export default function App() {
           : 'SDIT / LPQQ INDONESIA');
       const finalSub =
         regModeChoice === 'perorangan'
-          ? 'Bimbingan Perorangan / Privat • 2 JP/Hari (35 Menit × 2)'
-          : 'PROGRAM UNGGULAN AL-QUR\'AN • 2 JP/HARI (35 MENIT × 2)';
+          ? 'Bimbingan Privat Level 3 (Khatam • Lancar • Fasih) • 2 JP/Hari (35m × 2)'
+          : 'PROGRAM UNGGULAN LEVEL 3 (KHATAM • LANCAR • FASIH) • 2 JP/HARI (35m × 2)';
 
       const primaryAdmin = {
         id: `g-admin-${Date.now()}`,
@@ -2029,7 +1967,6 @@ export default function App() {
     showToast(`Status Materi (${activeClass}) diubah menjadi "${newStatus}"`);
   };
 
-  // Statistik Ketuntasan Juz Aktif pada Halaqah / Rombel Aktif
   const halaqahStats = useMemo(() => {
     const classMap = activeProgress[activeClass] || {};
     let tuntas = 0;
@@ -2044,7 +1981,6 @@ export default function App() {
     return { tuntas, berjalan, total, percent };
   }, [activeProgress, activeClass, activeCurriculum]);
 
-  // Daftar Tahap Unik pada Juz Aktif
   const availableTahapList = useMemo(() => {
     return Array.from(new Set(activeCurriculum.map((u) => u.tahap)));
   }, [activeCurriculum]);
@@ -2071,8 +2007,8 @@ export default function App() {
       kelas: activeClass,
       juz: defaultJuz,
       halaman: 1,
-      status: 'Lancar / Naik',
-      catatan: "Mulai bimbingan intensif 2 JP/hari bersama Mu'allim",
+      status: 'Level 3: Lancar & Fasih (Naik)',
+      catatan: "Mulai bimbingan Program Unggulan Level 3 (2 JP/hari) bersama Mu'allim",
       penyimak: activeUser.name,
       tanggal: shortDate
     };
@@ -2114,7 +2050,7 @@ export default function App() {
 
   const handleCopyWA = (student) => {
     const juzNum = student.juz || 1;
-    const textWA = `*LAPORAN TALAQQI AL-QUR'AN (${activeInstName.toUpperCase()})*\nAssalamu'alaikum Wr. Wb. Wali dari ananda/peserta *${student.nama}* (${student.kelas}).\n\nBerikut catatan capaian belajar mengaji hari ini (${student.tanggal}):\n• *Capaian Buku:* Al-Ishlah Juz ${juzNum} Halaman ${student.halaman}\n• *Hasil Simakan:* ${student.status}\n• *Catatan Mu'allim:* ${student.catatan || 'Alhamdulillah lancar, pertahankan ketepatan tajwid, makhraj, dan kelantangan suara.'}\n• *Guru Penyimak:* ${student.penyimak}\n\nMohon pendampingan muroja'ah di rumah selama 10–15 menit agar bacaan semakin fasih. Jazakumullahu Khairan.`;
+    const textWA = `*LAPORAN TALAQQI PROGRAM UNGGULAN AL-QUR'AN (${activeInstName.toUpperCase()})*\nAssalamu'alaikum Wr. Wb. Wali dari ananda/peserta *${student.nama}* (${student.kelas}).\n\nBerikut evaluasi capaian mengaji hari ini (${student.tanggal}) menuju *Target Level 3 (Khatam • Lancar • Fasih)*:\n• *Capaian Buku:* Al-Ishlah Juz ${juzNum} Halaman ${student.halaman}\n• *Evaluasi Kefasihan:* ${student.status}\n• *Catatan Mu'allim:* ${student.catatan || 'Alhamdulillah lancar dan fasih sesuai makhraj serta tajwid.'}\n• *Guru Penyimak:* ${student.penyimak}\n\nMohon pendampingan muroja'ah di rumah selama 10–15 menit agar makhraj dan kelancaran semakin kokoh. Jazakumullahu Khairan.`;
 
     try {
       navigator.clipboard.writeText(textWA);
@@ -2128,7 +2064,7 @@ export default function App() {
 
   const handleExportBackup = () => {
     const payload = {
-      app: 'Portal Terpadu Metode Al-Ishlah Juz 1 & Juz 2',
+      app: 'Portal Terpadu Metode Al-Ishlah Juz 1 & Juz 2 (Program Unggulan Level 3)',
       exportedAt: new Date().toISOString(),
       usageMode,
       programTrack,
@@ -2144,7 +2080,7 @@ export default function App() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `backup-ishlah-juz1-2-${activeInstName.toLowerCase().replace(/\s+/g, '-')}.json`;
+    a.download = `backup-ishlah-level3-${activeInstName.toLowerCase().replace(/\s+/g, '-')}.json`;
     a.click();
     URL.revokeObjectURL(url);
     showToast('File cadangan data (.json) berhasil diunduh!');
@@ -2210,31 +2146,31 @@ export default function App() {
     return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
   };
 
-  // 5 Fase Waktu Otomatis untuk Sesi 2 JP × 35 Menit (70 Menit)
+  // 5 Fase Waktu Otomatis Anti-Jenuh untuk Sesi 2 JP × 35 Menit (70 Menit)
   const activeTimerPhase = useMemo(() => {
     const elapsedMin = Math.floor((70 * 60 - secondsLeft) / 60);
     if (elapsedMin < 10)
       return {
-        label: "Tahap 1: Pembukaan, Doa & Muroja'ah Klasikal (Menit 0–10 • 10 Menit)",
+        label: "Fase 1: Pembukaan & Muroja'ah Estafet Berantai (Menit 0–10 • 10m)",
         color: 'text-[#063B29] bg-[#DCFCE7]'
       };
     if (elapsedMin < 25)
       return {
-        label: 'Tahap 2: Talqin & Klasikal Tahqiq Suara Lantang (Menit 10–25 • 15 Menit)',
+        label: 'Fase 2: Talqin Multi-Sensori & Game "Telinga Tajam" (Menit 10–25 • 15m)',
         color: 'text-[#FFFDF9] bg-[#0A5C40]'
       };
     if (elapsedMin < 55)
       return {
-        label: 'Tahap 3: Talaqqi Privat Satu per Satu & Peer-Drill (Menit 25–55 • 30 Menit)',
+        label: 'Fase 3: Talaqqi Privat Level 3 & Tutor Sebaya Aktif (Menit 25–55 • 30m)',
         color: 'text-[#042F21] bg-[#D1FAE5]'
       };
     if (elapsedMin < 65)
       return {
-        label: 'Tahap 4: Pendalaman Makhroj, Tajwid & Hafalan Doa (Menit 55–65 • 10 Menit)',
+        label: 'Fase 4: Tantangan Baris Acak (Random Drill) & Doa (Menit 55–65 • 10m)',
         color: 'text-[#063B29] bg-[#DCFCE7]'
       };
     return {
-      label: 'Tahap 5: Evaluasi Harian, Kartu Kontrol & Penutup (Menit 65–70 • 5 Menit)',
+      label: 'Fase 5: Refleksi Makhraj, Bintang Kefasihan & Penutup (Menit 65–70 • 5m)',
       color: 'text-[#FFFDF9] bg-[#063B29]'
     };
   }, [secondsLeft]);
@@ -2261,7 +2197,7 @@ export default function App() {
             </div>
             <div>
               <span className="text-xs uppercase tracking-widest text-[#A7F3D0] font-bold block">
-                {institutionName} . {institutionSubtitle}
+                {institutionName} • PROGRAM UNGGULAN LEVEL 3
               </span>
               <h1 className="text-lg sm:text-xl font-extrabold text-[#FFFDF9] tracking-tight">
                 Portal Terpadu Metode Al-Ishlah — Juz 1 & Juz 2
@@ -2285,10 +2221,10 @@ export default function App() {
         </div>
 
         <div className="max-w-6xl w-full mx-auto my-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-6 text-[#FFFDF9] space-y-6">
+          <div className="lg:col-span-6 text-[#FFFDF9] space-y-5">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#ECF5F0]/15 border border-[#A7F3D0]/35 text-[#A7F3D0] text-xs font-semibold">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Kurikulum Terpadu Juz 1 (Hal. 1–40) & Juz 2 (Hal. 1–48)</span>
+              <Target className="w-3.5 h-3.5 text-[#FDE68A]" />
+              <span>Standar Target Level 3: Khatam Modul • Lancar • Fasih</span>
             </div>
 
             <h2 className="text-3xl sm:text-4xl font-extrabold leading-tight">
@@ -2297,23 +2233,42 @@ export default function App() {
             </h2>
 
             <p className="text-[#D1FAE5] text-sm sm:text-base leading-relaxed">
-              Satu portal mengajar lengkap untuk menuntaskan{' '}
-              <strong className="text-[#FFFDF9]">Metode Al-Ishlah Juz 1 & Juz 2</strong> secara{' '}
-              <strong className="text-[#FFFDF9]">lancar dan fasih</strong> dalam{' '}
-              <strong className="text-[#FFFDF9]">1–2 tahun (maksimal 3 tahun)</strong>. Modul
-              buku tertanam langsung di aplikasi tanpa bergantung tautan cloud eksternal.
+              Dirancang khusus untuk menuntaskan{' '}
+              <strong className="text-[#FFFDF9]">Al-Ishlah Juz 1 (Hal. 1–40) & Juz 2 (Hal. 1–48)</strong>{' '}
+              hingga peserta mencapai <strong className="text-[#FDE68A]">Target Level 3 (Khatam, Lancar, dan Fasih)</strong>{' '}
+              melalui metode pembelajaran aktif multi-sensori yang maksimal namun anti-jenuh.
             </p>
 
-            <div className="bg-white/10 backdrop-blur-md border border-[#A7F3D0]/40 rounded-2xl p-5 space-y-3.5">
+            {/* 3 Level Capaian Pembelajaran */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+              <div className="bg-black/25 border border-white/10 rounded-xl p-3 opacity-75">
+                <div className="font-bold text-white/70">Level 1 (Dasar)</div>
+                <div className="text-[11px] text-[#D1FAE5]/80 mt-0.5">
+                  Khatam modul, bacaan masih terbata-bata
+                </div>
+              </div>
+              <div className="bg-black/25 border border-white/10 rounded-xl p-3 opacity-85">
+                <div className="font-bold text-white/85">Level 2 (Menengah)</div>
+                <div className="text-[11px] text-[#D1FAE5]/90 mt-0.5">
+                  Khatam modul & lancar, tetapi belum fasih
+                </div>
+              </div>
+              <div className="bg-[#ECF5F0]/15 border-2 border-[#FDE68A] rounded-xl p-3 shadow-md">
+                <div className="font-extrabold text-[#FDE68A] flex items-center gap-1">
+                  <Award className="w-3.5 h-3.5" />
+                  <span>Level 3 (Unggulan)</span>
+                </div>
+                <div className="text-[11px] text-[#FFFDF9] font-semibold mt-0.5">
+                  Khatam modul, LANCAR & FASIH bacaannya
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-white/10 backdrop-blur-md border border-[#A7F3D0]/40 rounded-2xl p-5 space-y-3">
               <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#FDE68A]">
                 <Eye className="w-4 h-4" />
-                <span>Ingin Mencoba Silabus Juz 1 & 2 Serta RPP 70 Menit Lebih Dulu?</span>
+                <span>Coba Portal & RPP Anti-Jenuh 70 Menit Tanpa Daftar Admin</span>
               </div>
-              <p className="text-xs text-[#D1FAE5] leading-relaxed">
-                Klik tombol di bawah untuk langsung masuk ke ruang tutorial dengan data contoh.
-                Mode ini <strong className="text-[#FFFDF9]">tidak mendaftarkan Admin</strong>{' '}
-                sehingga hak pendaftaran Admin Utama tetap aman milik Anda.
-              </p>
               <button
                 type="button"
                 onClick={handleStartDemoTutorial}
@@ -2325,17 +2280,13 @@ export default function App() {
             </div>
 
             {hasAdmin && (
-              <div className="bg-black/25 border border-white/15 rounded-2xl p-4 text-xs text-[#D1FAE5] space-y-2">
+              <div className="bg-black/25 border border-white/15 rounded-2xl p-4 text-xs text-[#D1FAE5] space-y-1.5">
                 <div className="font-bold text-[#FDE68A]">
                   Status Portal Resmi: Admin Utama Sudah Aktif
                 </div>
                 <p>
                   • <strong className="text-[#FFFDF9]">Admin Utama:</strong>{' '}
                   {primaryAdminInfo?.name}
-                </p>
-                <p>
-                  • Calon guru baru dapat mendaftar lewat tab <em>Daftar Guru Baru</em> untuk
-                  disetujui Admin.
                 </p>
               </div>
             )}
@@ -2622,7 +2573,7 @@ export default function App() {
         </div>
 
         <div className="max-w-6xl w-full mx-auto text-center text-xs text-[#D1FAE5]/80">
-          Metode Al-Ishlah Juz 1 (Hal. 1–40) & Juz 2 (Hal. 1–48) • Program Unggulan 2 JP / Hari (35 Menit × 2)
+          Metode Al-Ishlah Juz 1 (Hal. 1–40) & Juz 2 (Hal. 1–48) • Program Unggulan Level 3 (Khatam • Lancar • Fasih) • 2 JP / Hari (35 Menit × 2)
         </div>
       </div>
     );
@@ -2648,7 +2599,7 @@ export default function App() {
                 Buku Al-Ishlah Juz {activeJuz} — {currentUnit.judul}
               </h2>
               <p className="text-[11px] text-[#D1FAE5]">
-                Mu'allim: {activeUser.name} • Acuan Halaman:{' '}
+                Mu'allim: {activeUser.name} • Standar Target Level 3 (Lancar & Fasih) •{' '}
                 <strong className="text-[#FDE68A]">{currentUnit.halaman}</strong>
               </p>
             </div>
@@ -2664,7 +2615,6 @@ export default function App() {
           </button>
         </div>
 
-        {/* Kartu Peraga Cepat di Atas Layar Proyektor */}
         <div className="bg-[#084732] px-6 py-3 border-b border-[#A7F3D0]/20 flex flex-col md:flex-row items-center justify-between gap-3">
           <div className="text-xs text-[#FDE68A] font-bold">
             Motto: "{currentUnit.motto}"
@@ -3206,15 +3156,15 @@ export default function App() {
                 {
                   id: 'silabus',
                   step: '1',
-                  label: `Silabus Pertemuan Juz ${activeJuz}`,
+                  label: `Silabus Unggulan Juz ${activeJuz}`,
                   sub: activeJuz === 1 ? '4 Tahap (Hal. 1–40)' : '4 Tahap (Hal. 1–48)',
                   icon: BookOpen
                 },
                 {
                   id: 'rpp',
                   step: '2',
-                  label: 'RPP 2 JP / Hari (70 Menit)',
-                  sub: `Juz ${activeJuz} • ${currentPertemuanInfo.label} (${currentUnit.halaman})`,
+                  label: 'RPP 2 JP / Hari (70m)',
+                  sub: `Skenario Anti-Jenuh Level 3 (${currentUnit.halaman})`,
                   icon: FileText
                 },
                 {
@@ -3227,8 +3177,8 @@ export default function App() {
                 {
                   id: 'kontrol',
                   step: '4',
-                  label: 'Kontrol Talaqqi',
-                  sub: `Peserta ${activeClass}`,
+                  label: 'Kontrol Level 3',
+                  sub: `Evaluasi ${activeClass}`,
                   icon: Users
                 }
               ].map((nav, idx, arr) => {
@@ -3292,8 +3242,8 @@ export default function App() {
                     <span className="px-2.5 py-0.5 rounded-md bg-[#0A5C40] text-[#FFFDF9] text-xs font-extrabold">
                       BUKU AL-ISHLAH JUZ {activeJuz} ({activeJuz === 1 ? 'HAL. 1–40' : 'HAL. 1–48'})
                     </span>
-                    <span className="px-2.5 py-0.5 rounded-md bg-[#E6F4EC] text-[#053525] text-xs font-bold">
-                      {activeClass}
+                    <span className="px-2.5 py-0.5 rounded-md bg-[#053525] text-[#FDE68A] text-xs font-bold">
+                      TARGET LEVEL 3: KHATAM • LANCAR • FASIH
                     </span>
                     <span className="text-xs text-[#134E3A] font-medium">
                       {todayFormatted}
@@ -3303,8 +3253,9 @@ export default function App() {
                     Silabus Program Unggulan — Al-Ishlah Juz {activeJuz}
                   </h2>
                   <p className="text-xs sm:text-sm text-[#134E3A]">
-                    Alokasi harian <strong>2 JP × 35 Menit (70 Menit/Hari)</strong>. Pilih jalur
-                    target khatam di bawah ini untuk menghitung otomatis jumlah pertemuan tiap unit.
+                    Alokasi harian <strong>2 JP × 35 Menit (70 Menit/Hari)</strong>. Ritme
+                    pertemuan disusun proporsional agar tuntas <strong>Lancar & Fasih (Level 3)</strong>{' '}
+                    dan peserta tidak jenuh mengulang halaman terlalu lama.
                   </p>
                 </div>
 
@@ -3323,7 +3274,7 @@ export default function App() {
                   </div>
                   <div className="flex items-center justify-between text-[11px] text-[#134E3A]">
                     <span>
-                      Tuntas: <strong>{halaqahStats.tuntas}/{halaqahStats.total}</strong> Unit
+                      Tuntas Level 3: <strong>{halaqahStats.tuntas}/{halaqahStats.total}</strong> Unit
                     </span>
                     <span>
                       Berjalan: <strong>{halaqahStats.berjalan}</strong> Unit
@@ -3336,7 +3287,7 @@ export default function App() {
               <div className="pt-3 border-t border-[#E6F4EC] space-y-2.5">
                 <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#053525]">
                   <Calendar className="w-4 h-4 text-[#0A5C40]" />
-                  <span>Pilih Jalur Target Khatam (Otomatis Menghitung Pertemuan Tiap Unit):</span>
+                  <span>Pilih Jalur Target Khatam Modul (Otomatis Menghitung Pertemuan Tiap Unit):</span>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
@@ -3365,7 +3316,7 @@ export default function App() {
                           )}
                         </div>
                         <p
-                          className={`text-[11px] mt-1 ${
+                          className={`text-[11px] mt-1 leading-relaxed ${
                             isSelected ? 'text-[#D1FAE5]' : 'text-[#134E3A]'
                           }`}
                         >
@@ -3378,7 +3329,7 @@ export default function App() {
               </div>
             </div>
 
-            {/* Filter Tahap & Switcher Juz */}
+            {/* Filter Tahap */}
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap items-center gap-1.5 bg-[#FFFDF9] p-1.5 rounded-xl border border-[#C6DFD2] shadow-sm">
                 <button
@@ -3411,8 +3362,7 @@ export default function App() {
               <div className="text-xs text-[#134E3A] flex items-center gap-1.5">
                 <Award className="w-4 h-4 text-[#0A5C40]" />
                 <span>
-                  Kartu berbingkai tegas menandakan{' '}
-                  <strong>Titik Evaluasi / Munaqosyah Tahap</strong>
+                  Kartu berbingkai tegas = <strong>Titik Evaluasi Kefasihan Level 3</strong>
                 </span>
               </div>
             </div>
@@ -3464,7 +3414,7 @@ export default function App() {
                       {unit.milestone && (
                         <div className="mb-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#053525] text-[#FDE68A] text-[11px] font-extrabold">
                           <Award className="w-3.5 h-3.5" />
-                          <span>EVALUASI KETUNTASAN TAHAP</span>
+                          <span>EVALUASI KEFASIHAN LEVEL 3</span>
                         </div>
                       )}
 
@@ -3491,7 +3441,7 @@ export default function App() {
                         >
                           <option value="Belum Mulai">Belum Mulai</option>
                           <option value="Sedang Berjalan">Sedang Berjalan</option>
-                          <option value="Tuntas">Tuntas</option>
+                          <option value="Tuntas">Tuntas (Level 3)</option>
                         </select>
                       </div>
 
@@ -3535,7 +3485,7 @@ export default function App() {
           </div>
         )}
 
-        {/* LANGKAH 2: RPP DIGITAL DURASI 2 JP (35 MENIT × 2 = 70 MENIT) & LIVE TIMER */}
+        {/* LANGKAH 2: RPP DIGITAL ANTI-JENUH & BERORIENTASI KEFASIHAN LEVEL 3 (2 JP × 35m = 70m) */}
         {activeStep === 'rpp' && (
           <div className="space-y-6">
             <div className="no-print bg-[#FFFDF9] rounded-2xl p-4 sm:p-5 shadow-sm border border-[#C6DFD2] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
@@ -3636,13 +3586,13 @@ export default function App() {
               className={`no-print px-4 py-2.5 rounded-xl text-xs font-bold flex flex-wrap items-center justify-between gap-2 border border-[#A7CEBA] ${activeTimerPhase.color}`}
             >
               <span>{activeTimerPhase.label}</span>
-              <span>Alokasi Harian: 70 Menit (2 JP × 35 Menit)</span>
+              <span>Target Mutlak: Level 3 (Khatam + Lancar + Fasih)</span>
             </div>
 
             <div className="print-container bg-[#FFFDF9] rounded-3xl p-6 sm:p-10 shadow-sm border border-[#C6DFD2] space-y-6">
               <div className="border-b-2 border-[#0A5C40] pb-4 text-center space-y-1">
                 <div className="text-xs font-extrabold uppercase tracking-widest text-[#134E3A]">
-                  Rencana Pelaksanaan Pembelajaran (RPP) Harian — Program Unggulan Al-Qur'an
+                  Rencana Pelaksanaan Pembelajaran (RPP) Harian — Program Unggulan Level 3
                 </div>
                 <h2 className="text-xl sm:text-2xl font-extrabold text-[#062E20]">
                   METODE AL-ISHLAH — JUZ {activeJuz} ({currentUnit.halaman.toUpperCase()})
@@ -3680,13 +3630,13 @@ export default function App() {
                     <span className="font-bold text-[#062E20]">{currentUnit.judul}</span>
                   </div>
                   <div className="flex justify-between border-b border-[#C6DFD2] pb-1">
-                    <span className="text-[#134E3A]">Acuan Buku:</span>
+                    <span className="text-[#134E3A]">Standar Kelulusan:</span>
                     <span className="font-bold text-[#0A5C40]">
-                      Buku Al-Ishlah Juz {activeJuz} ({currentUnit.halaman})
+                      Level 3 (Lancar & Fasih)
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-[#134E3A]">Alokasi Pertemuan:</span>
+                    <span className="text-[#134E3A]">Alokasi Harian:</span>
                     <span className="font-semibold text-[#062E20]">
                       2 JP / Hari (35 Menit × 2 = 70 Menit)
                     </span>
@@ -3697,7 +3647,7 @@ export default function App() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="p-4 rounded-2xl border border-[#C6DFD2] bg-[#F4FAF6]">
                   <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#0A5C40] mb-1.5">
-                    A. Tujuan Pembelajaran (TP)
+                    A. Tujuan Pembelajaran (Standar Level 3)
                   </h3>
                   <p className="text-xs sm:text-sm text-[#062E20] leading-relaxed">
                     {currentUnit.tujuan}
@@ -3714,110 +3664,157 @@ export default function App() {
                 </div>
               </div>
 
+              {/* SKENARIO MULTI-PERTEMUAN AGAR TIDAK MONOTON & ANTI-JENUH */}
+              <div className="bg-[#053525] text-[#FFFDF9] rounded-2xl p-4 sm:p-5 space-y-3">
+                <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#FDE68A]">
+                  <Zap className="w-4 h-4" />
+                  <span>
+                    C. Strategi Variasi Sesi Multi-Pertemuan (Menjaga Konsentrasi & Anti-Jenuh)
+                  </span>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                  <div className="bg-white/10 rounded-xl p-3.5 border border-white/15 space-y-1">
+                    <div className="font-extrabold text-[#FDE68A]">
+                      Pertemuan Hari ke-1: Pembentukan Makhraj & Talqin Tahqiq
+                    </div>
+                    <p className="text-[#D1FAE5] leading-relaxed">
+                      Fokus utama pada <strong>ketepatan titik keluar huruf (makhraj)</strong> dan{' '}
+                      <strong>ukuran ketukan harakat/mad</strong> secara perlahan dan lantang.
+                      Guru mendemonstrasikan gerak mulut/lidah secara visual, dilanjutkan bacaan
+                      berantai kelompok.
+                    </p>
+                  </div>
+                  <div className="bg-white/10 rounded-xl p-3.5 border border-white/15 space-y-1">
+                    <div className="font-extrabold text-[#FDE68A]">
+                      Pertemuan Hari ke-2 (Pemantapan): Kelancaran, Game "Telinga Tajam" & Uji Acak
+                    </div>
+                    <p className="text-[#D1FAE5] leading-relaxed">
+                      Tidak mengulang cara yang sama: guru menggelar{' '}
+                      <strong>Permainan "Telinga Tajam"</strong> (menebak bacaan Level 2 yang kurang
+                      fasih vs. Level 3 yang fasih), <strong>Tantangan Baris Acak</strong> (bawah ke
+                      atas), dan <strong>Simakan Kelulusan Level 3</strong>.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
               <div>
                 <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#053525] mb-3">
-                  C. Langkah-Langkah Pembelajaran Harian 2 JP (35 Menit × 2 = 70 Menit)
+                  D. Langkah-Langkah Pembelajaran Aktif Harian 2 JP (35 Menit × 2 = 70 Menit)
                 </h3>
                 <div className="overflow-x-auto border border-[#C6DFD2] rounded-2xl">
                   <table className="w-full text-left text-xs sm:text-sm">
                     <thead className="bg-[#0A5C40] text-[#FFFDF9]">
                       <tr>
-                        <th className="py-3 px-4 font-bold w-52">Tahap & Alokasi Waktu</th>
+                        <th className="py-3 px-4 font-bold w-56">Fase & Alokasi Waktu</th>
                         <th className="py-3 px-4 font-bold">
-                          Aktivitas Mu'allim & Peserta Didik
+                          Aktivitas Terstruktur Mu'allim & Peserta Didik (Anti-Jenuh)
                         </th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-[#C6DFD2]">
                       <tr>
                         <td className="py-3.5 px-4 font-bold text-[#053525] bg-[#F4FAF6] align-top">
-                          1. Pembukaan & Muroja'ah Klasikal
+                          1. Pembukaan & Muroja'ah Estafet Berantai
                           <span className="block text-xs font-normal text-[#134E3A] mt-0.5">
                             10 Menit (Menit 0–10)
                           </span>
                         </td>
                         <td className="py-3.5 px-4 text-[#062E20] space-y-1">
                           <p>
-                            • Mu'allim membuka majelis dengan salam, doa pembuka belajar Al-Qur'an,
-                            ikrar niat, dan <em>muroja'ah</em> halaman sebelumnya secara serempak.
+                            • Salam, doa pembuka belajar Al-Qur'an, dan ikrar target{' '}
+                            <em>"Baca Lantang, Lancar, dan Fasih"</em>.
                           </p>
-                          <p>• Ringkasan Materi: {currentUnit.ringkasan}</p>
+                          <p>
+                            • <strong>Teknik Muroja'ah Estafet:</strong> Peserta menyambung bacaan
+                            halaman sebelumnya secara estafet per baris (peserta A baris 1, peserta B
+                            baris 2) agar seluruh kelas fokus dan siap sejak menit pertama.
+                          </p>
+                          <p className="text-xs text-[#134E3A]">
+                            • Ringkasan Materi Unit: {currentUnit.ringkasan}
+                          </p>
                         </td>
                       </tr>
                       <tr>
                         <td className="py-3.5 px-4 font-bold text-[#053525] bg-[#ECF5F0]/70 align-top">
-                          2. Talqin & Klasikal Tahqiq
+                          2. Talqin Multi-Sensori & Game "Telinga Tajam"
                           <span className="block text-xs font-normal text-[#134E3A] mt-0.5">
                             15 Menit (Menit 10–25)
                           </span>
                         </td>
                         <td className="py-3.5 px-4 text-[#062E20] space-y-1">
                           <p>
-                            • Mu'allim menampilkan materi <strong>{currentUnit.halaman}</strong>{' '}
-                            dari Modul Tertanam Juz {activeJuz} di proyektor.
+                            • <strong>Visual–Auditori–Kinestetik:</strong> Mu'allim menampilkan{' '}
+                            <strong>{currentUnit.halaman}</strong> di proyektor, mencontohkan tiap
+                            kata secara <em>tahqiq</em> dengan suara lantang sambil mengayunkan{' '}
+                            <strong>ketukan jari</strong> (1 ketukan harakat pendek, 2–6 ketukan
+                            mad/ghunnah).
                           </p>
                           <p>
-                            • Mu'allim mencontohkan pelafalan tiap baris secara <em>tahqiq</em>{' '}
-                            dengan suara lantang, lalu peserta menirukan bersama minimal 3 kali pengulangan.
+                            • <strong>Game "Telinga Tajam" (Anti-Jenuh):</strong> Mu'allim
+                            membacakan 2 versi lafadz (satu versi Level 2 yang kurang tepat makhraj/mad-nya,
+                            satu versi Level 3 yang fasih); peserta mengangkat tangan menebak mana
+                            yang benar dan mempraktikkannya bersama.
                           </p>
                           <p className="text-xs text-[#0A5C40] font-semibold">
-                            • Panduan Kefasihan Mu'allim: {currentUnit.panduanMuallim}
+                            • Kunci Kefasihan Mu'allim: {currentUnit.panduanMuallim}
                           </p>
                         </td>
                       </tr>
                       <tr>
                         <td className="py-3.5 px-4 font-bold text-[#053525] bg-[#F4FAF6] align-top">
-                          3. Talaqqi Privat (Satu per Satu)
+                          3. Talaqqi Privat Presisi & Tutor Sebaya (Simak-Koreksi)
                           <span className="block text-xs font-normal text-[#134E3A] mt-0.5">
                             30 Menit (Menit 25–55)
                           </span>
                         </td>
                         <td className="py-3.5 px-4 text-[#062E20] space-y-1">
                           <p>
-                            • Setiap peserta maju berhadapan langsung dengan Mu'allim untuk
-                            menyetorkan bacaan <strong>{currentUnit.halaman}</strong> secara teliti.
+                            • <strong>Talaqqi Privat Ketat (Standar Level 3):</strong> Peserta maju
+                            satu per satu menyetorkan <strong>{currentUnit.halaman}</strong> di
+                            hadapan Mu'allim. Peserta hanya dinaikkan ke halaman berikutnya apabila
+                            memenuhi kriteria <strong>Level 3 (Lancar & Fasih)</strong>.
                           </p>
                           <p>
-                            • Peserta yang menunggu giliran melakukan baca-simak berpasangan
-                            (<em>peer-drill</em>) agar lisan aktif berlatih sepanjang sesi.
-                          </p>
-                          <p>
-                            • Mu'allim mencatat capaian (<em>Lancar/Naik</em> atau{' '}
-                            <em>Mengulang</em>) di tab Kontrol Talaqqi.
+                            • <strong>Sistem Tutor Sebaya (Menghilangkan Bosan Menunggu):</strong>{' '}
+                            Peserta yang belum/sudah maju dipasangkan 2-2 (<em>Simak-Koreksi</em>);
+                            1 anak membaca lantang dengan ketukan jari, pasangannya menyimak sambil
+                            menunjuk huruf sehingga lisan seluruh anak terus aktif berlatih.
                           </p>
                         </td>
                       </tr>
                       <tr>
                         <td className="py-3.5 px-4 font-bold text-[#053525] bg-[#ECF5F0]/70 align-top">
-                          4. Pendalaman Makhroj & Doa
+                          4. Tantangan Baris Acak (Random Drill) & Praktik Doa
                           <span className="block text-xs font-normal text-[#134E3A] mt-0.5">
                             10 Menit (Menit 55–65)
                           </span>
                         </td>
                         <td className="py-3.5 px-4 text-[#062E20] space-y-1">
                           <p>
-                            • Latihan identifikasi hukum bacaan secara acak di kartu peraga/proyektor
-                            untuk memastikan pemahaman kaidah tajwid & makhraj.
+                            • <strong>Tantangan Acak Anti-Hafal Urutan:</strong> Mu'allim menunjuk
+                            kata secara acak (dari bawah ke atas atau kolom tengah) di proyektor;
+                            peserta berlomba membacanya secara fasih dalam 3 detik.
                           </p>
                           <p>
-                            • Pembiasaan hafalan doa harian atau ayat pilihan pada modul.
+                            • Pembiasaan hafalan doa harian atau surat pendek secara klasikal bersemangat.
                           </p>
                         </td>
                       </tr>
                       <tr>
                         <td className="py-3.5 px-4 font-bold text-[#053525] bg-[#F4FAF6] align-top">
-                          5. Evaluasi & Penutup Majelis
+                          5. Refleksi Makhraj, Bintang Kefasihan & Penutup
                           <span className="block text-xs font-normal text-[#134E3A] mt-0.5">
                             5 Menit (Menit 65–70)
                           </span>
                         </td>
                         <td className="py-3.5 px-4 text-[#062E20] space-y-1">
                           <p>
-                            • Mu'allim mengulas makhroj atau kaidah yang paling sering keliru selama
-                            sesi talaqqi.
+                            • Mu'allim mengulas 1 titik makhraj/tajwid paling krusial hari ini dan
+                            memberikan apresiasi <em>"Bintang Kefasihan Level 3"</em>.
                           </p>
                           <p>
-                            • Pengiriman laporan WhatsApp kepada wali peserta dan doa penutup majelis.
+                            • Pengiriman laporan capaian WhatsApp kepada wali peserta dan doa penutup majelis.
                           </p>
                         </td>
                       </tr>
@@ -3901,12 +3898,11 @@ export default function App() {
                 onClick={() => setActiveStep('kontrol')}
                 className="flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#0A5C40] hover:bg-[#053525] text-[#FFFDF9] text-xs font-bold transition-all cursor-pointer"
               >
-                <span>Lanjut ke Kontrol Talaqqi</span>
+                <span>Lanjut ke Kontrol Level 3</span>
                 <ChevronRight className="w-4 h-4" />
               </button>
             </div>
 
-            {/* Banner Kartu Peraga Digital Tertanam */}
             <div className="bg-gradient-to-r from-[#053525] to-[#0A5C40] text-[#FFFDF9] rounded-3xl p-5 sm:p-6 shadow-md space-y-4">
               <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                 <div className="space-y-2 max-w-2xl">
@@ -3953,10 +3949,9 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Kotak Contoh Lafadz Arab Tertanam untuk Latihan Klasikal */}
               <div className="bg-black/25 border border-[#A7F3D0]/30 rounded-2xl p-4 space-y-1.5">
                 <div className="text-[11px] font-bold uppercase tracking-wider text-[#A7F3D0]">
-                  Peraga Contoh Bacaan & Latihan Klasikal ({currentUnit.halaman}):
+                  Peraga Contoh Bacaan & Tantangan Baris Acak ({currentUnit.halaman}):
                 </div>
                 <div
                   dir="rtl"
@@ -3967,7 +3962,6 @@ export default function App() {
               </div>
             </div>
 
-            {/* Frame Buku PDF Lokal Tertanam (Folder /public) */}
             <div className="bg-[#FFFDF9] rounded-3xl border border-[#C6DFD2] shadow-sm overflow-hidden">
               <div className="bg-[#F4FAF6] border-b border-[#C6DFD2] px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
                 <div className="space-y-0.5">
@@ -4013,7 +4007,7 @@ export default function App() {
           </div>
         )}
 
-        {/* LANGKAH 4: BUKU KONTROL TALAQQI PESERTA (MENDUKUNG JUZ 1 & JUZ 2) */}
+        {/* LANGKAH 4: BUKU KONTROL TALAQQI BERBASIS 3 LEVEL CAPAIAN */}
         {activeStep === 'kontrol' && (
           <div className="space-y-6">
             <div className="bg-[#FFFDF9] rounded-2xl p-5 sm:p-6 shadow-sm border border-[#C6DFD2] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
@@ -4022,17 +4016,17 @@ export default function App() {
                   <span className="px-2.5 py-0.5 rounded-md bg-[#0A5C40] text-[#FFFDF9] text-xs font-extrabold">
                     {activeClass}
                   </span>
-                  <span className="text-xs text-[#134E3A]">
-                    Penyimak: <strong>{activeUser.name}</strong>
+                  <span className="px-2.5 py-0.5 rounded-md bg-[#053525] text-[#FDE68A] text-xs font-bold">
+                    Syarat Naik Halaman: Level 3 (Lancar & Fasih)
                   </span>
                 </div>
                 <h2 className="text-xl sm:text-2xl font-extrabold text-[#062E20]">
-                  Buku Kontrol Talaqqi & Laporan Wali Peserta (Juz 1 & Juz 2)
+                  Buku Kontrol Talaqqi & Evaluasi 3 Level (Juz 1 & Juz 2)
                 </h2>
                 <p className="text-xs sm:text-sm text-[#134E3A] mt-0.5">
-                  Catat jenjang buku (<strong>Juz 1 Hal. 1–40</strong> atau{' '}
-                  <strong>Juz 2 Hal. 1–48</strong>) dan hasil simakan harian pada{' '}
-                  <strong>{activeClass}</strong>.
+                  Peserta yang baru mencapai <strong>Level 1 (Terbata-bata)</strong> atau{' '}
+                  <strong>Level 2 (Lancar tapi belum fasih)</strong> ditandai <em>Ulang</em> hingga
+                  tuntas pada <strong>Level 3 (Lancar & Fasih)</strong>.
                 </p>
               </div>
 
@@ -4057,7 +4051,7 @@ export default function App() {
                 <div className="flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-[#E6F4EC] border border-[#A7CEBA] text-[#053525] text-xs font-semibold">
                   <Lock className="w-4 h-4 text-[#0A5C40] shrink-0" />
                   <span>
-                    Mode Guru: Anda dapat menilai talaqqi peserta (penambahan/penghapusan peserta oleh Admin).
+                    Mode Guru: Anda dapat menilai level kefasihan peserta.
                   </span>
                 </div>
               )}
@@ -4087,13 +4081,13 @@ export default function App() {
                   <thead className="bg-[#0A5C40] text-[#FFFDF9]">
                     <tr>
                       <th className="py-3.5 px-4 font-bold">Nama Peserta / Siswa</th>
-                      <th className="py-3.5 px-4 font-bold w-28 text-center">Buku Juz</th>
+                      <th className="py-3.5 px-4 font-bold w-24 text-center">Juz</th>
                       <th className="py-3.5 px-4 font-bold w-24 text-center">Halaman</th>
-                      <th className="py-3.5 px-4 font-bold w-40">Hasil Simakan</th>
+                      <th className="py-3.5 px-4 font-bold w-60">Capaian Level Kefasihan</th>
                       <th className="py-3.5 px-4 font-bold">
                         Catatan Tajwid / Makhroj
                       </th>
-                      <th className="py-3.5 px-4 font-bold">Penyimak Terakhir</th>
+                      <th className="py-3.5 px-4 font-bold">Penyimak</th>
                       <th className="py-3.5 px-4 font-bold text-center w-36">
                         {isAdmin ? 'Aksi & Laporan' : 'Laporan WA'}
                       </th>
@@ -4111,9 +4105,17 @@ export default function App() {
                       </tr>
                     ) : (
                       classStudents.map((student) => {
-                        const isLancar = student.status === 'Lancar / Naik';
+                        const isLevel3 = student.status.includes('Level 3');
+                        const isLevel2 = student.status.includes('Level 2');
                         const studentJuz = student.juz || 1;
                         const maxHal = studentJuz === 1 ? 40 : 48;
+
+                        const badgeStyle = isLevel3
+                          ? 'bg-emerald-100 text-emerald-950 border-emerald-400'
+                          : isLevel2
+                          ? 'bg-amber-50 text-amber-950 border-amber-300'
+                          : 'bg-rose-50 text-rose-900 border-rose-300';
+
                         return (
                           <tr
                             key={student.id}
@@ -4163,14 +4165,17 @@ export default function App() {
                                 onChange={(e) =>
                                   handleUpdateStudent(student.id, 'status', e.target.value)
                                 }
-                                className={`w-full font-bold text-xs px-2.5 py-1.5 rounded-lg border cursor-pointer focus:outline-none ${
-                                  isLancar
-                                    ? 'bg-emerald-100 text-emerald-950 border-emerald-400'
-                                    : 'bg-amber-50 text-amber-950 border-amber-300'
-                                }`}
+                                className={`w-full font-bold text-xs px-2.5 py-1.5 rounded-lg border cursor-pointer focus:outline-none ${badgeStyle}`}
                               >
-                                <option value="Lancar / Naik">Lancar / Naik</option>
-                                <option value="Mengulang">Mengulang</option>
+                                <option value="Level 3: Lancar & Fasih (Naik)">
+                                  Level 3: Lancar & Fasih (Naik)
+                                </option>
+                                <option value="Level 2: Lancar, Belum Fasih (Ulang)">
+                                  Level 2: Lancar, Belum Fasih (Ulang)
+                                </option>
+                                <option value="Level 1: Masih Terbata-bata (Ulang)">
+                                  Level 1: Masih Terbata-bata (Ulang)
+                                </option>
                               </select>
                             </td>
 
