@@ -48,7 +48,7 @@ import {
 // Admin dapat mengganti tautan ini langsung dari tab Modul PDF Asli di aplikasi
 // ============================================================================
 const DEFAULT_PDF_JUZ_1_PREVIEW =
-  'https://drive.google.com/file/d/18ywzfYD5X0ZovFkA9XOSVx6jWMY0BWai/preview';
+  '/modul/modul-juz-1.pdf';
 
 // ============================================================================
 // DATABASE KURIKULUM METODE AL-ISHLAH JUZ 1 (KELAS 1–2 SD • HALAMAN 1–40)
@@ -2704,7 +2704,7 @@ export default function App() {
                     type="url"
                     value={pdfInput}
                     onChange={(e) => setPdfInput(e.target.value)}
-                    placeholder="https://drive.google.com/file/d/18ywzfYD5X0ZovFkA9XOSVx6jWMY0BWai/preview"
+                    placeholder="/modul/modul-juz-1.pdf"
                     className="flex-1 px-3.5 py-2 rounded-xl border border-[#D8C3A5] bg-[#FBF7F0] text-xs text-[#092E21] focus:outline-none focus:ring-2 focus:ring-[#135D43]"
                   />
                   <button
