@@ -1,6 +1,6 @@
 {
-  "name": "Portal Belajar Al-Ishlah Juz 1",
-  "short_name": "Al-Ishlah Juz 1",
+  "name": "Portal Al-Ishlah",
+  "short_name": "Al-Ishlah",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
